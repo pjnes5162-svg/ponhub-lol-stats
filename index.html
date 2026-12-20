@@ -208,19 +208,130 @@
     border: 1px solid currentColor; white-space: nowrap;
   }
 
-  /* 프로필 */
+  /* 프로필 — 아이콘·닉네임·티어를 한 줄로, 버튼은 아래 줄로 분리해
+     버튼 너비가 프로필 정보를 눌러 세로로 깨뜨리지 않게 한다 */
   .profile-head {
-    border: 1px solid rgba(63,140,255,.45); border-radius: 16px; padding: 18px;
-    background: linear-gradient(120deg, rgba(63,140,255,.18), rgba(16,28,56,.94) 55%);
+    border: 1px solid rgba(63,140,255,.45); border-radius: 18px; padding: 20px;
+    background:
+      radial-gradient(420px 180px at 8% 0%, rgba(63,140,255,.32), transparent 70%),
+      linear-gradient(120deg, rgba(63,140,255,.16), rgba(16,28,56,.96) 58%);
     box-shadow: 0 12px 32px rgba(0,0,0,.4);
-    display: flex; flex-direction: column; gap: 16px;
+    display: flex; flex-direction: column; gap: 18px;
   }
-  @media (min-width: 640px) { .profile-head { flex-direction: row; align-items: center; } }
+  .profile-main { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 20px; }
+  .profile-id {
+    display: flex; align-items: center; gap: 18px;
+    flex: 1 1 320px; min-width: min(320px, 100%);
+  }
+  .avatar-wrap { position: relative; flex-shrink: 0; margin-bottom: 8px; }
   .avatar {
-    width: 78px; height: 78px; border-radius: 16px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(150deg, #2a4a8f, #12265c); border: 1px solid var(--accent);
-    font-size: 30px; font-weight: 900; color: #cfe2ff;
+    width: 88px; height: 88px; border-radius: 18px; flex-shrink: 0; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    background: linear-gradient(150deg, #2a4a8f, #12265c); border: 2px solid var(--accent);
+    font-size: 34px; font-weight: 900; color: #cfe2ff;
+    box-shadow: 0 8px 22px rgba(0,0,0,.45);
+  }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .level-badge {
+    position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); z-index: 1;
+    background: #0a1736; border: 1px solid var(--gold); color: #ffe9b0;
+    font-size: 11.5px; font-weight: 900; line-height: 1; white-space: nowrap;
+    border-radius: 999px; padding: 4px 10px; box-shadow: 0 4px 10px rgba(0,0,0,.5);
+  }
+  .profile-text { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+  .profile-name {
+    margin: 0; font-size: 27px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .profile-name .tag { color: var(--dim); font-size: 16px; font-weight: 700; margin-left: 7px; }
+  .profile-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .meta-chip {
+    border: 1px solid var(--border); background: rgba(0,0,0,.28); border-radius: 999px;
+    padding: 4px 11px; font-size: 12.5px; font-weight: 700; color: var(--dim); white-space: nowrap;
+  }
+  .meta-chip b { color: var(--text); }
+  .profile-seasons { display: flex; flex-wrap: wrap; gap: 7px; }
+  .profile-seasons .season-chip { background: rgba(255,255,255,.09); border-color: rgba(143,192,255,.25); font-weight: 700; white-space: nowrap; }
+  .profile-tierline {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 5px;
+    font-size: 16px; font-weight: 800; white-space: nowrap;
+  }
+  .region-chip {
+    background: rgba(255,255,255,.16); border-radius: 7px; padding: 3px 9px;
+    font-size: 13px; font-weight: 900; color: #fff;
+  }
+  .profile-tierline .sep { color: var(--dim); font-weight: 400; }
+  .profile-update { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .profile-update .updated { font-size: 13px; color: var(--dim); white-space: nowrap; }
+  .btn-refresh {
+    background: #f4f6fb; color: #16213d; font-weight: 900; font-size: 14.5px;
+    border-radius: 11px; padding: 11px 20px; min-height: 44px; white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  }
+  .btn-refresh:hover { background: #fff; }
+  .profile-actions {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    border-top: 1px solid rgba(143,192,255,.2); padding-top: 16px;
+  }
+  .profile-actions .btn-primary, .profile-actions .btn-ghost {
+    white-space: nowrap; padding: 9px 14px; font-size: 13.5px;
+  }
+  @media (max-width: 639px) {
+    .profile-head { padding: 16px; }
+    .avatar { width: 70px; height: 70px; border-radius: 15px; font-size: 27px; }
+    .profile-id { gap: 14px; }
+    .profile-name { font-size: 22px; }
+    .profile-name .tag { font-size: 14px; }
+    .profile-tierline { font-size: 14.5px; }
+    .profile-update {
+      margin-left: 0; width: 100%; justify-content: space-between;
+      border-top: 1px solid rgba(143,192,255,.2); padding-top: 14px;
+    }
+    .profile-actions .btn-primary { flex: 1 1 100%; }
+    .profile-actions .btn-ghost { flex: 1 1 42%; }
+  }
+  /* 같은 이름 소환사 목록 */
+  .summoner-list { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, var(--surface-2), var(--surface)); }
+  .summoner-list-head { padding: 18px 20px 14px; }
+  .summoner-list-head h2 { margin: 0; font-size: 21px; font-weight: 900; }
+  .summoner-cols, .summoner-row {
+    display: grid; align-items: center; gap: 12px; padding: 11px 20px;
+    grid-template-columns: 34px minmax(0, 1fr) 190px 128px;
+  }
+  .summoner-cols {
+    font-size: 12.5px; font-weight: 800; color: var(--dim); text-align: center;
+    background: rgba(0,0,0,.28); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding-top: 9px; padding-bottom: 9px;
+  }
+  .summoner-cols .col-who { text-align: left; padding-left: 64px; }
+  .summoner-row { width: 100%; text-align: left; border-bottom: 1px solid rgba(36,54,95,.55); min-height: 76px; }
+  .summoner-row:last-child { border-bottom: none; }
+  .summoner-row:hover { background: rgba(63,140,255,.1); }
+  .summoner-rank { text-align: center; font-weight: 900; color: var(--dim); font-size: 15px; }
+  .summoner-who { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .summoner-who .avatar { width: 52px; height: 52px; border-radius: 13px; font-size: 21px; border-width: 1px; }
+  .summoner-name { margin: 0; font-weight: 800; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .summoner-name .tag { color: var(--dim); font-weight: 600; }
+  .summoner-prev { margin: 3px 0 0; font-size: 12.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .summoner-tier { display: flex; align-items: center; justify-content: center; gap: 9px; text-align: left; }
+  .tier-gem { width: 15px; height: 15px; flex-shrink: 0; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 10px rgba(0,0,0,.4); }
+  .summoner-tier .t-name { font-weight: 900; font-size: 15px; white-space: nowrap; }
+  .summoner-tier .t-sub { font-size: 12px; color: var(--dim); white-space: nowrap; }
+  .summoner-wr { text-align: right; }
+  .summoner-wr .wr { margin: 0; font-weight: 900; font-size: 16px; white-space: nowrap; }
+  .summoner-wr .games { margin: 3px 0 0; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+  @media (max-width: 639px) {
+    .summoner-cols, .summoner-row { grid-template-columns: 22px minmax(0, 1fr) 104px 82px; gap: 8px; padding-left: 13px; padding-right: 13px; }
+    .summoner-cols .col-who { padding-left: 52px; }
+    .summoner-who { gap: 10px; }
+    .summoner-who .avatar { width: 44px; height: 44px; border-radius: 11px; font-size: 18px; }
+    .summoner-name { font-size: 14.5px; }
+    .summoner-prev { font-size: 11.5px; }
+    .summoner-tier { justify-content: flex-start; gap: 7px; }
+    .tier-gem { width: 12px; height: 12px; }
+    .summoner-tier .t-name { font-size: 13.5px; }
+    .summoner-wr .wr { font-size: 14.5px; }
+    .summoner-list-head { padding: 16px 15px 12px; }
   }
   .grid2 { display: grid; gap: 12px; }
   @media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
@@ -494,7 +605,7 @@
           </label>
           <label class="tag-chip">
             <span aria-hidden="true">#</span>
-            <input id="summoner-tag" aria-label="태그" placeholder="KR1" value="KR1" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+            <input id="summoner-tag" aria-label="태그 (선택)" placeholder="선택" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
           </label>
           <button type="submit" class="search-btn" id="search-btn" aria-label="검색하기">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
@@ -502,7 +613,7 @@
         </form>
         <div class="autocomplete hidden" id="autocomplete" role="listbox" aria-label="검색 후보"></div>
       </div>
-      <p class="sub small" style="color:#a9bde0">닉네임만 치고 엔터 눌러도 돼. 태그가 다르면 알아서 찾아줄게</p>
+      <p class="sub small" style="color:#a9bde0">닉네임만 치면 같은 이름 소환사 목록이 떠. 태그까지 알면 이름#태그로 바로 들어가</p>
       <div class="hero-stats" id="hero-stats"><span>챔피언 <b>173</b></span><span>KR 솔로랭크 <b>에메랄드+</b> 통계</span><span>패치 <b>16.24</b></span></div>
       <p class="red bold small hidden" id="input-error" role="alert"></p>
       <div id="recent-wrap" class="hidden" style="max-width:680px;margin:14px auto 0;text-align:left">
@@ -710,7 +821,7 @@
       </div>
       <div>
         <h3>안내</h3>
-        <details><summary>개인정보처리방침</summary><p>이 페이지는 회원가입이 없고, 입력한 닉네임·명단을 서버에 저장하지 않아. 전적 조회는 공개 통계 서비스(딥롤, OP.GG)에 닉네임을 보내 결과를 받아오는 방식으로 동작하며, 직접 연결이 막힌 환경에서는 연결 우회 서버(corsproxy.site 등)를 거쳐 닉네임이 전달될 수 있고, 최근 검색과 내전 명단은 지금 열어둔 화면 안에서만 유지돼. 광고가 붙으면 광고 사업자가 쿠키를 사용할 수 있으며, 그 경우 이 방침을 갱신할게.</p></details>
+        <details><summary>개인정보처리방침</summary><p>이 페이지는 회원가입이 없고, 입력한 닉네임·명단을 서버에 저장하지 않아. 전적 조회는 공개 통계 서비스(딥롤, OP.GG)에 직접 닉네임을 보내 결과를 받아오는 방식으로 동작하며, 최근 검색과 내전 명단은 지금 열어둔 화면 안에서만 유지돼. 광고가 붙으면 광고 사업자가 쿠키를 사용할 수 있으며, 그 경우 이 방침을 갱신할게.</p></details>
         <details><summary>이용약관</summary><p>통계와 전적은 공개 데이터 기준이라 실제 게임 기록과 다를 수 있어. 이 페이지의 정보를 이용한 게임 결과에 대해 책임지지 않으며, 데이터 출처 서비스의 정책에 따라 일부 기능이 일시 중단될 수 있어.</p></details>
         <details><summary>광고 문의</summary><p>상단·사이드·인피드 영역에 아정당 정수기 배너가 게재 중이야. 배너를 누르면 아정당 공식 페이지로 이동해. 광고 게재 문의는 폰허브 디스코드에서 운영자에게 연락해줘.</p></details>
       </div>
@@ -771,22 +882,14 @@ function tierText(tier, division) {
 function fmtNow() {
   return new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
-/* 데이터 연결: PC에서 전적·공략 서버 직접 호출이 막히는 경우가 있어서
-   직접 연결이 실패하면 우회 연결로 자동 전환하고, 되는 경로를 기억해서 계속 그 경로로 받아와.
-   (검색·자동완성·멀티서치·챔피언 통계·공략 상세가 전부 이 함수를 거쳐) */
-var PROXY_HOSTS = ["corsproxy.site", "corsproxy.online", "corsproxy.app"];
-var fetchRoute = null; /* 0=직접, 1..3=우회 서버, 4=allorigins */
-function routeUrl(route, url) {
-  if (route === 0) return url;
-  if (route === 4) return "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
-  return "https://" + PROXY_HOSTS[route - 1] + "/?url=" + encodeURIComponent(url);
-}
-function fetchJsonOnce(url, timeoutMs) {
+/* 데이터 연결: 전적·공략 서버(딥롤, OP.GG)에 직접 연결해서만 받아와.
+   입력한 닉네임이 제3자 우회 서버를 거치지 않게 한다. */
+function fetchJson(url, timeoutMs) {
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || 20000) : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, Math.min(timeoutMs || 20000, 20000)) : null;
   var opts = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
   if (ctrl) opts.signal = ctrl.signal;
-  var p = fetch(url, opts).then(function (res) {
+  return fetch(url, opts).then(function (res) {
     if (timer) clearTimeout(timer);
     return res.text().then(function (text) {
       var data = null;
@@ -794,8 +897,6 @@ function fetchJsonOnce(url, timeoutMs) {
       if (!res.ok) {
         var err = new Error((data && (data.msg || data.message)) || ("HTTP " + res.status));
         err.status = res.status;
-        /* 서버가 직접 준 오류(없는 소환사 등)는 경로를 바꿔도 같으니 확정 오류로 표시 */
-        err.definitive = !!(data && (data.msg || data.message));
         throw err;
       }
       if (data == null) throw new Error("응답을 읽지 못했어");
@@ -804,57 +905,6 @@ function fetchJsonOnce(url, timeoutMs) {
   }, function (e) {
     if (timer) clearTimeout(timer);
     throw e;
-  });
-  p.abort = function () { if (ctrl) ctrl.abort(); };
-  return p;
-}
-function isDefinitiveError(e) {
-  return !!(e && e.definitive && (e.status === 400 || e.status === 404 || e.status === 422));
-}
-function tryRoutes(url, routes, timeoutMs) {
-  return new Promise(function (resolve, reject) {
-    var pending = routes.length, settled = false, lastError = null, attempts = [];
-    function abortOthers(except) {
-      attempts.forEach(function (a, j) { if (j !== except && a.abort) a.abort(); });
-    }
-    routes.forEach(function (route, i) {
-      var p = fetchJsonOnce(routeUrl(route, url), timeoutMs);
-      attempts.push(p);
-      p.then(function (data) {
-        if (settled) return;
-        settled = true;
-        fetchRoute = route; /* 되는 경로 기억: 다음 호출부터 바로 이 경로로 */
-        abortOthers(i);
-        resolve(data);
-      }, function (e) {
-        if (settled) return;
-        lastError = e;
-        if (isDefinitiveError(e)) { settled = true; abortOthers(i); reject(e); return; }
-        if (--pending === 0) { settled = true; reject(lastError); }
-      });
-    });
-  });
-}
-function tryProxyChain(url, routes, timeoutMs) {
-  return tryRoutes(url, [routes[0]], timeoutMs).then(null, function (e) {
-    if (isDefinitiveError(e) || routes.length === 1) throw e;
-    return tryProxyChain(url, routes.slice(1), timeoutMs);
-  });
-}
-function fetchJson(url, timeoutMs) {
-  var cap = Math.min(timeoutMs || 20000, 15000);
-  if (fetchRoute != null && fetchRoute !== 0) {
-    /* 이 화면에서 직접 연결이 막혀 우회로 성공한 적이 있으면 그 경로를 먼저 써 */
-    return tryRoutes(url, [fetchRoute], cap).then(null, function (e) {
-      if (isDefinitiveError(e)) throw e;
-      fetchRoute = null;
-      return fetchJson(url, timeoutMs);
-    });
-  }
-  /* 직접 연결을 먼저 시도하고, 막히거나 응답이 없을 때만 우회 경로를 한 곳씩 순서대로 써 */
-  return tryRoutes(url, [0], Math.min(cap, 7000)).then(null, function (e) {
-    if (isDefinitiveError(e)) throw e;
-    return tryProxyChain(url, [1, 2, 3, 4], Math.min(cap, 10000));
   });
 }
 
@@ -1584,7 +1634,7 @@ function searchSummoner(name, tag, region) {
       }
       return {
         gameName: info.riot_id_name || name, tagLine: info.riot_id_tag_line || tag,
-        region: region, level: num(info.level),
+        region: region, level: num(info.level), profileIcon: num(info.profile_id),
         proName: (info.pro_streamer_info_dict && info.pro_streamer_info_dict.name) || null,
         proTeam: (info.pro_streamer_info_dict && info.pro_streamer_info_dict.pro_team_al) || null,
         solo: league("ranked_solo_5x5"), flex: league("ranked_flex_sr"),
@@ -1630,22 +1680,54 @@ function leagueCardHtml(title, stat) {
   }
   return html + "</div>";
 }
+function avatarHtml(p, ringColor, extraStyle) {
+  var img = (p.profileIcon != null && p.profileIcon >= 0)
+    ? '<img src="' + DDRAGON + META.version + "/img/profileicon/" + p.profileIcon +
+      '.png" alt="" loading="lazy" onerror="this.remove()" />'
+    : "";
+  var style = (ringColor ? "border-color:" + ringColor + ";" : "") + (extraStyle || "");
+  return '<span class="avatar" aria-hidden="true"' +
+    (style ? ' style="' + style + '"' : "") + ">" +
+    esc(p.gameName.slice(0, 1)) + img + "</span>";
+}
 function renderProfile(p) {
   lastProfile = p;
   setHash("summoner/" + p.region + "/" + encodeURIComponent(p.gameName) + "/" + encodeURIComponent(p.tagLine));
   var posMap = { Top: "탑", Jungle: "정글", Middle: "미드", Bot: "원딜", Supporter: "서폿" };
+  var soloColor = TIER_COLOR[p.solo ? p.solo.tier : "unranked"] || "var(--accent)";
+  /* 전시즌 티어 칩: 최근 시즌부터 프로필 맨 위에 */
+  var seasonChips = p.previousSeasons.slice().sort(function (a, b) { return b.season - a.season; })
+    .slice(0, 8).map(function (s) {
+      return '<span class="season-chip"><span class="dim">S' + s.season + '</span> ' +
+        '<b style="color:' + (TIER_COLOR[s.tier] || "var(--text)") + '">' + esc(tierText(s.tier, s.division)) + "</b>" +
+        (s.lp != null && s.lp > 0 ? '<span class="dim"> ' + s.lp + "LP</span>" : "") + "</span>";
+    }).join("");
+  var tierLine = '<p class="profile-tierline"><span class="region-chip">' + esc(p.region) + "</span>" +
+    '<span style="color:' + soloColor + '">' + esc(p.solo ? tierText(p.solo.tier, p.solo.division) : "언랭") + "</span>" +
+    (p.solo && p.solo.lp != null ? '<span class="sep">|</span><span>' + p.solo.lp + " LP</span>" : "") +
+    (p.solo && p.solo.win + p.solo.lose > 0
+      ? '<span class="sep">|</span><span class="dim" style="font-size:14px">' + p.solo.win + "승 " + p.solo.lose +
+        "패 · 승률 " + winRateOf(p.solo.win, p.solo.win + p.solo.lose) + "</span>" : "") + "</p>";
   var html = '<section style="display:grid;gap:14px">' +
-    '<div class="profile-head"><div style="display:flex;align-items:center;gap:16px;flex:1;min-width:0">' +
-    '<span class="avatar" aria-hidden="true">' + esc(p.gameName.slice(0, 1)) + "</span>" +
-    '<div style="min-width:0"><h2 style="margin:0;font-size:24px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
-    esc(p.gameName) + '<span class="dim" style="font-size:16px;margin-left:6px">#' + esc(p.tagLine) + "</span></h2>" +
-    '<p class="sub">' + esc(p.region) + (p.level != null ? " · 레벨 " + p.level : "") +
-    (p.proName ? " · " + esc(p.proTeam ? p.proTeam + " " : "") + esc(p.proName) : "") + "</p>" +
-    '<p class="sub small">딥롤 데이터 · ' + esc(p.fetchedAt) + " 조회</p></div></div>" +
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    '<div class="profile-head">' +
+    (seasonChips ? '<div class="profile-seasons" aria-label="전시즌 티어">' + seasonChips + "</div>" : "") +
+    '<div class="profile-main">' +
+    '<div class="profile-id">' +
+    '<span class="avatar-wrap">' + avatarHtml(p, soloColor) +
+    (p.level != null ? '<span class="level-badge">Lv.' + p.level + "</span>" : "") + "</span>" +
+    '<div class="profile-text">' + tierLine +
+    '<h2 class="profile-name" title="' + esc(p.gameName) + "#" + esc(p.tagLine) + '">' +
+    esc(p.gameName) + '<span class="tag">#' + esc(p.tagLine) + "</span></h2>" +
+    '<div class="profile-meta">' +
+    (p.level != null ? '<span class="meta-chip">레벨 <b>' + p.level + "</b></span>" : "") +
+    (p.proName ? '<span class="meta-chip gold">' + esc((p.proTeam ? p.proTeam + " " : "") + p.proName) + "</span>" : "") +
+    "</div></div></div>" +
+    '<div class="profile-update"><span class="updated">최근 조회 · ' + esc(p.fetchedAt) + "</span>" +
+    '<button type="button" class="btn-refresh" id="profile-refresh">새로고침</button></div>' +
+    "</div>" +
+    '<div class="profile-actions">' +
     '<button type="button" class="btn-primary" id="add-to-team">내전 명단에 추가</button>' +
     '<button type="button" class="btn-ghost" id="profile-copy">전적 요약 복사</button>' +
-    '<button type="button" class="btn-ghost" id="profile-refresh">전적 갱신</button>' +
     externalLinks(p).map(function (l) {
       return '<a class="btn-ghost" href="' + esc(l.url) + '" target="_blank" rel="noreferrer">' + esc(l.label) + "</a>";
     }).join("") + "</div></div>";
@@ -1684,14 +1766,6 @@ function renderProfile(p) {
       }).join("") + "</ul></div>";
   }
 
-  if (p.previousSeasons.length) {
-    html += '<div class="panel pad"><h3 class="sec">이전 시즌</h3><div class="season-chips">' +
-      p.previousSeasons.slice(-10).map(function (s) {
-        return '<span class="season-chip"><span class="dim">시즌 ' + s.season + ' · </span>' +
-          '<b style="color:' + (TIER_COLOR[s.tier] || "var(--text)") + '">' + esc(tierText(s.tier, s.division)) + "</b>" +
-          (s.lp != null ? '<span class="dim"> ' + s.lp + "LP</span>" : "") + "</span>";
-      }).join("") + "</div></div>";
-  }
   html += "</section>";
   $("search-result").innerHTML = html;
   $("home-ranking").classList.add("hidden");
@@ -1759,6 +1833,128 @@ function candidateLabelHtml(s) {
     (s.tier ? '<b style="margin-left:auto;color:' + (TIER_COLOR[tier] || "var(--dim)") + '">' +
       esc(tierText(tier, num(s.division))) + "</b>" : "");
 }
+/* 이름만 검색: 같은 이름 소환사 목록 (아이콘·티어/LP·승률·게임 수) */
+function fetchCandidateDetail(s, region) {
+  var base = {
+    gameName: s.riot_id_name, tagLine: s.riot_id_tag_line, region: region,
+    profileIcon: num(s.profile_id), level: null, solo: null, prev: null
+  };
+  var basicUrl = DEEPLOL + "/summoner/summoner?" + new URLSearchParams({
+    riot_id_name: s.riot_id_name, riot_id_tag_line: s.riot_id_tag_line, platform_id: region
+  }).toString();
+  return fetchJson(basicUrl, 15000).then(function (basic) {
+    var info = basic && basic.summoner_basic_info_dict;
+    if (!info || !info.puu_id) return base;
+    base.level = num(info.level);
+    if (num(info.profile_id) != null) base.profileIcon = num(info.profile_id);
+    var prevList = (Array.isArray(info.previous_season_tier_list) ? info.previous_season_tier_list : [])
+      .filter(function (x) { return num(x.season) != null && x.tier; })
+      .sort(function (a, b) { return b.season - a.season; });
+    if (prevList.length) {
+      base.prev = {
+        season: num(prevList[0].season), tier: tierKeyOf(prevList[0].tier),
+        division: num(prevList[0].division),
+        lp: (num(prevList[0].lp) != null && prevList[0].lp > 0) ? prevList[0].lp : null
+      };
+    }
+    var realtimeUrl = DEEPLOL + "/summoner/summoner-realtime?" + new URLSearchParams({
+      platform_id: region, summoner_id: info.summoner_id || "", puu_id: info.puu_id
+    }).toString();
+    return fetchJson(realtimeUrl, 15000).then(function (realtime) {
+      var v = realtime && realtime.season_tier_info_dict && realtime.season_tier_info_dict.ranked_solo_5x5;
+      if (v && v.tier) {
+        base.solo = {
+          tier: tierKeyOf(v.tier), division: num(v.division), lp: num(v.league_points),
+          win: num(v.wins) || 0, lose: num(v.losses) || 0
+        };
+      }
+      return base;
+    }, function () { return base; });
+  }, function () { return base; });
+}
+function renderSummonerList(name, region, rows) {
+  var html = '<section class="summoner-list" aria-label="같은 이름 소환사 목록">' +
+    '<div class="summoner-list-head"><h2>소환사 목록</h2>' +
+    '<p class="sub">총 ' + rows.length + "명의 소환사가 검색됐어. 이번 시즌 판 수가 많은 순이야. 눌러서 프로필로 들어가줘.</p></div>" +
+    '<div class="summoner-cols" aria-hidden="true"><span></span><span class="col-who">소환사</span><span>티어</span><span style="text-align:right">승률</span></div>' +
+    rows.map(function (r, i) {
+      var shown = r.solo || r.prev;
+      var color = TIER_COLOR[shown ? shown.tier : "unranked"] || "var(--dim)";
+      var games = r.solo ? r.solo.win + r.solo.lose : 0;
+      return '<button type="button" class="summoner-row" data-summoner="' + i + '" aria-label="' +
+        esc(r.gameName) + "#" + esc(r.tagLine) + ' 프로필 보기">' +
+        '<span class="summoner-rank">' + (i + 1) + "</span>" +
+        '<span class="summoner-who">' + avatarHtml(r, color) +
+        '<span style="min-width:0"><p class="summoner-name">' + esc(r.gameName) +
+        '<span class="tag">#' + esc(r.tagLine) + "</span></p>" +
+        '<p class="summoner-prev">' + (r.prev
+          ? "전시즌 S" + r.prev.season + " " + esc(tierText(r.prev.tier, r.prev.division)) +
+            (r.prev.lp != null ? " " + r.prev.lp + "LP" : "")
+          : (r.level != null ? "레벨 " + r.level : "전시즌 기록 없음")) + "</p></span></span>" +
+        '<span class="summoner-tier"><span class="tier-gem" style="background:' + color + '"></span>' +
+        '<span><span class="t-name" style="color:' + color + '">' +
+        esc(shown ? tierText(shown.tier, shown.division) : "언랭") + "</span>" +
+        '<span class="t-sub" style="display:block">' + (shown && shown.lp != null
+          ? shown.lp + " LP" + (r.solo ? "" : " · 지난 시즌") : (r.solo ? "" : "기록 없음")) +
+        "</span></span></span>" +
+        '<span class="summoner-wr"><p class="wr">' +
+        (games > 0 ? (r.solo.win / games * 100).toFixed(2) + "%" : "-") + "</p>" +
+        '<p class="games">' + (games > 0 ? games + " 게임" : "기록 없음") + "</p></span>" +
+        "</button>";
+    }).join("") + "</section>";
+  $("search-result").innerHTML = html;
+  $("home-ranking").classList.add("hidden");
+  $("search-result").querySelectorAll("[data-summoner]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var r = rows[Number(b.getAttribute("data-summoner"))];
+      $("summoner-name").value = r.gameName;
+      $("summoner-tag").value = r.tagLine;
+      $("region").value = region;
+      runSearch(r.gameName, r.tagLine, region, { tagTried: true });
+    });
+  });
+  $("search-result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function runNameSearch(name, region) {
+  if (searching) return;
+  searching = true;
+  hideAutocomplete();
+  var btn = $("search-btn");
+  btn.disabled = true;
+  $("search-status").innerHTML =
+    '<div class="panel pad" role="status" style="text-align:center;max-width:680px;margin:0 auto">' +
+    '<p class="bold" style="margin:0"><span class="pulse accent">●</span> ' + esc(name) + " 소환사 목록 찾는 중…</p>" +
+    '<p class="sub small">같은 이름이 몇 명인지 확인하고 있어</p></div>';
+  fetchCandidates(name, region).then(function (list) {
+    var exact = list.filter(function (s) { return normName(s.riot_id_name) === normName(name); });
+    if (!exact.length) {
+      searching = false; btn.disabled = false;
+      showSearchError(name, "", region,
+        "같은 이름 소환사를 찾지 못했어. 닉네임을 확인해줘",
+        "띄어쓰기까지 똑같이 입력해줘. 태그를 알면 이름#태그로 바로 검색할 수도 있어",
+        list.slice(0, 5), false);
+      return;
+    }
+    return Promise.all(exact.slice(0, 10).map(function (s) { return fetchCandidateDetail(s, region); }))
+      .then(function (rows) {
+        searching = false; btn.disabled = false;
+        $("search-status").innerHTML = "";
+        rows.sort(function (a, b) {
+          var ga = a.solo ? a.solo.win + a.solo.lose : 0;
+          var gb = b.solo ? b.solo.win + b.solo.lose : 0;
+          if (gb !== ga) return gb - ga;
+          return (b.level || 0) - (a.level || 0);
+        });
+        renderSummonerList(name, region, rows);
+      });
+  }, function () {
+    searching = false; btn.disabled = false;
+    showSearchError(name, "", region,
+      "전적 서버 응답이 없어",
+      "잠시 뒤 다시 검색해줘",
+      null, false);
+  });
+}
 function showSearchError(name, tag, region, msg, sub, candidates, showLinks) {
   var html = '<div class="error-box" role="alert" style="max-width:680px;margin:0 auto;text-align:left">' +
     '<p class="bold red" style="margin:0;text-align:center">' + esc(msg) + "</p>" +
@@ -1778,7 +1974,9 @@ function showSearchError(name, tag, region, msg, sub, candidates, showLinks) {
   }
   html += '<div style="text-align:center"><button type="button" class="btn-ghost" id="search-retry" style="margin-top:12px">다시 검색</button></div></div>';
   $("search-status").innerHTML = html;
-  $("search-retry").addEventListener("click", function () { runSearch(name, tag, region); });
+  $("search-retry").addEventListener("click", function () {
+    if (tag) runSearch(name, tag, region); else runNameSearch(name, region);
+  });
   if (candidates && candidates.length) {
     $("search-status").querySelectorAll("[data-cand]").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -1834,6 +2032,20 @@ function runSearch(name, tag, region, opts) {
           runSearch(exact[0].riot_id_name, exact[0].riot_id_tag_line, region, { tagTried: true });
           return;
         }
+        if (exact.length > 1) {
+          $("summoner-tag").value = "";
+          Promise.all(exact.slice(0, 10).map(function (s) { return fetchCandidateDetail(s, region); }))
+            .then(function (rows) {
+              $("search-status").innerHTML = "";
+              rows.sort(function (a, b) {
+                var ga = a.solo ? a.solo.win + a.solo.lose : 0;
+                var gb = b.solo ? b.solo.win + b.solo.lose : 0;
+                return gb !== ga ? gb - ga : (b.level || 0) - (a.level || 0);
+              });
+              renderSummonerList(name, region, rows);
+            });
+          return;
+        }
         showSearchError(name, tag, region,
           "소환사를 찾지 못했어. 닉네임이랑 #뒤 태그가 맞는지 확인해줘",
           "게임 안 프로필에서 닉네임#태그를 그대로 확인해줘. 띄어쓰기까지 똑같아야 해",
@@ -1849,10 +2061,10 @@ function runSearch(name, tag, region, opts) {
     }
     searching = false; btn.disabled = false;
     if (!e.status || e.status >= 500) {
-      /* fetchJson이 직접·우회 경로를 전부 시도한 뒤에만 여기로 와 */
+      /* 직접 연결이 실패한 경우 */
       showSearchError(name, tag, region,
         "전적 서버 응답이 없어",
-        "연결 경로를 바꿔가며 여러 번 시도했는데도 응답이 없어. 잠시 뒤 다시 검색하거나, 아래에서 바로 열어줘",
+        "잠시 뒤 다시 검색하거나, 아래에서 바로 열어줘",
         null, true);
     } else {
       showSearchError(name, tag, region,
@@ -1883,17 +2095,17 @@ function submitSearch() {
     err.classList.remove("hidden");
     return;
   }
-  if (!tag) tag = DEFAULT_TAG[$("region").value] || "KR1";
   $("summoner-name").value = name;
   $("summoner-tag").value = tag;
+  if (!tag) { runNameSearch(name, $("region").value); return; }
   runSearch(name, tag, $("region").value);
 }
 $("search-form").addEventListener("submit", function (e) {
   e.preventDefault();
   submitSearch();
 });
-$("region").addEventListener("change", function (e) {
-  $("summoner-tag").value = DEFAULT_TAG[e.target.value] || "KR1";
+$("region").addEventListener("change", function () {
+  $("summoner-tag").value = "";
   hideAutocomplete();
 });
 
@@ -1917,6 +2129,7 @@ function moveAutocomplete(dir) {
   });
 }
 $("summoner-name").addEventListener("input", function (e) {
+  if (e.target.value.indexOf("#") < 0) $("summoner-tag").value = "";
   var q = e.target.value.trim().split("#")[0].trim();
   clearTimeout(acTimer);
   if (q.length < 2) { hideAutocomplete(); return; }
@@ -2587,8 +2800,8 @@ $("multi-form").addEventListener("submit", function (e) {
         });
       }
       return '<div class="multi-card"><div style="display:flex;align-items:center;gap:12px">' +
-        '<span class="avatar" style="width:52px;height:52px;font-size:21px;border-radius:13px" aria-hidden="true">' +
-        esc(p.gameName.slice(0, 1)) + "</span>" +
+        avatarHtml(p, TIER_COLOR[solo ? solo.tier : "unranked"],
+          "width:52px;height:52px;font-size:21px;border-radius:13px") +
         '<div style="flex:1;min-width:0"><p class="bold" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
         esc(p.gameName) + '<span class="dim">#' + esc(p.tagLine) + "</span></p>" +
         '<p class="small" style="margin:3px 0 0"><b style="color:' + (TIER_COLOR[solo ? solo.tier : "unranked"]) + '">' +
