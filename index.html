@@ -34,13 +34,13 @@
      장식용 카드 대신 흰 표면 + 얇은 경계 + 행 구분선으로 정보를 나눈다. */
   * { box-sizing: border-box; }
   :root {
-    --bg: #EEF0F4; --surface: #FFFFFF; --surface-2: #F6F7F9;
+    --bg: #E7EBF2; --surface: #FFFFFF; --surface-2: #F6F7F9;
     --navy: #14213D; --navy-2: #1D3057; --navy-deep: #0E1930;
     --text: #1B2740; --dim: #5D6B84; --faint: #8A94A6;
     --border: #DFE3EB; --line: #E7EAF0;
     --orange: #F28C13; --orange-strong: #D97706; --orange-soft: #FFF4E5;
     --blue: #2F6FED; --blue-soft: #EAF1FE; --red: #E5484D; --red-soft: #FDECEC;
-    --green: #12805C; --gold: #9A6200;
+    --green: #1668DC; --gold: #9A6200;
     --radius: 8px;
   }
   html { scroll-behavior: smooth; overflow-x: clip; }
@@ -157,112 +157,195 @@
   .toggle-btn { border: 1px solid var(--border); border-radius: 6px; padding: 6px 13px; min-height: 36px; font-size: 13px; font-weight: 800; color: var(--dim); background: #fff; }
   .toggle-btn[data-on="true"] { border-color: var(--navy); color: #fff; background: var(--navy); }
 
-  /* ---------- 홈: 컴팩트 검색 + 내전 진입 ---------- */
+  /* ---------- 홈 히어로: 네이비 그라데이션 면 + 큰 검색 ---------- */
   .hero {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px; display: grid; gap: 18px;
+    position: relative; overflow: hidden; border-radius: 14px; color: #fff;
+    background:
+      radial-gradient(560px 300px at 88% -10%, rgba(242,140,19,.32), rgba(242,140,19,0) 62%),
+      radial-gradient(720px 420px at -10% 115%, rgba(47,111,237,.38), rgba(47,111,237,0) 60%),
+      linear-gradient(118deg, #0B1529 0%, #14213D 46%, #1D3057 78%, #27406E 100%);
+    padding: 30px 26px 0; display: grid; gap: 22px;
+    box-shadow: 0 18px 40px rgba(14,25,48,.28);
   }
-  @media (min-width: 900px) { .hero { grid-template-columns: minmax(0,1fr) 264px; gap: 0; padding: 22px 0 22px 22px; } }
-  .hero-copy { min-width: 0; }
-  @media (min-width: 900px) { .hero-copy { padding-right: 26px; } }
-  .hero h1 { font-size: 26px; font-weight: 900; margin: 0; letter-spacing: -.02em; line-height: 1.15; }
-  .hero h1 .nj-dot { color: var(--orange); }
-  .hero-sub { margin: 7px 0 0; color: var(--dim); font-size: 14px; line-height: 1.55; word-break: keep-all; }
-  .search-wrap { position: relative; margin-top: 16px; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.045) 0 1px, transparent 1px 26px),
+      repeating-linear-gradient(25deg, rgba(255,255,255,.03) 0 1px, transparent 1px 26px);
+  }
+  .hero::after {
+    content: "5 : 5"; position: absolute; right: 14px; top: -34px; pointer-events: none;
+    font-size: 150px; font-weight: 900; letter-spacing: -.04em; line-height: 1;
+    color: rgba(255,255,255,.05);
+  }
+  @media (min-width: 900px) { .hero { grid-template-columns: minmax(0,1fr) 288px; gap: 0 30px; padding: 38px 34px 0; } }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-copy { min-width: 0; padding-bottom: 26px; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; background: rgba(242,140,19,.16); border: 1px solid rgba(242,140,19,.45); color: #FFC98A; font-size: 12.5px; font-weight: 800; }
+  .hero-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); display: block; }
+  .hero h1 { font-size: clamp(30px, 4.6vw, 44px); font-weight: 900; margin: 0; letter-spacing: -.03em; line-height: 1.16; word-break: keep-all; }
+  .hero h1 .hl { color: #FFB25E; }
+  .hero-sub { margin: 12px 0 0; color: #C3D2EC; font-size: 15px; line-height: 1.6; word-break: keep-all; max-width: 560px; }
+  .search-wrap { position: relative; margin-top: 22px; }
   .search-bar {
     display: flex; align-items: center; gap: 4px; background: #fff;
-    border: 2px solid var(--navy); border-radius: 8px; padding: 5px 5px 5px 14px;
+    border: 3px solid rgba(255,255,255,.0); border-radius: 12px; padding: 6px 6px 6px 18px;
+    box-shadow: 0 14px 34px rgba(4,10,24,.45);
   }
-  .search-bar:focus-within { box-shadow: 0 0 0 4px rgba(242,140,19,.22); }
+  .search-bar:focus-within { border-color: var(--orange); }
   .search-bar label { display: block; }
-  .search-bar .cap { display: block; font-size: 10px; font-weight: 800; color: var(--faint); }
-  .search-bar select, .search-bar input { background: transparent; border: none; outline: none; color: var(--text); padding: 1px 2px; min-height: 26px; width: 100%; }
-  .search-bar select { font-weight: 900; font-size: 15px; cursor: pointer; width: auto; }
+  .search-bar .cap { display: block; font-size: 10.5px; font-weight: 800; color: var(--faint); }
+  .search-bar select, .search-bar input { background: transparent; border: none; outline: none; color: var(--text); padding: 1px 2px; min-height: 28px; width: 100%; }
+  .search-bar select { font-weight: 900; font-size: 16px; cursor: pointer; width: auto; }
   .search-bar .name-field { flex: 1; min-width: 0; }
-  .search-bar .name-field input { font-size: 16px; font-weight: 700; }
+  .search-bar .name-field input { font-size: 17px; font-weight: 700; }
   .search-bar input::placeholder { color: var(--faint); font-weight: 500; }
-  .search-bar .divider { width: 1px; height: 34px; background: var(--border); margin: 0 6px; flex-shrink: 0; }
-  .tag-chip { display: flex; align-items: center; background: var(--surface-2); border-radius: 6px; padding: 4px 8px; flex-shrink: 0; }
-  .tag-chip span { font-weight: 900; color: var(--dim); font-size: 14px; }
-  .tag-chip input { width: 52px; font-size: 14px; font-weight: 800; color: var(--text); }
+  .search-bar .divider { width: 1px; height: 38px; background: var(--border); margin: 0 8px; flex-shrink: 0; }
+  .tag-chip { display: flex; align-items: center; background: var(--surface-2); border-radius: 8px; padding: 5px 10px; flex-shrink: 0; }
+  .tag-chip span { font-weight: 900; color: var(--dim); font-size: 15px; }
+  .tag-chip input { width: 56px; font-size: 15px; font-weight: 800; color: var(--text); }
   .search-btn {
-    width: 50px; height: 50px; flex-shrink: 0; border-radius: 6px; margin-left: 4px;
-    background: var(--orange); color: #fff; display: flex; align-items: center; justify-content: center;
+    min-width: 104px; height: 58px; flex-shrink: 0; border-radius: 9px; margin-left: 6px; padding: 0 20px;
+    background: linear-gradient(180deg, #FF9E2C, var(--orange)); color: #fff;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 16.5px; font-weight: 900; letter-spacing: -.01em;
   }
   .search-btn:hover { background: var(--orange-strong); }
-  .hero-hint { margin: 10px 2px 0; color: var(--dim); font-size: 13px; line-height: 1.55; word-break: keep-all; }
-  .hero-stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
-  .hero-stats b { color: var(--text); }
-  #recent-wrap { margin-top: 14px; }
+  .hero-hint { margin: 12px 2px 0; color: #9DB1D4; font-size: 13px; line-height: 1.55; word-break: keep-all; }
+  .hero-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .hero-quick button {
+    padding: 8px 15px; min-height: 38px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+    color: #E6EEFB; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22);
+  }
+  .hero-quick button:hover { background: rgba(242,140,19,.22); border-color: rgba(242,140,19,.6); color: #fff; }
+  #recent-wrap { margin-top: 16px; }
+  #recent-wrap .small { color: #9DB1D4 !important; }
   .autocomplete {
     position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20;
     background: #fff; border: 1px solid var(--border); border-radius: 8px;
-    box-shadow: 0 14px 36px rgba(20,33,61,.16); overflow: hidden; text-align: left;
+    box-shadow: 0 14px 36px rgba(20,33,61,.16); overflow: hidden; text-align: left; color: var(--text);
   }
   .autocomplete button { display: flex; width: 100%; align-items: center; gap: 8px; padding: 10px 14px; min-height: 44px; font-size: 14px; text-align: left; }
   .autocomplete button:hover, .autocomplete button:focus-visible, .autocomplete button[data-active="true"] { background: var(--orange-soft); }
-  .hero-team { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; }
-  @media (min-width: 900px) { .hero-team { border-top: none; border-left: 1px solid var(--line); padding: 2px 22px 2px 22px; } }
+  .hero-team {
+    border: 1px solid rgba(255,255,255,.16); border-radius: 12px; padding: 20px;
+    background: linear-gradient(165deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    display: flex; flex-direction: column; margin-bottom: 26px;
+  }
+  @media (min-width: 900px) { .hero-team { margin-bottom: 30px; } }
   .hero-team-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .hero-team-cap { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .06em; color: var(--orange-strong); }
-  .versus-dots { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
-  .versus-dots .dot-row { display: inline-flex; gap: 4px; }
-  .versus-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-  .versus-dots .blue i { background: var(--blue); }
-  .versus-dots .red i { background: var(--red); }
-  .versus-dots b { color: var(--faint); font-size: 11px; }
-  .hero-team h2 { margin: 10px 0 0; font-size: 18px; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
-  .hero-team .desc { margin: 7px 0 14px; color: var(--dim); font-size: 13px; line-height: 1.6; word-break: keep-all; }
-  .hero-team .btn-primary { margin-top: auto; width: 100%; min-height: 46px; background: var(--orange); border-color: var(--orange); }
+  .hero-team-cap { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .08em; color: #FFB25E; }
+  .versus-dots { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+  .versus-dots .dot-row { display: inline-flex; gap: 5px; }
+  .versus-dots i { width: 13px; height: 13px; border-radius: 50%; display: block; box-shadow: inset 0 -3px 5px rgba(0,0,0,.25); }
+  .versus-dots .blue i { background: #4D8DFF; }
+  .versus-dots .red i { background: #FF6B6F; }
+  .versus-dots b { color: #8FA5C9; font-size: 12px; letter-spacing: .06em; }
+  .lane-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 14px; }
+  .lane-chips span { font-size: 11.5px; font-weight: 800; color: #C3D2EC; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 5px; padding: 3px 8px; }
+  .hero-team h2 { margin: 14px 0 0; font-size: 20px; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; color: #fff; }
+  .hero-team .desc { margin: 8px 0 16px; color: #AFC2E2; font-size: 13.5px; line-height: 1.65; word-break: keep-all; }
+  .hero-team .btn-primary { margin-top: auto; width: 100%; min-height: 50px; font-size: 15.5px; background: linear-gradient(180deg, #FF9E2C, var(--orange)); border-color: var(--orange); }
   .hero-team .btn-primary:hover { background: var(--orange-strong); }
+  .hero-stats {
+    grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, 1fr);
+    margin: 0 -26px; padding: 0; border-top: 1px solid rgba(255,255,255,.14);
+    background: rgba(6,12,26,.42);
+  }
+  @media (min-width: 900px) { .hero-stats { grid-template-columns: repeat(4, 1fr); margin: 0 -34px; } }
+  .hero-stats .hstat { padding: 16px 20px 18px; border-right: 1px solid rgba(255,255,255,.1); min-width: 0; }
+  .hero-stats .hstat:last-child { border-right: none; }
+  @media (max-width: 899px) { .hero-stats .hstat:nth-child(2) { border-right: none; } .hero-stats .hstat:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.1); } }
+  .hero-stats small { display: block; font-size: 12px; font-weight: 800; color: #8FA5C9; letter-spacing: .02em; }
+  .hero-stats b { display: block; margin-top: 3px; font-size: 23px; font-weight: 900; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
+  .hero-stats b .unit { font-size: 13px; color: #FFB25E; margin-left: 2px; }
   @media (max-width: 560px) {
-    .hero { padding: 16px; }
-    .search-bar { padding: 4px 4px 4px 10px; gap: 2px; }
+    .hero { padding: 24px 18px 0; border-radius: 12px; }
+    .hero::after { font-size: 96px; top: -20px; }
+    .search-bar { padding: 5px 5px 5px 12px; gap: 2px; border-radius: 10px; }
     .search-bar .divider { margin: 0 3px; }
     .tag-chip { padding: 4px 6px; } .tag-chip input { width: 42px; }
-    .search-btn { width: 46px; height: 46px; }
-    .hero h1 { font-size: 23px; }
+    .search-btn { min-width: 54px; height: 54px; padding: 0 12px; }
+    .search-btn .search-btn-label { display: none; }
+    .hero-stats { margin: 0 -18px; }
+    .hero-stats .hstat { padding: 13px 16px 15px; }
+    .hero-stats b { font-size: 19px; }
   }
 
   /* ---------- 아이콘 ---------- */
   .icon {
     position: relative; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
-    background-color: #E8EBF1; background-repeat: no-repeat; border-radius: 6px;
-    color: var(--dim); font-size: 11px; font-weight: 800; overflow: hidden;
+    background: linear-gradient(150deg, #27406E, #14213D); background-repeat: no-repeat; border-radius: 6px;
+    color: #DCE6F7; font-size: 11px; font-weight: 800; overflow: hidden;
   }
   .icon .sprite-fill { position: absolute; inset: 0; background-repeat: no-repeat; }
+  .icon .icon-letter { font-weight: 900; color: rgba(220,230,247,.85); line-height: 1; }
   .icon.round { border-radius: 50%; }
   .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  /* ---------- 오늘의 메타: 요약 스트립 + 포지션 표 ---------- */
-  .dash-grid {
-    display: grid; grid-template-columns: 1fr 1fr; background: var(--surface);
-    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
-  }
+  /* ---------- 오늘의 메타: 챔피언 일러스트 카드 + 포지션 표 ---------- */
+  .sec-head h2 { font-size: 21px; }
+  .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (min-width: 900px) { .dash-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
-  .dash-card { text-align: left; width: 100%; padding: 15px 16px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
-  .dash-card:hover { background: var(--surface-2); }
-  .dash-card .cap { font-size: 12px; font-weight: 900; color: var(--orange-strong); margin: 0; }
-  .dash-card .who { display: flex; align-items: center; gap: 10px; margin-top: 9px; }
-  .dash-card .big { font-size: 24px; font-weight: 900; margin: 9px 0 1px; letter-spacing: -.02em; }
-  .pos-meta {
-    display: grid; margin-top: 16px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  @media (max-width: 520px) { .dash-grid { grid-template-columns: 1fr; } }
+  .dash-card {
+    text-align: left; width: 100%; padding: 0; overflow: hidden; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: 0 6px 18px rgba(20,33,61,.07); display: flex; flex-direction: column;
   }
+  .dash-card:hover { border-color: #C4CFE2; box-shadow: 0 12px 26px rgba(20,33,61,.13); }
+  .dash-art { position: relative; display: block; height: 128px; overflow: hidden; flex-shrink: 0;
+    background: linear-gradient(140deg, #27406E, #0E1930 70%); }
+  .dash-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .dash-art::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,21,41,.28), rgba(11,21,41,0) 42%, rgba(11,21,41,.72)); }
+  .dash-art .art-letter { position: absolute; right: 8px; bottom: -14px; font-size: 84px; font-weight: 900; line-height: 1; color: rgba(255,255,255,.14); }
+  .dash-art .cap {
+    position: absolute; z-index: 1; left: 12px; top: 11px; margin: 0;
+    font-size: 11.5px; font-weight: 900; color: #fff; letter-spacing: .01em;
+    background: rgba(217,119,6,.92); border-radius: 5px; padding: 3px 9px;
+  }
+  .dash-art .art-name { position: absolute; z-index: 1; left: 14px; right: 12px; bottom: 10px; color: #fff; }
+  .dash-art .art-name b { display: block; font-size: 19px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; text-shadow: 0 2px 10px rgba(0,0,0,.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dash-art .art-name span { font-size: 12px; font-weight: 700; color: #C9D8F2; }
+  .dash-body { display: flex; align-items: baseline; gap: 10px; padding: 13px 16px 15px; }
+  .dash-card .big { font-size: 27px; font-weight: 900; margin: 0; letter-spacing: -.02em; color: var(--navy); white-space: nowrap; }
+  .dash-body .dash-sub { font-size: 12.5px; color: var(--dim); line-height: 1.45; word-break: keep-all; }
+  .pos-meta { display: grid; gap: 12px; margin-top: 14px; }
   @media (min-width: 640px) { .pos-meta { grid-template-columns: repeat(2,1fr); } }
   @media (min-width: 760px) {
     .pos-meta { grid-template-columns: repeat(6,minmax(0,1fr)); }
     .pos-meta .col { grid-column: span 2; }
     .pos-meta .col:nth-child(4), .pos-meta .col:nth-child(5) { grid-column: span 3; }
   }
-  .pos-meta .col { padding: 12px 14px 8px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); min-width: 0; }
-  .pos-meta h3 { margin: 0 0 6px; font-size: 13px; font-weight: 900; color: var(--dim); }
-  .pos-meta button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 5px 2px; border-radius: 6px; min-height: 40px; font-size: 13.5px; }
-  .pos-meta button:hover { background: var(--surface-2); }
+  .pos-meta .col {
+    padding: 0 0 8px; min-width: 0; overflow: hidden; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(20,33,61,.06);
+  }
+  .pos-meta h3 {
+    margin: 0 0 6px; padding: 11px 16px; font-size: 13.5px; font-weight: 900; color: #fff; letter-spacing: .01em;
+    background: linear-gradient(100deg, var(--navy-deep), var(--navy-2));
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pos-meta h3::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--orange); transform: rotate(45deg); flex-shrink: 0; }
+  .pos-meta button { display: flex; align-items: center; gap: 9px; width: calc(100% - 16px); margin: 0 8px; text-align: left; padding: 6px 8px; border-radius: 8px; min-height: 46px; font-size: 14px; }
+  .pos-meta button:hover { background: var(--orange-soft); }
+  .wr-pill { background: #EAF1FE; color: var(--green); font-weight: 900; font-size: 13px; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
   .trend-up { color: var(--green); font-weight: 900; } .trend-down { color: var(--red); font-weight: 900; }
 
   /* ---------- 순위표 (홈·공략·칼바람 공용) ---------- */
-  .home-ranking-panel { overflow: hidden; }
+  .home-ranking-panel { overflow: hidden; border-radius: 12px; box-shadow: 0 6px 18px rgba(20,33,61,.07); }
+  .home-ranking-panel .sec-head.in-panel {
+    background: linear-gradient(100deg, var(--navy-deep), var(--navy-2) 70%, #27406E);
+    padding: 17px 18px 15px; align-items: center;
+  }
+  .home-ranking-panel .sec-head.in-panel h2 { color: #fff; font-size: 19px; }
+  .home-ranking-panel .sec-head.in-panel .sec-caption { color: #9DB1D4; }
+  .rank-row.top3 { background: linear-gradient(90deg, #FFF4E5, #fff 55%); }
+  .rank-row.top3 .rank-num { font-size: 19px; }
+  .wr-cell { display: block; }
+  .wr-mini { display: block; height: 5px; border-radius: 99px; background: #E8EBF1; margin-top: 5px; overflow: hidden; }
+  .wr-mini > span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1668DC, #4D8DFF); }
   .rank-head, .rank-row {
     display: grid; align-items: center; gap: 8px; padding: 7px 14px;
     grid-template-columns: 40px 1fr 64px 58px;
@@ -273,7 +356,7 @@
     font-size: 12px; font-weight: 800; color: var(--faint);
     background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--border);
   }
-  .rank-row { width: 100%; text-align: left; border-bottom: 1px solid var(--line); min-height: 54px; background: #fff; }
+  .rank-row { width: 100%; text-align: left; border-bottom: 1px solid var(--line); min-height: 60px; background: #fff; }
   .rank-row:last-of-type { border-bottom: none; }
   .rank-row:hover { background: #FFF9F1; }
   .rank-num { text-align: center; font-weight: 900; color: var(--faint); }
@@ -565,6 +648,15 @@
   details.bulk summary { cursor: pointer; font-weight: 800; font-size: 14px; padding: 8px 0; min-height: 36px; }
 
   /* ---------- 사이드 레일 · FAQ · CTA ---------- */
+  .rail-card { border-radius: 12px; box-shadow: 0 6px 18px rgba(20,33,61,.06); }
+  .rail-op { background: linear-gradient(170deg, #16263F, #0E1930); border-color: #16263F; color: #E6EEFB; }
+  .rail-op h2 { color: #fff; }
+  .rail-op h2 .dim { color: #8FA5C9 !important; }
+  .rail-op button { color: #E6EEFB; border-bottom-color: rgba(255,255,255,.12) !important; }
+  .rail-op button:hover { background: rgba(255,255,255,.07) !important; }
+  .rail-op .btn-ghost { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.28); color: #fff; }
+  .rail-op .btn-ghost:hover { background: rgba(242,140,19,.25); border-color: rgba(242,140,19,.6); }
+  .rail-op .wr-pill { background: rgba(77,141,255,.22); color: #9CC2FF; }
   .rail-op button { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 7px 2px; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 14px; }
   .rail-op button:last-child { border-bottom: none; }
   .rail-op button:hover { background: var(--surface-2); }
@@ -572,8 +664,21 @@
   .faq details:last-child { border-bottom: none; }
   .faq summary { cursor: pointer; font-weight: 800; padding: 12px 2px; min-height: 44px; font-size: 14.5px; }
   .faq p { color: var(--dim); font-size: 14px; line-height: 1.65; margin: 0 2px 14px; }
-  .cta-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 20px 22px; }
-  .cta-banner h2 { margin: 0; font-size: 19px; }
+  .cta-banner {
+    position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px;
+    color: #fff; border-radius: 14px; padding: 28px 30px; margin-top: 16px;
+    background:
+      radial-gradient(480px 240px at 96% -20%, rgba(242,140,19,.4), rgba(242,140,19,0) 62%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.04) 0 1px, transparent 1px 26px),
+      linear-gradient(110deg, #0B1529, #1D3057 72%, #27406E);
+    box-shadow: 0 16px 36px rgba(14,25,48,.26);
+  }
+  .cta-banner .cta-copy { flex: 1 1 320px; min-width: 0; }
+  .cta-banner h2 { margin: 10px 0 0; font-size: clamp(21px, 3vw, 27px); letter-spacing: -.02em; word-break: keep-all; }
+  .cta-banner h2 .hl { color: #FFB25E; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+  .cta-actions .btn-primary, .cta-actions .btn-ghost { min-height: 50px; padding: 12px 22px; font-size: 15px; }
+  @media (max-width: 560px) { .cta-banner { padding: 24px 20px; } .cta-actions { width: 100%; } .cta-actions > button { flex: 1 1 0; } }
   .cta-banner .sub { color: #B9C7E2; }
   .cta-banner .btn-primary { background: var(--orange); border-color: var(--orange); }
   .cta-banner .btn-primary:hover { background: var(--orange-strong); }
@@ -668,7 +773,8 @@
   <div id="tab-search">
     <section class="hero">
       <div class="hero-copy">
-        <h1>내전지지<span class="nj-dot" aria-hidden="true">.</span></h1>
+        <p class="hero-eyebrow"><i aria-hidden="true"></i>롤 5:5 내전을 위한 팬 페이지</p>
+        <h1>전적 보고, 메타 보고,<br />오늘 밤 <span class="hl">내전</span>까지 한 번에.</h1>
         <p class="hero-sub">소환사 전적부터 챔피언 룬·아이템 공략, 티어표, 칼바람 통계, 내전 팀짜기까지 한곳에서 확인하세요.</p>
         <div class="search-wrap">
           <form class="search-bar" id="search-form">
@@ -697,13 +803,18 @@
               <input id="summoner-tag" aria-label="태그 (선택)" placeholder="선택" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
             </label>
             <button type="submit" class="search-btn" id="search-btn" aria-label="검색하기">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><span class="search-btn-label">전적 검색</span>
             </button>
           </form>
           <div class="autocomplete hidden" id="autocomplete" role="listbox" aria-label="검색 후보"></div>
         </div>
         <p class="hero-hint">닉네임만 입력하시면 같은 이름의 소환사 목록이 나타납니다. 태그까지 아시면 이름#태그로 바로 이동합니다.</p>
-        <div class="hero-stats" id="hero-stats"><span>챔피언 <b>173</b></span><span>KR 솔로랭크 <b>에메랄드+</b> 통계</span><span>패치 <b>16.24</b></span></div>
+        <div class="hero-quick" aria-label="바로가기">
+          <button type="button" data-goto="guide">챔피언 공략</button>
+          <button type="button" data-goto="tier">챔피언 티어표</button>
+          <button type="button" data-goto="aram">칼바람 통계</button>
+          <button type="button" data-goto="multi">멀티서치</button>
+        </div>
         <p class="red bold small hidden" id="input-error" role="alert"></p>
         <div id="recent-wrap" class="hidden">
           <p class="small bold dim" style="margin:0">방금 검색</p>
@@ -719,10 +830,17 @@
           <b>VS</b>
           <span class="dot-row red"><i></i><i></i><i></i><i></i><i></i></span>
         </div>
+        <div class="lane-chips" aria-hidden="true"><span>탑</span><span>정글</span><span>미드</span><span>원딜</span><span>서폿</span></div>
         <h2>오늘 밤 내전, 팀 밸런스 맞춰서 뽑으세요</h2>
         <p class="desc">본인 롤 닉네임만 넣으시면 전적을 분석해 티어와 본포지션·부포지션을 자동으로 나눠 드립니다.</p>
         <button type="button" class="btn-primary" data-goto="team">내전 팀짜기 열기</button>
       </aside>
+      <div class="hero-stats" id="hero-stats">
+        <span class="hstat"><small>챔피언</small><b>173<span class="unit">명</span></b></span>
+        <span class="hstat"><small>분석한 게임</small><b>—</b></span>
+        <span class="hstat"><small>KR 솔로랭크 통계</small><b>에메랄드+</b></span>
+        <span class="hstat"><small>패치</small><b>16.24</b></span>
+      </div>
     </section>
     <!-- 아정당 정수기 배너 -->
     <a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="home-top-leaderboard" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
@@ -736,6 +854,21 @@
     <div id="search-result" class="block" style="scroll-margin-top:76px"></div>
     <div id="home-dashboard" class="block"></div>
     <div id="home-ranking" class="block"></div>
+    <section class="cta-banner" aria-label="내전 팀짜기">
+      <div class="cta-copy">
+        <div class="versus-dots" style="margin-top:0" aria-hidden="true">
+          <span class="dot-row blue"><i></i><i></i><i></i><i></i><i></i></span>
+          <b>VS</b>
+          <span class="dot-row red"><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
+        <h2>10명 모였으면, <span class="hl">밸런스 팀</span>은 내전지지가 뽑아 드립니다</h2>
+        <p class="sub">닉네임만 넣으면 티어와 본포지션·부포지션을 전적에서 분석해, 양 팀 전투력 차이가 가장 작은 조합으로 나눠 드립니다. 명단은 링크 하나로 공유됩니다.</p>
+      </div>
+      <div class="cta-actions">
+        <button type="button" class="btn-primary" data-goto="team">내전 팀짜기 열기</button>
+        <button type="button" class="btn-ghost" data-goto="multi">멀티서치로 10명 확인</button>
+      </div>
+    </section>
     <a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="home-infeed" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
       <span class="ad-tag">AD</span>
       <span class="ad-copy"><span class="ad-brand">아정당 정수기</span>
@@ -1028,22 +1161,28 @@ function fetchJson(url, timeoutMs) {
 }
 
 /* 아이콘: Data Dragon CDN 스프라이트 시트(챔피언·아이템·주문) + 룬 아이콘 */
-function spriteIcon(entry, alt, size, round) {
+function spriteIcon(entry, alt, size, round, letter) {
   size = size || 38;
   if (!entry) {
     return '<span class="icon' + (round ? " round" : "") + '" aria-hidden="true" style="width:' + size + "px;height:" + size + 'px">' + esc((alt || "?").slice(0, 1)) + "</span>";
   }
   var sprite = entry[entry.length - 3], x = entry[entry.length - 2], y = entry[entry.length - 1];
   var scale = size / 48;
-  /* 사진이 있는 아이콘은 첫 글자를 아예 그리지 않는다(겹쳐 보일 여지 자체를 없앰) */
+  /* 글자는 스프라이트 아래에 깔린다 — 사진이 로드되면 완전히 가려지고, 못 불러올 때만 보인다 */
   return '<span class="icon' + (round ? " round" : "") + '" role="img" aria-label="' + esc(alt) + '" title="' + esc(alt) +
     '" style="width:' + size + "px;height:" + size + 'px">' +
+    (letter ? '<span class="icon-letter" aria-hidden="true" style="font-size:' + Math.round(size * 0.42) + 'px">' + esc(letter) + "</span>" : "") +
     '<span class="sprite-fill" style="background-image:url(' + DDRAGON + PATCH + "/img/sprite/" + sprite +
     ");background-size:" + (480 * scale) + "px auto;background-position:" + (-x * scale) + "px " + (-y * scale) + 'px"></span></span>';
 }
+function champKey(id) { var e = champEntry(id); return e ? e[0] : null; }
+function champSplash(id) {
+  var k = champKey(id);
+  return k ? DDRAGON + "img/champion/splash/" + k + "_0.jpg" : "";
+}
 function champEntry(id) { return META ? META.champions[String(id)] : null; }
 function champName(id) { var e = champEntry(id); return e ? e[1] : ("챔피언 #" + id); }
-function champIcon(id, size, round) { return spriteIcon(champEntry(id), champName(id), size, round); }
+function champIcon(id, size, round) { return spriteIcon(champEntry(id), champName(id), size, round, champName(id).slice(0, 1)); }
 function itemEntry(id) { return META ? META.items[String(id)] : null; }
 function itemName(id) { var e = itemEntry(id); return e ? e[0] : ("아이템 #" + id); }
 function itemIcon(id, size) { return spriteIcon(itemEntry(id), itemName(id), size); }
@@ -1281,7 +1420,7 @@ function mainPositionOf(row) {
 }
 function tierBadge(tier) {
   if (tier == null) return '<span class="dim">-</span>';
-  var colors = ["#D97706", "#2F6FED", "#12805C", "#5D6B84", "#8A94A6", "#AEB6C4"];
+  var colors = ["#D97706", "#2F6FED", "#3E7CB1", "#5D6B84", "#8A94A6", "#AEB6C4"];
   var color = colors[Math.min(Math.max(tier, 0), colors.length - 1)];
   return '<span class="tier-badge" style="color:' + color + '">' + (tier === 0 ? "OP" : tier + "티어") + "</span>";
 }
@@ -1300,14 +1439,19 @@ function bindGuideButtons(scope) {
     });
   });
 }
+function dashArt(cap, row, metaLine) {
+  var splash = champSplash(row.id);
+  return '<span class="dash-art"><span class="art-letter" aria-hidden="true">' + esc(champName(row.id).slice(0, 1)) + "</span>" +
+    (splash ? '<img src="' + splash + '" alt="" loading="lazy" onerror="this.remove()" />' : "") +
+    '<span class="cap">' + cap + '</span><span class="art-name"><b>' + esc(champName(row.id)) +
+    "</b><span>" + esc(metaLine) + "</span></span></span>";
+}
 function dashCard(cap, row, big, sub) {
   var pos = mainPositionOf(row);
   return '<button type="button" class="dash-card" data-guide="' + row.id + ":" + (pos ? pos.name : "MID") +
-    '" aria-label="' + esc(champName(row.id)) + ' 공략 보기"><p class="cap">' + cap + "</p>" +
-    '<span class="who">' + champIcon(row.id, 44) + '<span><b style="font-size:17px">' + esc(champName(row.id)) +
-    '</b><br><span class="small dim">' + esc(pos ? POSITION_LABEL[pos.name] : "") + " · 전체 " +
-    (row.rank == null ? "-" : row.rank) + "위</span></span></span>" +
-    '<span class="big" style="display:block">' + big + '</span><span class="small dim">' + sub + "</span></button>";
+    '" aria-label="' + esc(champName(row.id)) + ' 공략 보기">' +
+    dashArt(cap, row, (pos ? POSITION_LABEL[pos.name] : "") + " · 전체 " + (row.rank == null ? "-" : row.rank) + "위") +
+    '<span class="dash-body"><span class="big">' + big + '</span><span class="dash-sub">' + sub + "</span></span></button>";
 }
 function renderDashboard(cache) {
   var rows = cache.rows;
@@ -1334,9 +1478,9 @@ function renderDashboard(cache) {
     }).filter(Boolean).sort(function (a, b) { return a.p.rank - b.p.rank; }).slice(0, 3);
     return '<div class="col"><h3>' + POSITION_LABEL[pos] + ' 메타</h3>' + top.map(function (t) {
       return '<button type="button" data-guide="' + t.row.id + ":" + pos + '">' +
-        '<b class="dim" style="width:14px">' + t.p.rank + "</b>" + champIcon(t.row.id, 30) +
+        '<b class="dim" style="width:14px;text-align:center">' + t.p.rank + "</b>" + champIcon(t.row.id, 34) +
         '<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>' +
-        esc(champName(t.row.id)) + '</b></span><span class="green bold">' + pct(t.p.winRate) + "</span></button>";
+        esc(champName(t.row.id)) + '</b></span><span class="wr-pill">' + pct(t.p.winRate) + "</span></button>";
     }).join("") + "</div>";
   }).join("") + "</div></section>";
   var el = $("home-dashboard");
@@ -1349,18 +1493,18 @@ function renderDashboard(cache) {
     rail.innerHTML = top5.map(function (r) {
       var pos = mainPositionOf(r);
       return '<button type="button" data-guide="' + r.id + ":" + (pos ? pos.name : "MID") + '">' +
-        '<b class="gold" style="width:16px;text-align:center">' + r.rank + "</b>" + champIcon(r.id, 32) +
-        '<span style="flex:1;min-width:0"><b>' + esc(champName(r.id)) + '</b> <span class="small dim">' +
-        esc(pos ? POSITION_LABEL[pos.name] : "") + '</span></span><span class="green bold">' + pct(r.winRate) + "</span></button>";
+        '<b style="width:16px;text-align:center;color:#FFB25E">' + r.rank + "</b>" + champIcon(r.id, 36) +
+        '<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>' + esc(champName(r.id)) + '</b> <span class="small" style="color:#8FA5C9">' +
+        esc(pos ? POSITION_LABEL[pos.name] : "") + '</span></span><span class="wr-pill">' + pct(r.winRate) + "</span></button>";
     }).join("");
     bindGuideButtons(rail);
   }
   var hs = $("hero-stats");
   if (hs) {
-    hs.innerHTML = "<span>챔피언 <b>" + Object.keys(META.champions).length + "</b></span>" +
-      (cache.matchCount ? "<span>분석한 게임 <b>" + cache.matchCount.toLocaleString() + "판</b></span>" : "") +
-      "<span>KR 솔로랭크 <b>" + esc(CHAMP_TIER_LABEL[cache.tier] || "에메랄드+") + "</b></span>" +
-      (PATCH ? "<span>패치 <b>" + esc(PATCH.replace(/\.1$/, "")) + "</b></span>" : "");
+    hs.innerHTML = '<span class="hstat"><small>챔피언</small><b>' + Object.keys(META.champions).length + '<span class="unit">명</span></b></span>' +
+      '<span class="hstat"><small>분석한 게임</small><b>' + (cache.matchCount ? cache.matchCount.toLocaleString() + '<span class="unit">판</span>' : "—") + "</b></span>" +
+      '<span class="hstat"><small>KR 솔로랭크 통계</small><b>' + esc(CHAMP_TIER_LABEL[cache.tier] || "에메랄드+") + "</b></span>" +
+      '<span class="hstat"><small>패치</small><b>' + (PATCH ? esc(PATCH.replace(/\.1$/, "")) : "—") + "</b></span>";
   }
 }
 
@@ -1379,12 +1523,13 @@ function renderHomeRanking() {
       '<span class="cell-r">승률</span><span class="cell-r hide-sm">픽률</span><span class="cell-r hide-sm">밴률</span><span class="cell-r hide-sm">KDA</span><span class="cell-r">티어</span></div>';
     top.forEach(function (row) {
       var pos = mainPositionOf(row);
-      html += '<button type="button" class="rank-row" data-guide="' + row.id + ":" + (pos ? pos.name : "MID") + '" aria-label="' + esc(champName(row.id)) + ' 공략 보기">' +
+      var wrBar = Math.max(4, Math.min(100, (row.winRate * 100 - 44) * 9));
+      html += '<button type="button" class="rank-row' + (row.rank <= 3 ? " top3" : "") + '" data-guide="' + row.id + ":" + (pos ? pos.name : "MID") + '" aria-label="' + esc(champName(row.id)) + ' 공략 보기">' +
         '<span class="rank-num' + (row.rank <= 3 ? " top" : "") + '">' + row.rank + trendHtml(row.rank, row.rankPrevPatch) + "</span>" +
-        '<span class="champ-cell">' + champIcon(row.id, 38) +
+        '<span class="champ-cell">' + champIcon(row.id, 44) +
         '<span style="min-width:0"><span class="nm">' + esc(champName(row.id)) + '</span><br><span class="ps">' +
         esc(pos ? (POSITION_LABEL[pos.name] || pos.name) : "") + "</span></span></span>" +
-        '<span class="cell-r bold green">' + pct(row.winRate) + "</span>" +
+        '<span class="cell-r wr-cell"><span class="bold green">' + pct(row.winRate) + '</span><span class="wr-mini"><span style="width:' + wrBar.toFixed(0) + '%"></span></span></span>' +
         '<span class="cell-r dim hide-sm">' + pct(row.pickRate) + "</span>" +
         '<span class="cell-r dim hide-sm">' + pct(row.banRate) + "</span>" +
         '<span class="cell-r dim hide-sm">' + row.kda.toFixed(2) + "</span>" +
@@ -1812,11 +1957,9 @@ function bindAramButtons(scope) {
 function aramDashCard(cap, row, big, sub) {
   var role = mainRoleOf(row);
   return '<button type="button" class="dash-card" data-aram="' + row.id +
-    '" aria-label="' + esc(champName(row.id)) + ' 칼바람 공략 보기"><p class="cap">' + cap + "</p>" +
-    '<span class="who">' + champIcon(row.id, 44) + '<span><b style="font-size:17px">' + esc(champName(row.id)) +
-    '</b><br><span class="small dim">' + esc(role ? roleLabel(role.name) : "") + " · 칼바람 " +
-    (row.rank == null ? "-" : row.rank) + "위</span></span></span>" +
-    '<span class="big" style="display:block">' + big + '</span><span class="small dim">' + sub + "</span></button>";
+    '" aria-label="' + esc(champName(row.id)) + ' 칼바람 공략 보기">' +
+    dashArt(cap, row, (role ? roleLabel(role.name) : "") + " · 칼바람 " + (row.rank == null ? "-" : row.rank) + "위") +
+    '<span class="dash-body"><span class="big">' + big + '</span><span class="dash-sub">' + sub + "</span></span></button>";
 }
 function renderAramList() {
   if (guideSelection && guideSelection.mode === "aram") { renderGuideDetail(); return; }
@@ -1895,7 +2038,7 @@ function renderAramRows() {
     groups[Math.min(5, Math.max(0, row.tier))].push(row);
   });
   var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-  var colors = ["#D97706", "#2F6FED", "#12805C", "#5D6B84", "#8A94A6", "#AEB6C4"];
+  var colors = ["#D97706", "#2F6FED", "#3E7CB1", "#5D6B84", "#8A94A6", "#AEB6C4"];
   html += '<section class="panel pad block"><h2 class="sec">칼바람 티어표</h2>' +
     labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
@@ -4254,7 +4397,7 @@ function renderTierBoard() {
       groups[Math.min(5, Math.max(0, p.tier))].push({ row: row, p: p });
     });
     var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-    var colors = ["#D97706", "#2F6FED", "#12805C", "#5D6B84", "#8A94A6", "#AEB6C4"];
+    var colors = ["#D97706", "#2F6FED", "#3E7CB1", "#5D6B84", "#8A94A6", "#AEB6C4"];
     board.innerHTML = '<section class="panel pad">' + labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.p.rank || 999) - (b.p.rank || 999); });
       if (!list.length) return "";
