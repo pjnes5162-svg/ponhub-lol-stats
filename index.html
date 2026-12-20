@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://naejeongg.com/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary" />
-<meta name="theme-color" content="#0F2A1D" />
+<meta name="theme-color" content="#FBFBFA" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"내전지지","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko-KR","url":"https://naejeongg.com/","description":"롤 5:5 내전을 위한 팬 페이지입니다. 리그 오브 레전드 소환사 전적 검색, 챔피언 룬·아이템 공략, 티어표, 칼바람 통계, 멀티서치, 내전 팀짜기","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
@@ -1041,31 +1041,292 @@
   footer a{color:var(--cream)}
   footer details summary{color:var(--mist)}
   .riot-notice{color:#8FAE94}
+
+  /* ===== v7: 심플 리디자인 =====
+     밝은 오프화이트 배경 + 진한 네이비 글자, 오렌지는 nj. 로고의 점처럼 작은 포인트만.
+     네모 카드 박스·테두리·그림자를 걷어내고 여백과 얇은 구분선으로 섹션을 나눈다. */
+  :root{
+    --bg:#FBFBFA; --bg-deep:#FBFBFA; --nav:#FBFBFA;
+    --surface:#FFFFFF; --surface-2:#F4F5F7; --panel:#FFFFFF;
+    --text:#16233F; --dim:#5B6B84; --border:#E6E8EC; --line:#E6E8EC;
+    --accent:#16233F; --accent-bright:#16233F;
+    --blue:#2F6FED; --red:#E5484D; --green:#178A50; --gold:#B26A00;
+    --orange:#F28C13; --orange-strong:#E67E00; --orange-soft:#F28C13;
+    --radius:12px;
+  }
+  html{overflow-x:clip}
+  body{background:#FBFBFA;background-attachment:scroll;color:var(--text);overflow-x:clip}
+  a{color:var(--text)}
+  .gold{color:#9A5B00} .accent{color:var(--text)}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+  .wrap{max-width:1120px}
+  main{padding:10px 0 64px}
+  section.block{margin-top:44px}
+  h1.page{font-size:24px}
+  h2.sec{font-size:17px;letter-spacing:-.01em}
+
+  /* 헤더: 흰 바탕 + 얇은 구분선, 그림자 없음 */
+  header.top{background:rgba(251,251,250,.94);border-bottom:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px)}
+  .brand{color:var(--text);font-size:18px;padding:12px 4px 6px 0;gap:9px}
+  .brand-logo{width:38px;height:38px;border-radius:10px;background:#10182B;border:none}
+  .brand small{color:var(--dim)}
+  .brand-dot{color:var(--orange)}
+  .patch-badge{background:#F0F1F4;color:var(--dim);font-weight:700}
+  .kbd-hint{color:var(--dim)}
+  .kbd-hint kbd{background:#fff;border:1px solid var(--line);border-bottom-width:2px;color:var(--dim)}
+  .nav-row{padding-bottom:0}
+  nav.tabs{background:transparent;border:none;border-radius:0;padding:0;gap:0;width:100%}
+  nav.tabs button{flex:1;min-width:0;border-radius:0;color:var(--dim);min-height:46px;padding:12px 2px;font-size:13.5px;font-weight:700;letter-spacing:-.02em}
+  nav.tabs button:hover{background:transparent;color:var(--text)}
+  nav.tabs button[aria-pressed="true"]{background:transparent;color:var(--text);font-weight:900}
+  nav.tabs button[aria-pressed="true"]::after{left:18%;right:18%;bottom:-1px;height:2.5px;background:var(--orange)}
+  @media(max-width:560px){nav.tabs button{font-size:12.5px;padding:11px 0;letter-spacing:-.04em}}
+  @media(min-width:640px){nav.tabs button{font-size:14.5px}}
+
+  /* 버튼·칩·입력: 네이비 채움 / 얇은 테두리 */
+  .btn-primary{background:var(--text);color:#fff;border:1px solid var(--text);border-radius:999px;box-shadow:none;font-weight:800;padding:10px 20px}
+  .btn-primary:hover{background:#24365C}
+  .btn-ghost{background:#fff;border:1px solid var(--line);border-radius:999px;color:var(--text)}
+  .btn-ghost:hover{border-color:#C9CEDA;background:#fff}
+  .chip{background:#fff;border:1px solid var(--line);color:var(--dim)}
+  .chip:hover{border-color:#C9CEDA;color:var(--text)}
+  .chip[data-on="true"]{background:var(--text);border-color:var(--text);color:#fff}
+  input.field,select.field,textarea.field{background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--text)}
+  input.field:focus,select.field:focus,textarea.field:focus{border-color:var(--text);box-shadow:none}
+  input.field::placeholder,textarea.field::placeholder{color:#9AA5B8}
+  .toggle-btn{border:1px solid var(--line);color:var(--dim);background:#fff}
+  .toggle-btn[data-on="true"]{border-color:var(--text);color:#fff;background:var(--text)}
+  .notice-box{border:none;border-radius:12px;background:#FFF4E2;color:#8A5200}
+  .error-box{border:none;border-radius:12px;background:#FDECEC;color:#A4232A}
+  .auto-note{border:none;border-radius:12px;background:#F0F1F4;color:var(--text)}
+  .auto-note b{color:var(--text)}
+  .cand-list button{background:#fff;border:1px solid var(--line);color:var(--text);border-radius:12px}
+  .cand-list button:hover{border-color:#C9CEDA;background:#fff}
+  .autocomplete{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(22,35,63,.12);color:var(--text)}
+  .autocomplete button:hover,.autocomplete button:focus-visible,.autocomplete button[data-active="true"]{background:#F4F5F7}
+
+  /* 히어로: 큰 박스 없이 제목 + 알약 검색창만 */
+  .hero{--text:#16233F;--dim:#5B6B84;display:block;text-align:left;color:var(--text);
+    background:none;border:none;border-radius:0;box-shadow:none;padding:34px 0 0;overflow:visible}
+  .hero::before{content:none}
+  @media(min-width:900px){.hero{padding:48px 0 0}}
+  .hero h1{font-size:clamp(32px,5vw,42px);line-height:1.1;color:var(--text);text-shadow:none}
+  .hero h1 .nj-dot{color:var(--orange)}
+  .hero-sub{color:var(--dim);font-size:15px;max-width:600px}
+  .search-wrap{max-width:680px;margin:22px 0 0}
+  .search-bar{background:#fff;color:var(--text);border:1.5px solid #D9DDE6;border-radius:999px;
+    padding:7px 7px 7px 20px;box-shadow:0 2px 14px rgba(22,35,63,.06)}
+  .search-bar:focus-within{border-color:var(--text);box-shadow:0 2px 14px rgba(22,35,63,.08)}
+  .search-bar .cap{color:#9AA5B8}
+  .search-bar .name-field input,.search-bar select{color:var(--text)}
+  .search-bar input::placeholder{color:#9AA5B8}
+  .search-bar .divider{background:var(--line)}
+  .tag-chip{background:#F4F5F7;border-radius:999px;padding:5px 10px}
+  .tag-chip span,.tag-chip input{color:var(--dim)}
+  .search-btn{width:48px;height:48px;border-radius:50%;background:var(--text);color:#fff;box-shadow:none}
+  .search-btn:hover{background:#24365C}
+  .hero-hint{color:var(--dim);font-size:13px}
+  .hero-stats{justify-content:flex-start;color:var(--dim);border-top:none;padding-top:0;margin-top:14px;gap:6px 18px}
+  .hero-stats b{color:var(--text)}
+  .hero .chip{background:#fff;border-color:var(--line);color:var(--dim)}
+  .hero .chip:hover{border-color:#C9CEDA;color:var(--text)}
+  #recent-wrap .dim{color:var(--dim)}
+  @media(max-width:560px){
+    .hero{padding:26px 0 0;border-radius:0}
+    .search-bar{padding:6px 6px 6px 14px}
+    .search-btn{width:44px;height:44px}
+  }
+
+  /* 내전 팀짜기 진입: 카드 대신 구분선 아래 한 줄 안내 + 작은 마스코트 */
+  .hero-team{--text:#16233F;--dim:#5B6B84;color:var(--text);background:none;border:none;border-radius:0;
+    box-shadow:none;border-top:1px solid var(--line);margin-top:30px;padding:22px 0 4px;display:block}
+  .hero-team-top{display:flex;align-items:center;justify-content:flex-start;gap:10px}
+  .hero-team-cap{color:var(--dim);font-size:12.5px;font-weight:800;letter-spacing:.04em}
+  .hero-team .mascot{width:42px;height:auto;margin:0}
+  .versus-dots{margin-top:12px}
+  .versus-dots .blue i{background:var(--blue)}
+  .versus-dots .red i{background:var(--red)}
+  .versus-dots b{color:#9AA5B8}
+  .hero-team h2{font-size:19px;margin-top:10px}
+  .hero-team .desc{color:var(--dim);margin:8px 0 16px;max-width:560px}
+  .hero-team .btn-primary{width:auto;min-height:46px;padding:11px 22px}
+  @media(max-width:560px){.hero-team{padding:20px 0 2px}.hero-team h2{font-size:18px}}
+
+  /* 패널·카드 전부 해체: 배경·테두리·그림자 없이 여백과 구분선만 */
+  .panel,.rail-card,.multi-card,.summoner-list{
+    background:transparent !important;border:none;border-radius:0;box-shadow:none;color:var(--text)}
+  .pad{padding:0}
+  section.panel.block{border-top:1px solid var(--line);padding-top:30px}
+  .rail-card{padding:22px 0;border-top:1px solid var(--line)}
+  .rail-card h2::before,.sec-head h2::before,footer h3::before{content:none}
+  aside.rail{gap:0}
+  .grid2{gap:28px}
+  .multi-grid{gap:0}
+  .multi-card{padding:18px 0;border-bottom:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .list-rows>li,.roster>li{border-bottom:1px solid var(--line)}
+  .rail-op button{border-bottom:1px solid var(--line);color:var(--text)}
+  .rail-op button:last-child{border-bottom:none}
+
+  /* 오늘의 메타: 카드 나열 대신 행 리스트 */
+  #home-dashboard,#home-ranking{margin-top:48px}
+  .sec-head{margin-bottom:6px}
+  .sec-head h2{font-size:19px}
+  .sec-caption{color:#9AA5B8}
+  .sec-head.in-panel{padding:0;margin-bottom:6px}
+  .home-ranking-panel{overflow:visible;border-radius:0}
+  .dash-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:0}
+  @media(min-width:760px){.dash-grid{grid-template-columns:1fr 1fr;column-gap:40px}}
+  .dash-card{text-align:left;width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);
+    border-radius:0;box-shadow:none;color:var(--text);padding:16px 2px}
+  .dash-card:hover{border-color:var(--line);background:#F7F8FA}
+  .dash-card .cap{color:var(--dim);font-size:12.5px;font-weight:800}
+  .dash-card .who{margin-top:8px}
+  .dash-card .big{font-size:21px;margin-top:8px}
+  .pos-meta{gap:0 32px;margin-top:8px}
+  .pos-meta .col{padding:16px 0;border:none;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+  .pos-meta button:hover{background:#F7F8FA}
+  .ranking-more{color:var(--text);border-top:none;font-weight:800}
+  .ranking-more:hover{background:#F7F8FA}
+
+  /* 표·랭킹: 머리글은 옅은 글자, 행은 구분선 */
+  .rank-head,.summoner-cols{background:transparent;color:#9AA5B8;border:none;border-bottom:1px solid #D9DDE6}
+  .rank-row,.summoner-row{border-bottom:1px solid var(--line);color:var(--text);padding-left:2px;padding-right:2px}
+  .rank-row:hover,.summoner-row:hover{background:#F7F8FA}
+  .rank-num{color:#9AA5B8} .rank-num.top{color:var(--orange-strong)}
+  .summoner-rank{color:#9AA5B8}
+  .summoner-list-head{padding:0 0 12px}
+  .icon{background-color:#F0F1F4;color:var(--dim)}
+  .wr-bar{background:#F3C6C8} .wr-bar>div{background:var(--blue)}
+  .power-bar{background:var(--red)} .power-bar>div{background:var(--blue)}
+
+  /* 티어표 */
+  .tier-label{border-radius:8px;min-height:52px;font-size:15px}
+  .tier-row{grid-template-columns:52px 1fr}
+  .tier-champ{background:transparent;border:none;border-radius:10px;color:var(--text)}
+  .tier-champ:hover{border-color:transparent;background:#F4F5F7}
+
+  /* 공략 내부: 작은 박스들도 구분선·여백으로 */
+  .pos-meta .col,.rune-card,.stage-col,.role-cell,.chart-box,.match-summary,.most-detail{
+    background:transparent;border:none;border-radius:0;box-shadow:none}
+  .rune-card{padding:16px 0;border-bottom:1px solid var(--line)}
+  .rune-card.first{border-color:var(--line);background:transparent}
+  .stage-col{padding:16px 0;border-top:1px solid var(--line)}
+  .role-cell{padding:14px 0;border-bottom:1px solid var(--line)}
+  .role-cell .cap{color:var(--dim)}
+  .chart-box{padding:8px 0}
+  .match-summary{padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .most-detail{padding:12px 0 16px;border-bottom:1px solid var(--line)}
+  .build-list li,.counter-col button,.stat-cell{background:transparent}
+  .build-list li{padding:10px 0;border-bottom:1px solid var(--line);border-radius:0}
+  .counter-col button{border-radius:10px}
+  .counter-col button:hover{background:#F4F5F7}
+  .skill-order li{border:1px solid var(--line);background:#fff}
+  .skill-order li.ult{border-color:var(--orange);color:var(--orange-strong)}
+  .pos-bar{background:transparent;padding:10px 0;border-bottom:1px solid var(--line);border-radius:0}
+  .pos-bar .track{background:#ECEEF2}
+  .pos-bar .track>div{background:var(--text)}
+  .stat-cell{padding:10px 0}
+  .season-chip{background:#fff;border:1px solid var(--line);color:var(--dim)}
+  .stage-col h3 .stage-no{color:var(--orange-strong)}
+
+  /* 프로필 헤더: 박스 없이 구분선 */
+  .profile-head{--text:#16233F;--dim:#5B6B84;color:var(--text);background:none;border:none;border-radius:0;
+    box-shadow:none;border-bottom:1px solid var(--line);padding:10px 0 24px}
+  .avatar{background:#F0F1F4;border:1px solid var(--line);color:var(--dim);border-radius:50%}
+  .summoner-who .avatar{border-radius:50%}
+  .level-badge{background:var(--text);border:2px solid #FBFBFA;color:#fff}
+  .meta-chip{border:1px solid var(--line);background:#fff;color:var(--dim)}
+  .meta-chip b{color:var(--text)}
+  .profile-seasons .season-chip{background:#fff;border-color:var(--line);color:var(--dim)}
+  .region-chip{background:#F0F1F4;color:var(--text)}
+  .btn-refresh{background:var(--text);color:#fff;box-shadow:none;border-radius:999px}
+  .btn-refresh:hover{background:#24365C}
+  .profile-actions{border-top:1px solid var(--line)}
+  .profile-head .btn-ghost{background:#fff;border-color:var(--line);color:var(--text)}
+  .profile-head .btn-ghost:hover{background:#fff;border-color:#C9CEDA}
+  .profile-head .btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+  .profile-head .btn-primary:hover{background:#24365C}
+  @media(max-width:639px){.profile-update{border-top:1px solid var(--line)}}
+
+  /* 경기 목록: 카드 대신 행 */
+  .match-list{gap:0;margin-top:4px}
+  .match-card{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;overflow:visible}
+  .match-card.win,.match-card.lose,.match-card.remake{background:transparent;border-color:var(--line)}
+  .match-result.win{color:var(--blue)} .match-result.lose{color:var(--red)}
+  .match-champ .lv{background:var(--text);border-color:#FBFBFA;color:#fff}
+  .match-items .empty-item,.detail-items .empty-item{background:#F0F1F4;border:none}
+  .match-teams li span{color:var(--dim)} .match-teams li.me span{color:var(--text)}
+  .match-detail-btn{border-top:none;background:transparent;color:var(--dim);text-align:left;padding:8px 2px 12px}
+  .match-detail-btn:hover{background:transparent;color:var(--text)}
+  .match-detail{border-top:1px dashed var(--line);background:transparent;padding:14px 0}
+  .detail-row{border-bottom:1px solid var(--line);border-radius:0}
+  .detail-row.me{background:#F4F5F7;outline:none}
+  .detail-num{color:var(--dim)}
+  .dmg-bar{background:#ECEEF2}
+  .badge-mvp{background:var(--orange);color:#fff} .badge-ace{background:#E4D8F5;color:#4B2A7A}
+
+  /* 팀 결과: 색 띠 대신 위쪽 얇은 색선 */
+  .team-cols{gap:28px}
+  .team-card{border:none;border-radius:0;padding:16px 0 4px;background:transparent}
+  .team-card.blue{border-top:2.5px solid var(--blue);background:transparent}
+  .team-card.red{border-top:2.5px solid var(--red);background:transparent}
+  .lane-badge{background:#F0F1F4;color:var(--dim)}
+  .result-logo{border:none;border-radius:12px}
+
+  /* CTA·광고: 튀지 않게 */
+  .cta-banner{--text:#16233F;--dim:#5B6B84;color:var(--text);background:none;border:none;border-radius:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0}
+  .cta-banner .btn-primary{background:var(--text);color:#fff;border-color:var(--text)}
+  .cta-banner .btn-primary:hover{background:#24365C}
+  .cta-banner .btn-ghost{background:#fff;border-color:var(--line);color:var(--text)}
+  .cta-banner .btn-ghost:hover{background:#fff;border-color:#C9CEDA}
+  .ad-slot{border:1px solid var(--line);border-radius:14px;color:var(--dim);background:#fff}
+  .ad-creative{background:#fff;border:1px solid var(--line);color:var(--text);box-shadow:none}
+  .ad-creative:hover{border-color:#C9CEDA}
+  .ad-slot .ad-tag,.ad-creative .ad-tag{color:#9AA5B8;background:transparent;border:none}
+  .ad-brand{color:var(--dim)} .ad-brand::before{background:var(--orange)}
+  .ad-headline{font-size:17px}
+  .ad-sub{color:var(--dim)}
+  .ad-cta{background:var(--text);color:#fff;box-shadow:none}
+  .ad-purifier{filter:none}
+  .ad-chips span{background:#F4F5F7;border:none;color:var(--dim)}
+  .ad-points{color:var(--dim)} .ad-points li::before{background:#C9CEDA}
+  .ad-rect .ad-headline,.ad-half .ad-headline{font-size:21px}
+
+  /* 푸터: 블록 없이 구분선 */
+  footer{--text:#16233F;--dim:#5B6B84;background:none;border:none;border-radius:0;box-shadow:none;
+    border-top:1px solid var(--line);padding:28px 0 8px;margin-top:56px;color:var(--dim)}
+  footer h3{color:var(--text)}
+  footer a{color:var(--text)}
+  footer details summary{color:var(--dim)}
+  .riot-notice{color:#9AA5B8}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="mascot-body" x1="0" y1="0" x2="0" y2="1">
-  <stop offset="0" stop-color="#AEC3B0"/><stop offset="1" stop-color="#6B9071"/>
+  <stop offset="0" stop-color="#B9D2F2"/><stop offset="1" stop-color="#5B8BD4"/>
 </linearGradient>
 <symbol id="mascot" viewBox="0 0 160 150">
-  <ellipse cx="52" cy="140" rx="17" ry="7" fill="#375534"/>
-  <ellipse cx="108" cy="140" rx="17" ry="7" fill="#375534"/>
-  <circle cx="46" cy="40" r="14" fill="#6B9071"/><circle cx="46" cy="40" r="7" fill="#AEC3B0"/>
-  <circle cx="114" cy="40" r="14" fill="#6B9071"/><circle cx="114" cy="40" r="7" fill="#AEC3B0"/>
+  <ellipse cx="52" cy="140" rx="17" ry="7" fill="#2C4A73"/>
+  <ellipse cx="108" cy="140" rx="17" ry="7" fill="#2C4A73"/>
+  <circle cx="46" cy="40" r="14" fill="#5B8BD4"/><circle cx="46" cy="40" r="7" fill="#B9D2F2"/>
+  <circle cx="114" cy="40" r="14" fill="#5B8BD4"/><circle cx="114" cy="40" r="7" fill="#B9D2F2"/>
   <path d="M80 30c34 0 54 24 54 58 0 30-20 46-54 46S26 118 26 88c0-34 20-58 54-58z" fill="url(#mascot-body)"/>
-  <ellipse cx="80" cy="112" rx="30" ry="19" fill="#E3EED4" opacity=".85"/>
-  <ellipse cx="24" cy="98" rx="10" ry="15" fill="#6B9071" transform="rotate(18 24 98)"/>
-  <ellipse cx="136" cy="98" rx="10" ry="15" fill="#6B9071" transform="rotate(-18 136 98)"/>
-  <path d="M80 30c0-8 2-13 7-18" fill="none" stroke="#375534" stroke-width="4" stroke-linecap="round"/>
-  <path d="M87 12c-9-7-20-6-25 1 7 6 18 6 25-1z" fill="#375534"/>
-  <path d="M88 11c3-10 12-15 20-13-1 9-9 15-20 13z" fill="#6B9071"/>
+  <ellipse cx="80" cy="112" rx="30" ry="19" fill="#EAF1FC" opacity=".85"/>
+  <ellipse cx="24" cy="98" rx="10" ry="15" fill="#5B8BD4" transform="rotate(18 24 98)"/>
+  <ellipse cx="136" cy="98" rx="10" ry="15" fill="#5B8BD4" transform="rotate(-18 136 98)"/>
+  <path d="M80 30c0-8 2-13 7-18" fill="none" stroke="#2C4A73" stroke-width="4" stroke-linecap="round"/>
+  <path d="M87 12c-9-7-20-6-25 1 7 6 18 6 25-1z" fill="#2C4A73"/>
+  <path d="M88 11c3-10 12-15 20-13-1 9-9 15-20 13z" fill="#5B8BD4"/>
   <circle cx="80" cy="8" r="6" fill="#F5A623"/>
-  <ellipse cx="57" cy="80" rx="13" ry="16" fill="#F7FBEE"/>
-  <ellipse cx="103" cy="80" rx="13" ry="16" fill="#F7FBEE"/>
-  <circle cx="59" cy="84" r="7.5" fill="#0F2A1D"/><circle cx="101" cy="84" r="7.5" fill="#0F2A1D"/>
-  <circle cx="62" cy="80" r="2.6" fill="#F7FBEE"/><circle cx="104" cy="80" r="2.6" fill="#F7FBEE"/>
-  <path d="M72 98c3 4 13 4 16 0" fill="none" stroke="#0F2A1D" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="57" cy="80" rx="13" ry="16" fill="#FFFFFF"/>
+  <ellipse cx="103" cy="80" rx="13" ry="16" fill="#FFFFFF"/>
+  <circle cx="59" cy="84" r="7.5" fill="#16233F"/><circle cx="101" cy="84" r="7.5" fill="#16233F"/>
+  <circle cx="62" cy="80" r="2.6" fill="#FFFFFF"/><circle cx="104" cy="80" r="2.6" fill="#FFFFFF"/>
+  <path d="M72 98c3 4 13 4 16 0" fill="none" stroke="#16233F" stroke-width="3.5" stroke-linecap="round"/>
   <ellipse cx="40" cy="97" rx="8" ry="5" fill="#F5A623" opacity=".45"/>
   <ellipse cx="120" cy="97" rx="8" ry="5" fill="#F5A623" opacity=".45"/>
 </symbol>
@@ -1139,10 +1400,6 @@
         </div>
         <p class="hero-hint">닉네임만 입력하시면 같은 이름의 소환사 목록이 나타납니다. 태그까지 아시면 이름#태그로 바로 이동합니다.</p>
         <div class="hero-stats" id="hero-stats"><span>챔피언 <b>173</b></span><span>KR 솔로랭크 <b>에메랄드+</b> 통계</span><span>패치 <b>16.24</b></span></div>
-        <div class="mascot-row">
-          <svg class="mascot mascot-bob" role="img" aria-label="내전지지 마스코트 세이지 말랑이"><use href="#mascot"/></svg>
-          <p class="mascot-bubble">오늘 밤 내전, 같이 뽑자!<small>닉네임만 넣으시면 팀 밸런스까지 맞춰 드려요.</small></p>
-        </div>
         <p class="red bold small hidden" id="input-error" role="alert"></p>
         <div id="recent-wrap" class="hidden">
           <p class="small bold dim" style="margin:0">방금 검색</p>
