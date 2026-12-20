@@ -544,6 +544,87 @@
   footer details summary{cursor:pointer;font-weight:700;color:var(--dim);padding:6px 0}
   :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   @media(min-width:760px){.rank-head,.rank-row{grid-template-columns:46px 1fr 74px 74px 74px 64px 70px}}
+
+  /* ===== 1순위: 최근 경기·경기 상세·모스트 상세·큐 필터·LP 그래프 ===== */
+  .queue-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .match-summary{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.22);font-size:13.5px}
+  .match-summary b{font-size:16px}
+  .match-list{display:grid;gap:10px;margin-top:12px}
+  .match-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:rgba(0,0,0,.2)}
+  .match-card.win{border-color:rgba(63,140,255,.65);background:linear-gradient(90deg,rgba(63,140,255,.20),rgba(16,28,56,.55) 42%)}
+  .match-card.lose{border-color:rgba(240,86,74,.55);background:linear-gradient(90deg,rgba(240,86,74,.18),rgba(16,28,56,.55) 42%)}
+  .match-card.remake{border-color:rgba(157,176,212,.5)}
+  .match-main{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 14px}
+  .match-result{font-weight:900;font-size:16px}
+  .match-result.win{color:var(--accent-bright)} .match-result.lose{color:#ff8a80} .match-result.remake{color:var(--dim)}
+  .match-meta{font-size:12px;color:var(--dim);line-height:1.55;margin-top:3px;word-break:keep-all}
+  .match-self{display:flex;align-items:center;gap:12px;min-width:0}
+  .match-champ{position:relative;flex-shrink:0}
+  .match-champ .lv{position:absolute;right:-5px;bottom:-5px;background:#0a1736;border:1px solid var(--border);border-radius:99px;font-size:10.5px;font-weight:900;padding:2px 6px;line-height:1}
+  .match-spells{display:grid;gap:3px;flex-shrink:0}
+  .match-kda{min-width:0}
+  .match-kda .score{font-size:17px;font-weight:900;white-space:nowrap}
+  .match-kda .sub2{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.5;word-break:keep-all}
+  .match-items{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:210px}
+  .match-items .icon{border-radius:7px}
+  .match-items .empty-item{width:30px;height:30px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid rgba(36,54,95,.7)}
+  .match-teams{display:none}
+  @media(min-width:900px){
+    .match-main{grid-template-columns:96px minmax(230px,1.15fr) minmax(190px,.9fr) auto}
+    .match-teams{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+    .match-teams ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+    .match-teams li{display:flex;align-items:center;gap:6px;font-size:12px;min-width:0}
+    .match-teams li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d8f5}
+    .match-teams li.me span{color:#fff;font-weight:900}
+  }
+  .match-detail-btn{width:100%;padding:10px 14px;min-height:42px;border-top:1px solid rgba(36,54,95,.65);background:rgba(0,0,0,.22);font-weight:800;font-size:13.5px;color:var(--accent-bright)}
+  .match-detail-btn:hover{background:rgba(63,140,255,.14)}
+  .match-detail{border-top:1px solid rgba(36,54,95,.65);padding:14px;background:rgba(4,9,24,.45)}
+  .team-detail{margin-top:14px}
+  .team-detail:first-child{margin-top:0}
+  .team-detail-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:8px}
+  .team-detail-head h4{margin:0;font-size:15px}
+  .detail-row{display:grid;grid-template-columns:minmax(150px,1.35fr) 92px minmax(110px,1fr) 150px;gap:10px;align-items:center;padding:8px 9px;border-radius:10px;border-bottom:1px solid rgba(36,54,95,.5)}
+  .detail-row.me{background:rgba(63,140,255,.14);outline:1px solid rgba(63,140,255,.35)}
+  .detail-who{display:flex;align-items:center;gap:9px;min-width:0}
+  .detail-who button{text-align:left;min-width:0;padding:0}
+  .detail-who .nm{display:block;font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .detail-who .tm{display:block;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .detail-kda{font-weight:900;font-size:13.5px;white-space:nowrap}
+  .detail-kda small{display:block;color:var(--dim);font-weight:600;margin-top:2px}
+  .dmg-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:5px}
+  .dmg-bar>div{height:100%;background:#ef4d8a;border-radius:99px}
+  .detail-num{font-size:12.5px;color:#c9d8f5;line-height:1.5}
+  .detail-items{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+  .detail-items .empty-item{width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.06);border:1px solid rgba(36,54,95,.7)}
+  .badge-mvp{display:inline-block;border-radius:6px;padding:1px 6px;font-size:10.5px;font-weight:900;background:var(--gold);color:#0a1736;margin-left:5px;vertical-align:1px}
+  .badge-ace{background:#c08ff0}
+  @media(max-width:760px){
+    .match-main{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px}
+    .match-items{grid-column:1/-1;justify-content:flex-start;max-width:none;padding-left:82px}
+    .match-kda .score{font-size:15.5px;white-space:normal}
+    .match-self{gap:8px}
+    .detail-row{grid-template-columns:minmax(0,1fr) 84px;gap:8px}
+    .detail-num{grid-column:1}
+    .detail-items{grid-column:2;grid-row:2;align-content:flex-start}
+  }
+  @media(max-width:420px){.match-items{padding-left:0}}
+  .most-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .most-row-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:2px 0}
+  .most-detail{margin:4px 0 12px 56px;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.24)}
+  @media(max-width:639px){.most-detail{margin-left:0}}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  @media(min-width:760px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+  .stat-cell{background:rgba(255,255,255,.04);border-radius:10px;padding:9px 11px;min-width:0}
+  .stat-cell .cap{font-size:11.5px;color:var(--dim);font-weight:800}
+  .stat-cell .val{font-size:16px;font-weight:900;margin-top:3px;white-space:nowrap}
+  .versus-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+  .versus-list li{display:flex;align-items:center;gap:9px;font-size:13px}
+  .versus-list .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+  .lp-chart{width:100%;height:auto;display:block}
+  .lp-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:13px;color:var(--dim)}
+  .lp-legend b{color:var(--text)}
+  .updated-line{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 </style>
 </head>
 <body>
@@ -648,7 +729,7 @@
     </section>
     <section class="panel pad block faq">
       <h2 class="sec">자주 묻는 질문</h2>
-      <details><summary>롤 전적검색은 어떻게 해?</summary><p>위 검색창에 소환사 닉네임을 입력하고 엔터를 누르면 돼. 태그(#KR1 같은 부분)를 몰라도 닉네임만으로 찾아주고, 같은 닉네임이 여러 명이면 후보 중에서 골라주면 돼. 티어, 승패, 승률, 모스트 챔피언, 포지션 분포를 한 화면에서 볼 수 있어.</p></details>
+      <details><summary>롤 전적검색은 어떻게 해?</summary><p>위 검색창에 소환사 닉네임을 입력하고 엔터를 누르면 돼. 태그(#KR1 같은 부분)를 몰라도 닉네임만으로 찾아주고, 같은 닉네임이 여러 명이면 후보 중에서 골라주면 돼. 티어, 승패, 승률, LP 그래프, 모스트 챔피언 상세, 포지션 분포, 최근 경기 목록까지 한 화면에서 볼 수 있어. 최근 경기는 솔로랭크·자유랭크·칼바람으로 걸러볼 수 있고, 경기를 누르면 양 팀 10명의 KDA·아이템·딜량까지 펼쳐져.</p></details>
       <details><summary>챔피언 룬이랑 아이템은 어디서 봐?</summary><p>챔피언 공략 탭에서 챔피언을 누르면 추천 룬, 핵심 아이템, 시작 아이템, 신발, 스킬 순서, 소환사 주문, 상대하기 힘든·쉬운 챔피언까지 나와. 티어 구간(골드, 에메랄드+, 마스터+ 등)을 바꿔서 내 티어 기준 통계로도 볼 수 있어.</p></details>
       <details><summary>티어표는 어떤 기준으로 매겨져?</summary><p>KR 솔로랭크 통계의 승률·픽률·밴률을 종합한 OP.GG 챔피언 티어를 포지션별로 보여줘. 기본값은 에메랄드+ 구간이고, 패치가 바뀌면 통계도 같이 갱신돼.</p></details>
       <details><summary>멀티서치는 뭐야?</summary><p>챔피언 선택창에서 복사한 로비 참가 문구나 닉네임 목록을 한 번에 붙여넣으면, 최대 10명의 티어와 모스트 챔피언을 동시에 검색해줘. 내전 명단에 전부 추가하는 버튼도 있어.</p></details>
@@ -1587,7 +1668,45 @@ function loadSeason() {
     return seasonCache;
   }, function () { return null; });
 }
-function searchSummoner(name, tag, region) {
+function normalizeMost(c) {
+  return {
+    id: c.champion_id, play: num(c.games) || 0, win: num(c.wins) || 0,
+    lose: num(c.losses) || 0, winRate: num(c.win_rate),
+    kda: num(c.kda), kills: num(c.kills), deaths: num(c.deaths), assists: num(c.assists),
+    dmgPerMin: num(c.damage_dealt_per_min), takenPerMin: num(c.damage_taken_per_min),
+    csPerMin: num(c.cs_per_min), goldDiff15: num(c.gold_diff_15), cs15: num(c.cs_15),
+    aiScore: num(c.ai_score), dmgShare: num(c.damage_per_team), goldShare: num(c.gold_per_team),
+    versus: (Array.isArray(c.stats_by_enemy) ? c.stats_by_enemy : [])
+      .filter(function (v) { return v && v.champion_id > 0 && (num(v.games) || 0) > 0; })
+      .map(function (v) {
+        return { id: v.champion_id, play: num(v.games) || 0, win: num(v.wins) || 0,
+          lose: num(v.losses) || 0, winRate: num(v.win_rate), kda: num(v.kda) };
+      })
+      .sort(function (a, b) { return b.play - a.play; }).slice(0, 6)
+  };
+}
+function mostByQueue(champStat, key) {
+  var stats = champStat && champStat.counter_champion_stats && champStat.counter_champion_stats[key];
+  if (!stats) return { most: [], positionRate: null, total: 0 };
+  var byPos = stats.enemy_champion_stats || {};
+  var all = byPos.All || [];
+  var totalRow = all.filter(function (c) { return c && c.champion_id === 0; })[0];
+  var posNames = { Top: "탑", Jungle: "정글", Middle: "미드", Bot: "원딜", Supporter: "서폿" };
+  var most = all.filter(function (c) { return c && c.champion_id > 0; }).slice(0, 10).map(function (c) {
+    var m = normalizeMost(c);
+    m.positions = Object.keys(posNames).map(function (pos) {
+      var row = (byPos[pos] || []).filter(function (x) { return x && x.champion_id === c.champion_id; })[0];
+      return row ? { label: posNames[pos], play: num(row.games) || 0, win: num(row.wins) || 0,
+        winRate: num(row.win_rate) } : null;
+    }).filter(function (x) { return x && x.play > 0; })
+      .sort(function (a, b) { return b.play - a.play; });
+    return m;
+  });
+  return { most: most, positionRate: stats.position_rate || null,
+    total: totalRow ? (num(totalRow.games) || 0) : 0 };
+}
+function searchSummoner(name, tag, region, opts) {
+  opts = opts || {};
   var basicUrl = DEEPLOL + "/summoner/summoner?" + new URLSearchParams({
     riot_id_name: name, riot_id_tag_line: tag, platform_id: region
   }).toString();
@@ -1605,8 +1724,17 @@ function searchSummoner(name, tag, region) {
       }).toString();
       return fetchJson(url, 25000).catch(function () { return null; });
     });
-    return Promise.all([realtimeP, champStatP]).then(function (results) {
-      var realtime = results[0], champStat = results[1];
+    /* 전적 갱신 시간 + LP 그래프(티어 차트)도 같이 받아온다 */
+    var updatedP = opts.light ? Promise.resolve(null)
+      : fetchJson(DEEPLOL + "/summoner/updated-time?" + new URLSearchParams({
+          puu_id: info.puu_id, platform_id: region
+        }).toString(), 15000).catch(function () { return null; });
+    var tierChartP = opts.light ? Promise.resolve(null)
+      : fetchJson(DEEPLOL + "/summoner/tier-chart?" + new URLSearchParams({
+          puu_id: info.puu_id, platform_id: region, last_match_id: ""
+        }).toString(), 15000).catch(function () { return null; });
+    return Promise.all([realtimeP, champStatP, updatedP, tierChartP]).then(function (results) {
+      var realtime = results[0], champStat = results[1], updated = results[2], tierChart = results[3];
       var tierInfo = (realtime && realtime.season_tier_info_dict) || {};
       function league(key) {
         var v = tierInfo[key];
@@ -1618,28 +1746,29 @@ function searchSummoner(name, tag, region) {
           highLp: num(v.high_lp)
         };
       }
-      var soloStats = champStat && champStat.counter_champion_stats &&
-        champStat.counter_champion_stats.ranked_solo_5x5;
-      var most = [];
-      var positionRate = null;
-      if (soloStats) {
-        var all = (soloStats.enemy_champion_stats && soloStats.enemy_champion_stats.All) || [];
-        most = all.filter(function (c) { return c && c.champion_id > 0; }).slice(0, 8).map(function (c) {
-          return {
-            id: c.champion_id, play: num(c.games) || 0, win: num(c.wins) || 0,
-            lose: num(c.losses) || 0, winRate: num(c.win_rate),
-            kda: num(c.kda), kills: num(c.kills), deaths: num(c.deaths), assists: num(c.assists)
-          };
-        });
-        positionRate = soloStats.position_rate || null;
+      var queues = {
+        total: mostByQueue(champStat, "total"),
+        solo: mostByQueue(champStat, "ranked_solo_5x5"),
+        flex: mostByQueue(champStat, "ranked_flex_sr")
+      };
+      function chartRows(key) {
+        var rows = (tierChart && Array.isArray(tierChart[key])) ? tierChart[key] : [];
+        return rows.filter(function (r) { return r && num(r.timestamp) != null && r.tier; })
+          .map(function (r) {
+            return { ts: r.timestamp, tier: tierKeyOf(r.tier), division: num(r.division),
+              lp: num(r.league_points) || 0 };
+          }).sort(function (a, b) { return a.ts - b.ts; });
       }
       return {
         gameName: info.riot_id_name || name, tagLine: info.riot_id_tag_line || tag,
         region: region, level: num(info.level), profileIcon: num(info.profile_id),
+        puuId: info.puu_id, summonerId: info.summoner_id || "",
         proName: (info.pro_streamer_info_dict && info.pro_streamer_info_dict.name) || null,
         proTeam: (info.pro_streamer_info_dict && info.pro_streamer_info_dict.pro_team_al) || null,
         solo: league("ranked_solo_5x5"), flex: league("ranked_flex_sr"),
-        most: most, positionRate: positionRate,
+        most: queues.solo.most, positionRate: queues.solo.positionRate, queues: queues,
+        updatedAt: updated ? num(updated.updated_timestamp) : null,
+        lpChart: { solo: chartRows("ranked_solo_5x5"), flex: chartRows("ranked_flex_sr") },
         previousSeasons: (Array.isArray(info.previous_season_tier_list) ? info.previous_season_tier_list : [])
           .map(function (s) {
             return { season: num(s.season), tier: tierKeyOf(s.tier), division: num(s.division),
@@ -1716,6 +1845,526 @@ function avatarHtml(p, ringColor, extraStyle) {
     (style ? ' style="' + style + '"' : "") + ">" +
     esc(String(p.gameName || "?").slice(0, 1)) + img + "</span>";
 }
+/* ===== 1순위: 갱신 시간 · LP 그래프 · 모스트 상세 · 최근 경기 ===== */
+function relTime(tsSec) {
+  if (!tsSec) return null;
+  var diff = Math.floor(Date.now() / 1000) - tsSec;
+  if (diff < 60) return "방금 전";
+  if (diff < 3600) return Math.floor(diff / 60) + "분 전";
+  if (diff < 86400) return Math.floor(diff / 3600) + "시간 전";
+  if (diff < 86400 * 30) return Math.floor(diff / 86400) + "일 전";
+  return new Date(tsSec * 1000).toLocaleDateString("ko-KR",
+    { timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric" });
+}
+function fmtTs(tsSec) {
+  return new Date(tsSec * 1000).toLocaleString("ko-KR",
+    { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+function updatedHtml(p) {
+  if (!p.updatedAt) return "최근 조회 · " + esc(p.fetchedAt);
+  return '<span class="updated-line"><span>전적 갱신 <b style="color:var(--text)">' +
+    esc(relTime(p.updatedAt)) + '</b> <span class="dim">(' + esc(fmtTs(p.updatedAt)) + ")</span></span>" +
+    "<span>조회 · " + esc(p.fetchedAt) + "</span></span>";
+}
+/* 티어+단계+LP를 하나의 점수로 바꿔서 그래프를 그린다 (단계당 100점) */
+var LP_TIER_BASE = { iron: 0, bronze: 400, silver: 800, gold: 1200, platinum: 1600,
+  emerald: 2000, diamond: 2400, master: 2800, grandmaster: 2800, challenger: 2800 };
+function lpScore(tier, division, lp) {
+  var base = LP_TIER_BASE[tier];
+  if (base == null) return null;
+  if (DIVISION_TIERS[tier]) return base + (4 - (division || 4)) * 100 + (lp || 0);
+  return base + (lp || 0);
+}
+function lpChartHtml(p) {
+  var rows = (p.lpChart && p.lpChart.solo) || [];
+  var pts = rows.map(function (r) {
+    return { ts: r.ts, tier: r.tier, division: r.division, lp: r.lp,
+      score: lpScore(r.tier, r.division, r.lp) };
+  }).filter(function (r) { return r.score != null; });
+  if (pts.length < 2) return "";
+  var W = 720, H = 190, padL = 8, padR = 8, padT = 18, padB = 26;
+  var min = Math.min.apply(null, pts.map(function (r) { return r.score; }));
+  var max = Math.max.apply(null, pts.map(function (r) { return r.score; }));
+  if (max - min < 40) { max += 20; min -= 20; }
+  var span = max - min;
+  min -= span * 0.12; max += span * 0.12;
+  function x(i) { return padL + (W - padL - padR) * (pts.length === 1 ? 0.5 : i / (pts.length - 1)); }
+  function y(v) { return padT + (H - padT - padB) * (1 - (v - min) / (max - min)); }
+  var line = pts.map(function (r, i) { return x(i).toFixed(1) + "," + y(r.score).toFixed(1); }).join(" ");
+  var area = "M" + x(0).toFixed(1) + "," + (H - padB) + " L" +
+    pts.map(function (r, i) { return x(i).toFixed(1) + "," + y(r.score).toFixed(1); }).join(" L") +
+    " L" + x(pts.length - 1).toFixed(1) + "," + (H - padB) + " Z";
+  var first = pts[0], last = pts[pts.length - 1];
+  var best = pts.slice().sort(function (a, b) { return b.score - a.score; })[0];
+  var diff = last.score - first.score;
+  var dots = pts.map(function (r, i) {
+    var show = i === 0 || i === pts.length - 1 || r === best;
+    return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.score).toFixed(1) + '" r="' +
+      (show ? 4.5 : 2.4) + '" fill="' + (TIER_COLOR[r.tier] || "#8fc0ff") +
+      '" stroke="#0a1226" stroke-width="1.4"><title>' + esc(fmtTs(r.ts)) + " · " +
+      esc(tierText(r.tier, r.division)) + " " + r.lp + " LP</title></circle>";
+  }).join("");
+  function dateLabel(ts) {
+    return new Date(ts * 1000).toLocaleDateString("ko-KR",
+      { timeZone: "Asia/Seoul", month: "numeric", day: "numeric" });
+  }
+  return '<div class="panel pad"><h3 class="sec">LP 그래프 <span class="small dim" style="font-weight:500">솔로랭크 최근 ' +
+    pts.length + '일</span></h3>' +
+    '<svg class="lp-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="솔로랭크 LP 변화 그래프. 시작 ' +
+    esc(tierText(first.tier, first.division)) + " " + first.lp + " LP, 현재 " +
+    esc(tierText(last.tier, last.division)) + " " + last.lp + ' LP">' +
+    '<path d="' + area + '" fill="rgba(63,140,255,.16)"/>' +
+    '<polyline points="' + line + '" fill="none" stroke="#3f8cff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+    dots +
+    '<text x="' + padL + '" y="' + (H - 6) + '" fill="#9db0d4" font-size="12">' + esc(dateLabel(first.ts)) + "</text>" +
+    '<text x="' + (W - padR) + '" y="' + (H - 6) + '" fill="#9db0d4" font-size="12" text-anchor="end">' + esc(dateLabel(last.ts)) + "</text>" +
+    '<text x="' + x(pts.length - 1).toFixed(1) + '" y="' + Math.max(12, y(last.score) - 10).toFixed(1) +
+    '" fill="#eef2fb" font-size="13" font-weight="800" text-anchor="end">' +
+    esc(tierText(last.tier, last.division)) + " " + last.lp + " LP</text></svg>" +
+    '<div class="lp-legend"><span>현재 <b>' + esc(tierText(last.tier, last.division)) + " " + last.lp + " LP</b></span>" +
+    "<span>기간 최고 <b>" + esc(tierText(best.tier, best.division)) + " " + best.lp + " LP</b></span>" +
+    "<span>" + pts.length + "일 변화 <b class=\"" + (diff >= 0 ? "green" : "red") + "\">" +
+    (diff >= 0 ? "+" : "") + diff + " LP</b></span></div></div>";
+}
+
+/* 모스트 챔피언 상세 (전체/솔랭/자랭 탭 + 행을 누르면 상세 펼침) */
+var MOST_QUEUE_LABEL = { total: "전체", solo: "솔로랭크", flex: "자유랭크" };
+function mostDetailHtml(s) {
+  function cell(cap, val) {
+    return '<div class="stat-cell"><p class="cap" style="margin:0">' + cap +
+      '</p><p class="val" style="margin:3px 0 0">' + val + "</p></div>";
+  }
+  var cells = "";
+  cells += cell("승률", (s.winRate != null ? s.winRate.toFixed(1) + "%" : winRateOf(s.win, s.play)) +
+    ' <span class="small dim">' + s.play + "판</span>");
+  cells += cell("KDA", (s.kda != null ? s.kda.toFixed(2) : "-") +
+    (s.kills != null ? ' <span class="small dim">' + s.kills.toFixed(1) + "/" +
+      (s.deaths || 0).toFixed(1) + "/" + (s.assists || 0).toFixed(1) + "</span>" : ""));
+  if (s.dmgPerMin != null) cells += cell("분당 딜량", Math.round(s.dmgPerMin).toLocaleString());
+  if (s.csPerMin != null) cells += cell("분당 CS", s.csPerMin.toFixed(1));
+  if (s.goldDiff15 != null) cells += cell("15분 골드차",
+    '<span class="' + (s.goldDiff15 >= 0 ? "green" : "red") + '">' +
+    (s.goldDiff15 >= 0 ? "+" : "") + Math.round(s.goldDiff15).toLocaleString() + "</span>");
+  if (s.dmgShare != null) cells += cell("팀 딜 비중", s.dmgShare.toFixed(1) + "%");
+  if (s.aiScore != null) cells += cell("딥롤 점수", s.aiScore.toFixed(1));
+  if (s.cs15 != null) cells += cell("15분 CS", Math.round(s.cs15));
+  var pos = (s.positions && s.positions.length)
+    ? '<p class="small" style="margin:12px 0 0"><b>포지션</b> <span class="dim">' +
+      s.positions.map(function (x) {
+        return x.label + " " + x.play + "판" +
+          (x.winRate != null ? " (" + x.winRate.toFixed(0) + "%)" : "");
+      }).join(" · ") + "</span></p>" : "";
+  var versus = (s.versus && s.versus.length)
+    ? '<p class="small bold" style="margin:14px 0 0">자주 만난 상대 챔피언</p><ul class="versus-list">' +
+      s.versus.map(function (v) {
+        var wr = v.winRate != null ? v.winRate : (v.play ? v.win / v.play * 100 : 0);
+        return "<li>" + champIcon(v.id, 28) + '<span class="grow">' + esc(champName(v.id)) + "</span>" +
+          '<span class="dim">' + v.play + "판</span>" +
+          '<b class="' + (wr >= 50 ? "green" : "red") + '">' + wr.toFixed(0) + "%</b>" +
+          '<span class="dim">' + v.win + "승 " + v.lose + "패</span></li>";
+      }).join("") + "</ul>" : "";
+  return '<div class="most-detail"><div class="stat-grid">' + cells + "</div>" + pos + versus +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">' +
+    '<button type="button" class="btn-ghost btn-sm" data-most-guide="' + s.id + '">' +
+    esc(champName(s.id)) + " 룬·아이템 공략</button>" +
+    '<button type="button" class="btn-ghost btn-sm" data-most-matches="' + s.id + '">' +
+    "이 챔피언 최근 경기만 보기</button></div></div>";
+}
+function mostSectionHtml(p) {
+  var queues = p.queues || { solo: { most: p.most, total: 0 } };
+  var hasAny = ["total", "solo", "flex"].some(function (k) {
+    return queues[k] && queues[k].most && queues[k].most.length;
+  });
+  if (!hasAny) return "";
+  return '<div class="panel pad" id="most-section"><h3 class="sec">모스트 챔피언</h3>' +
+    '<p class="sub small">챔피언을 누르면 상세 기록이 펼쳐져. 큐를 바꿔서 솔랭·자랭 따로 볼 수도 있어</p>' +
+    '<div class="most-tabs" role="group" aria-label="모스트 큐 선택">' +
+    ["total", "solo", "flex"].map(function (k) {
+      var on = k === "solo" || (!queues.solo.most.length && k === "total");
+      return '<button type="button" class="chip" data-most-queue="' + k + '" data-on="' + on +
+        '" aria-pressed="' + on + '">' + MOST_QUEUE_LABEL[k] +
+        (queues[k] && queues[k].total ? " " + queues[k].total + "판" : "") + "</button>";
+    }).join("") + '</div><div id="most-list"></div></div>';
+}
+function renderMostList(p, queueKey) {
+  var box = $("most-list");
+  if (!box) return;
+  var data = (p.queues && p.queues[queueKey]) || { most: [], total: 0 };
+  if (!data.most.length) {
+    box.innerHTML = '<p class="sub" style="margin-top:14px">' + MOST_QUEUE_LABEL[queueKey] +
+      " 챔피언 기록이 없어</p>";
+    return;
+  }
+  box.innerHTML = '<ul class="list-rows">' + data.most.map(function (s, i) {
+    return '<li style="display:block;padding:0;border-bottom:1px solid rgba(36,54,95,.55)">' +
+      '<button type="button" class="most-row-btn" data-most-row="' + i + '" aria-expanded="false" ' +
+      'style="padding:10px 0">' + champIcon(s.id, 44) +
+      '<span style="flex:1;min-width:0"><span class="bold" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' +
+      esc(champName(s.id)) + '</span><span class="small dim" style="display:block;margin-top:2px">' +
+      s.play + "판" + (s.kda != null ? " · KDA " + s.kda.toFixed(2) : "") +
+      (s.kills != null ? " (" + s.kills.toFixed(1) + "/" + (s.deaths || 0).toFixed(1) + "/" +
+        (s.assists || 0).toFixed(1) + ")" : "") + "</span></span>" +
+      '<span style="text-align:right"><span class="bold green" style="display:block">' +
+      (s.winRate != null ? s.winRate.toFixed(1) + "%" : winRateOf(s.win, s.play)) +
+      '</span><span class="small dim" style="display:block;margin-top:2px">' + s.win + "승 " + s.lose +
+      '패</span></span><span class="dim" aria-hidden="true">▾</span></button>' +
+      '<div class="hidden" data-most-detail="' + i + '">' + mostDetailHtml(s) + "</div></li>";
+  }).join("") + "</ul>";
+  box.querySelectorAll("[data-most-row]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var detail = box.querySelector('[data-most-detail="' + b.getAttribute("data-most-row") + '"]');
+      var open = detail.classList.toggle("hidden") === false;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  box.querySelectorAll("[data-most-guide]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var id = Number(b.getAttribute("data-most-guide"));
+      var pos = "MID";
+      if (champListCache) {
+        var row = champListCache.rows.filter(function (r) { return r.id === id; })[0];
+        var mp = row ? mainPositionOf(row) : null;
+        if (mp) pos = mp.name;
+      }
+      openGuide(id, pos);
+    });
+  });
+  box.querySelectorAll("[data-most-matches]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setMatchChampionFilter(Number(b.getAttribute("data-most-matches")));
+    });
+  });
+}
+function bindMostSection(p) {
+  if (!$("most-section")) return;
+  var start = (p.queues && p.queues.solo.most.length) ? "solo" : "total";
+  renderMostList(p, start);
+  $("most-section").querySelectorAll("[data-most-queue]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      $("most-section").querySelectorAll("[data-most-queue]").forEach(function (x) {
+        var on = x === b;
+        x.setAttribute("data-on", on ? "true" : "false");
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      renderMostList(p, b.getAttribute("data-most-queue"));
+    });
+  });
+}
+
+/* 최근 경기 목록 + 경기 상세 + 큐 타입 필터 */
+var QUEUE_LABEL = { 0: "사용자 설정", 100: "전체", 400: "일반", 420: "솔로랭크", 430: "일반",
+  440: "자유랭크", 450: "칼바람", 480: "신속 대전", 490: "빠른 대전", 700: "격전",
+  720: "칼바람 격전", 900: "U.R.F", 1020: "단일 챔피언", 1300: "돌격 넥서스",
+  1400: "궁극기 주문서", 1700: "아레나", 1710: "아레나", 1900: "U.R.F", 2400: "아수라장" };
+var MATCH_QUEUES = [
+  { key: "all", label: "전체", ids: null },
+  { key: "solo", label: "솔로랭크", ids: [420] },
+  { key: "flex", label: "자유랭크", ids: [440] },
+  { key: "aram", label: "칼바람", ids: [450, 720] },
+  { key: "normal", label: "일반", ids: [400, 430, 480, 490] }
+];
+var POS_ORDER = { Top: 0, Jungle: 1, Middle: 2, Bot: 3, Supporter: 4 };
+var POS_LABEL = { Top: "탑", Jungle: "정글", Middle: "미드", Bot: "원딜", Supporter: "서폿" };
+var matchState = null; /* { profile, matches, offset, queue, champId, loading, done, token } */
+var matchToken = 0;
+
+function queueLabel(id) { return QUEUE_LABEL[id] || "게임"; }
+function fmtDuration(sec) {
+  sec = Math.round(sec || 0);
+  return Math.floor(sec / 60) + "분 " + (sec % 60) + "초";
+}
+function selfOf(match, puuId) {
+  var list = match.participants_list || [];
+  return list.filter(function (x) { return x.puu_id === puuId; })[0] || null;
+}
+function matchMatchesFilter(match) {
+  var q = MATCH_QUEUES.filter(function (x) { return x.key === matchState.queue; })[0];
+  if (q && q.ids && q.ids.indexOf(match.match_basic_dict.queue_id) < 0) return false;
+  if (matchState.champId) {
+    var me = selfOf(match, matchState.profile.puuId);
+    if (!me || me.champion_id !== matchState.champId) return false;
+  }
+  return true;
+}
+function itemsHtml(participant, size) {
+  var dict = participant.final_item_dict || {};
+  var html = "";
+  for (var i = 0; i <= 6; i++) {
+    var id = dict["item_" + i];
+    html += id ? itemIcon(id, size) : '<span class="empty-item" aria-hidden="true"></span>';
+  }
+  return html;
+}
+function matchCardHtml(match, idx) {
+  var basic = match.match_basic_dict;
+  var me = selfOf(match, matchState.profile.puuId);
+  if (!me) return "";
+  var stat = me.final_stat_dict || {};
+  var remake = !!basic.is_remake;
+  var result = remake ? "다시하기" : (me.is_win ? "승리" : "패배");
+  var cls = remake ? "remake" : (me.is_win ? "win" : "lose");
+  var kda = stat.deaths > 0 ? ((stat.kills + stat.assists) / stat.deaths).toFixed(2) : "Perfect";
+  var teams = ["BLUE", "RED"].map(function (side) {
+    var rows = (match.participants_list || []).filter(function (x) { return x.side === side; })
+      .sort(function (a, b) { return (POS_ORDER[a.position] || 9) - (POS_ORDER[b.position] || 9); });
+    return "<ul>" + rows.map(function (x) {
+      return '<li class="' + (x.puu_id === matchState.profile.puuId ? "me" : "") + '">' +
+        champIcon(x.champion_id, 20) + "<span>" + esc(x.riot_id_name || champName(x.champion_id)) +
+        "</span></li>";
+    }).join("") + "</ul>";
+  }).join("");
+  return '<article class="match-card ' + cls + '"><div class="match-main">' +
+    '<div><p class="match-result ' + cls + '" style="margin:0">' + result +
+    (me.mvp ? '<span class="badge-mvp">MVP</span>' : "") +
+    (me.ace ? '<span class="badge-mvp badge-ace">ACE</span>' : "") + "</p>" +
+    '<p class="match-meta">' + esc(queueLabel(basic.queue_id)) + "<br>" +
+    esc(relTime(Math.floor(basic.creation_timestamp)) || "") + "<br>" +
+    fmtDuration(basic.game_duration) + "</p></div>" +
+    '<div class="match-self"><span class="match-champ">' + champIcon(me.champion_id, 54) +
+    '<span class="lv">Lv.' + (stat.champion_level || "-") + "</span></span>" +
+    '<span class="match-spells">' +
+    spellIcon(me.spell_id_dict && me.spell_id_dict.spell_1, 25) +
+    spellIcon(me.spell_id_dict && me.spell_id_dict.spell_2, 25) + "</span>" +
+    '<span class="match-spells">' +
+    runeIcon(me.rune_detail_dict && me.rune_detail_dict.perk_0, 25) +
+    runePageIcon(me.rune_detail_dict && me.rune_detail_dict.perk_sub_style, 25) + "</span>" +
+    '<div class="match-kda"><p class="score" style="margin:0">' + stat.kills + " / " +
+    '<span class="red">' + stat.deaths + "</span> / " + stat.assists +
+    ' <span class="small dim">KDA ' + kda + "</span></p>" +
+    '<p class="sub2" style="margin:3px 0 0">' + esc(champName(me.champion_id)) +
+    (POS_LABEL[me.position] ? " · " + POS_LABEL[me.position] : "") +
+    " · 킬관여 " + Math.round(stat.kill_point || 0) + "%<br>CS " + (stat.cs || 0) +
+    " (" + (stat.cspm || 0).toFixed(1) + "/분) · 딜량 " +
+    Math.round(me.total_damage_dealt || 0).toLocaleString() + "</p></div></div>" +
+    '<div class="match-teams">' + teams + "</div>" +
+    '<div class="match-items">' + itemsHtml(me, 30) + "</div></div>" +
+    '<button type="button" class="match-detail-btn" data-match-detail="' + idx +
+    '" aria-expanded="false">경기 상세 보기 ▾</button>' +
+    '<div class="match-detail hidden" data-match-detail-box="' + idx + '"></div></article>';
+}
+function teamDetailHtml(match, side) {
+  var basic = match.match_basic_dict;
+  var rows = (match.participants_list || []).filter(function (x) { return x.side === side; })
+    .sort(function (a, b) { return (POS_ORDER[a.position] || 9) - (POS_ORDER[b.position] || 9); });
+  if (!rows.length) return "";
+  var win = side === "BLUE" ? basic.blue_win : !basic.blue_win;
+  var maxDmg = Math.max.apply(null, (match.participants_list || []).map(function (x) {
+    return x.total_damage_dealt || 0;
+  }).concat([1]));
+  var totals = rows.reduce(function (acc, x) {
+    var s = x.final_stat_dict || {};
+    acc.kills += s.kills || 0; acc.deaths += s.deaths || 0; acc.assists += s.assists || 0;
+    acc.gold += x.total_gold || 0; acc.dmg += x.total_damage_dealt || 0;
+    return acc;
+  }, { kills: 0, deaths: 0, assists: 0, gold: 0, dmg: 0 });
+  var title = side === "BLUE" ? "블루팀" : "레드팀";
+  var color = side === "BLUE" ? "var(--accent-bright)" : "#ff8a80";
+  return '<div class="team-detail"><div class="team-detail-head"><h4 style="color:' + color + '">' +
+    title + " " + (basic.is_remake ? "다시하기" : (win ? "승리" : "패배")) + "</h4>" +
+    '<span class="small dim">' + totals.kills + " / " + totals.deaths + " / " + totals.assists +
+    " · 골드 " + Math.round(totals.gold).toLocaleString() +
+    " · 딜량 " + Math.round(totals.dmg).toLocaleString() + "</span></div>" +
+    rows.map(function (x) {
+      var s = x.final_stat_dict || {};
+      var kda = s.deaths > 0 ? ((s.kills + s.assists) / s.deaths).toFixed(2) : "Perfect";
+      var tier = x.tier && tierKeyOf(x.tier) !== "unranked"
+        ? tierText(tierKeyOf(x.tier), x.division) : "언랭";
+      var nameBtn = x.riot_id_name
+        ? '<button type="button" data-summoner-link="' + esc(x.riot_id_name) + "|" +
+          esc(x.riot_id_tag_line || "") + '" title="이 소환사 전적 보기"><span class="nm">' +
+          esc(x.riot_id_name) + (x.mvp ? '<span class="badge-mvp">MVP</span>' : "") +
+          (x.ace ? '<span class="badge-mvp badge-ace">ACE</span>' : "") + '</span><span class="tm">' +
+          esc(champName(x.champion_id)) + " · " + esc(tier) +
+          (POS_LABEL[x.position] ? " · " + POS_LABEL[x.position] : "") + "</span></button>"
+        : '<span><span class="nm">' + esc(champName(x.champion_id)) + '</span><span class="tm">' +
+          esc(tier) + "</span></span>";
+      return '<div class="detail-row' +
+        (x.puu_id === matchState.profile.puuId ? " me" : "") + '">' +
+        '<div class="detail-who">' + champIcon(x.champion_id, 38) + nameBtn + "</div>" +
+        '<div class="detail-kda">' + s.kills + "/" + s.deaths + "/" + s.assists +
+        "<small>KDA " + kda + " · 킬관여 " + Math.round(s.kill_point || 0) + "%</small></div>" +
+        '<div class="detail-num">딜량 <b>' + Math.round(x.total_damage_dealt || 0).toLocaleString() +
+        '</b><div class="dmg-bar"><div style="width:' +
+        Math.round((x.total_damage_dealt || 0) / maxDmg * 100) + '%"></div></div>' +
+        '<span class="dim">받은 피해 ' + Math.round(x.total_damage_taken || 0).toLocaleString() +
+        " · CS " + (s.cs || 0) + " · 골드 " + Math.round(x.total_gold || 0).toLocaleString() +
+        " · 와드 " + (s.wards_placed || 0) + "/" + (s.vision_wards_bought || 0) + "</span></div>" +
+        '<div class="detail-items">' + itemsHtml(x, 26) + "</div></div>";
+    }).join("") + "</div>";
+}
+function matchDetailHtml(match) {
+  var basic = match.match_basic_dict;
+  return '<p class="small dim" style="margin:0 0 4px">' + esc(queueLabel(basic.queue_id)) +
+    " · " + esc(fmtTs(Math.floor(basic.creation_timestamp))) + " · " + fmtDuration(basic.game_duration) +
+    (basic.avg_tier ? " · 평균 티어 " + esc(basic.avg_tier) : "") +
+    (basic.game_version ? " · 패치 " + esc(basic.game_version) : "") +
+    ' · <span class="dim">이름을 누르면 그 소환사 전적으로 가</span></p>' +
+    teamDetailHtml(match, "BLUE") + teamDetailHtml(match, "RED");
+}
+function renderMatchSection() {
+  var box = $("match-section");
+  if (!box || !matchState) return;
+  var shown = matchState.matches.filter(matchMatchesFilter);
+  var wins = 0, losses = 0, kills = 0, deaths = 0, assists = 0;
+  shown.forEach(function (m) {
+    var me = selfOf(m, matchState.profile.puuId);
+    if (!me || m.match_basic_dict.is_remake) return;
+    if (me.is_win) wins++; else losses++;
+    var s = me.final_stat_dict || {};
+    kills += s.kills || 0; deaths += s.deaths || 0; assists += s.assists || 0;
+  });
+  var summary = shown.length
+    ? '<div class="match-summary"><span>최근 <b>' + shown.length + "판</b></span>" +
+      '<span><b class="accent">' + wins + "승</b> <b class=\"red\">" + losses + "패</b></span>" +
+      "<span>승률 <b>" + winRateOf(wins, wins + losses) + "</b></span>" +
+      "<span>평균 KDA <b>" + (deaths > 0 ? ((kills + assists) / deaths).toFixed(2) : "Perfect") +
+      '</b> <span class="dim">(' + (kills / shown.length).toFixed(1) + "/" +
+      (deaths / shown.length).toFixed(1) + "/" + (assists / shown.length).toFixed(1) + ")</span></span>" +
+      '<span class="dim">불러온 경기 ' + matchState.matches.length + "판 중</span></div>"
+    : "";
+  var body;
+  if (matchState.loading && !matchState.matches.length) {
+    body = '<p class="sub" role="status" style="margin-top:16px"><span class="pulse accent">●</span> 최근 경기 불러오는 중…</p>';
+  } else if (matchState.error && !matchState.matches.length) {
+    body = '<div class="error-box" style="margin-top:14px"><p class="bold" style="margin:0">최근 경기를 못 불러왔어</p>' +
+      '<p class="sub small">잠시 뒤 다시 시도해줘</p>' +
+      '<button type="button" class="btn-ghost" id="match-retry" style="margin-top:10px">다시 불러오기</button></div>';
+  } else if (!shown.length) {
+    body = '<p class="sub" style="margin-top:16px">불러온 최근 ' + matchState.matches.length +
+      "판 안에 조건에 맞는 경기가 없어." +
+      (matchState.done ? "" : " 더 불러오면 찾을 수 있을지도 몰라") + "</p>";
+  } else {
+    body = '<div class="match-list">' + shown.map(function (m) {
+      return matchCardHtml(m, matchState.matches.indexOf(m));
+    }).join("") + "</div>";
+  }
+  box.innerHTML = '<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px">' +
+    '<h3 class="sec">최근 경기</h3>' +
+    (matchState.profile.updatedAt
+      ? '<span class="small dim">전적 갱신 ' + esc(relTime(matchState.profile.updatedAt)) +
+        " (" + esc(fmtTs(matchState.profile.updatedAt)) + ")</span>" : "") + "</div>" +
+    '<div class="queue-chips" role="group" aria-label="큐 타입 필터" style="margin-top:12px">' +
+    MATCH_QUEUES.map(function (q) {
+      var on = matchState.queue === q.key;
+      return '<button type="button" class="chip" data-match-queue="' + q.key + '" data-on="' + on +
+        '" aria-pressed="' + on + '">' + q.label + "</button>";
+    }).join("") +
+    (matchState.champId
+      ? '<button type="button" class="chip" id="match-champ-clear" data-on="true">' +
+        esc(champName(matchState.champId)) + " 경기만 ✕</button>" : "") +
+    "</div>" + summary + body +
+    (!matchState.done && matchState.matches.length
+      ? '<button type="button" class="btn-ghost" id="match-more" style="width:100%;margin-top:12px" ' +
+        (matchState.loading ? "disabled" : "") + ">" +
+        (matchState.loading ? "불러오는 중…" : "경기 더 보기") + "</button>" : "") +
+    (matchState.done && matchState.matches.length
+      ? '<p class="sub small" style="text-align:center;margin-top:12px">여기까지가 불러올 수 있는 최근 경기야</p>' : "");
+
+  box.querySelectorAll("[data-match-queue]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      matchState.queue = b.getAttribute("data-match-queue");
+      renderMatchSection();
+      ensureFilteredMatches();
+    });
+  });
+  var clear = $("match-champ-clear");
+  if (clear) clear.addEventListener("click", function () {
+    matchState.champId = 0;
+    renderMatchSection();
+  });
+  var more = $("match-more");
+  if (more) more.addEventListener("click", function () { loadMoreMatches(); });
+  var retry = $("match-retry");
+  if (retry) retry.addEventListener("click", function () {
+    matchState.error = false;
+    loadMoreMatches();
+  });
+  box.querySelectorAll("[data-match-detail]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var idx = Number(b.getAttribute("data-match-detail"));
+      var detail = box.querySelector('[data-match-detail-box="' + idx + '"]');
+      if (!detail.innerHTML) detail.innerHTML = matchDetailHtml(matchState.matches[idx]);
+      var open = detail.classList.toggle("hidden") === false;
+      b.setAttribute("aria-expanded", open ? "true" : "false");
+      b.textContent = open ? "경기 상세 접기 ▴" : "경기 상세 보기 ▾";
+      detail.querySelectorAll("[data-summoner-link]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var parts = link.getAttribute("data-summoner-link").split("|");
+          if (!parts[0] || !parts[1]) return;
+          $("summoner-name").value = parts[0];
+          $("summoner-tag").value = parts[1];
+          $("region").value = matchState.profile.region;
+          runSearch(parts[0], parts[1], matchState.profile.region, { tagTried: true });
+        });
+      });
+    });
+  });
+}
+function loadMoreMatches() {
+  if (!matchState || matchState.loading || matchState.done) return Promise.resolve();
+  var state = matchState, token = state.token;
+  state.loading = true;
+  renderMatchSection();
+  var url = DEEPLOL + "/match/matches?" + new URLSearchParams({
+    puu_id: state.profile.puuId, platform_id: state.profile.region,
+    offset: String(state.offset), count: "20", queue_type: "ALL",
+    champion_id: "0", only_list: "1", last_updated_at: "1"
+  }).toString();
+  return fetchJson(url, 20000).then(function (data) {
+    var list = (data && Array.isArray(data.match_id_list)) ? data.match_id_list : [];
+    if (!list.length) { state.done = true; return []; }
+    state.offset += list.length;
+    if (list.length < 20) state.done = true;
+    return Promise.all(list.map(function (item) {
+      return fetchJson(DEEPLOL + "/match/match-cached?" + new URLSearchParams({
+        match_id: item.match_id, platform_id: state.profile.region
+      }).toString(), 20000).catch(function () { return null; });
+    }));
+  }).then(function (details) {
+    if (token !== matchToken || matchState !== state) return;
+    var seen = {};
+    state.matches.forEach(function (m) { seen[m.match_basic_dict.match_id] = 1; });
+    (details || []).forEach(function (m) {
+      if (m && m.match_basic_dict && m.participants_list && !seen[m.match_basic_dict.match_id]) {
+        state.matches.push(m);
+        seen[m.match_basic_dict.match_id] = 1;
+      }
+    });
+    state.matches.sort(function (a, b) {
+      return b.match_basic_dict.creation_timestamp - a.match_basic_dict.creation_timestamp;
+    });
+    state.loading = false;
+    state.error = false;
+    renderMatchSection();
+  }, function () {
+    if (token !== matchToken || matchState !== state) return;
+    state.loading = false;
+    state.error = true;
+    renderMatchSection();
+  });
+}
+/* 큐/챔피언 필터 결과가 적으면 옛 경기까지 자동으로 더 찾아본다 (최대 100판) */
+function ensureFilteredMatches() {
+  if (!matchState || matchState.loading || matchState.done) return;
+  var shown = matchState.matches.filter(matchMatchesFilter).length;
+  if (shown >= 10 || matchState.matches.length >= 100) return;
+  loadMoreMatches().then(function () { ensureFilteredMatches(); });
+}
+function setMatchChampionFilter(champId) {
+  if (!matchState) return;
+  matchState.champId = champId;
+  renderMatchSection();
+  ensureFilteredMatches();
+  var box = $("match-section");
+  if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function startMatchSection(p) {
+  matchToken++;
+  matchState = { profile: p, matches: [], offset: 0, queue: "all", champId: 0,
+    loading: false, done: false, error: false, token: matchToken };
+  renderMatchSection();
+  loadMoreMatches();
+}
 function renderProfile(p) {
   lastProfile = p;
   setHash("summoner/" + p.region + "/" + encodeURIComponent(p.gameName) + "/" + encodeURIComponent(p.tagLine));
@@ -1748,7 +2397,7 @@ function renderProfile(p) {
     (p.level != null ? '<span class="meta-chip">레벨 <b>' + p.level + "</b></span>" : "") +
     (p.proName ? '<span class="meta-chip gold">' + esc((p.proTeam ? p.proTeam + " " : "") + p.proName) + "</span>" : "") +
     "</div></div></div>" +
-    '<div class="profile-update"><span class="updated">최근 조회 · ' + esc(p.fetchedAt) + "</span>" +
+    '<div class="profile-update"><span class="updated">' + updatedHtml(p) + "</span>" +
     '<button type="button" class="btn-refresh" id="profile-refresh">새로고침</button></div>' +
     "</div>" +
     '<div class="profile-actions">' +
@@ -1759,6 +2408,7 @@ function renderProfile(p) {
     }).join("") + "</div></div>";
 
   html += '<div class="grid2">' + leagueCardHtml("솔로랭크", p.solo) + leagueCardHtml("자유랭크", p.flex) + "</div>";
+  html += lpChartHtml(p);
 
   if (p.positionRate) {
     var entries = Object.keys(posMap).map(function (k) {
@@ -1775,23 +2425,8 @@ function renderProfile(p) {
     }
   }
 
-  if (p.most.length) {
-    var totalPlay = p.solo ? p.solo.win + p.solo.lose : 0;
-    html += '<div class="panel pad"><h3 class="sec">모스트 챔피언' +
-      (totalPlay ? '<span class="small dim" style="font-weight:500;margin-left:8px">솔로랭크 ' + totalPlay + "판</span>" : "") +
-      '</h3><p class="sub small">챔피언을 누르면 룬·아이템 공략으로 가</p><ul class="list-rows">' + p.most.map(function (s) {
-        return '<li><button type="button" data-most="' + s.id + '" aria-label="' + esc(champName(s.id)) +
-          ' 공략 보기" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:2px 0">' + champIcon(s.id, 44) +
-          '<div style="flex:1;min-width:0"><p class="bold" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(champName(s.id)) + "</p>" +
-          '<p class="small dim" style="margin:2px 0 0">' + s.play + "판" +
-          (s.kda != null ? " · KDA " + s.kda.toFixed(2) : "") +
-          (s.kills != null ? " (" + s.kills.toFixed(1) + "/" + (s.deaths || 0).toFixed(1) + "/" + (s.assists || 0).toFixed(1) + ")" : "") +
-          '</p></div><div style="text-align:right"><p class="bold green" style="margin:0">' +
-          (s.winRate != null ? s.winRate.toFixed(1) + "%" : winRateOf(s.win, s.play)) +
-          '</p><p class="small dim" style="margin:2px 0 0">' + s.win + "승 " + s.lose + "패</p></div></button></li>";
-      }).join("") + "</ul></div>";
-  }
-
+  html += mostSectionHtml(p);
+  html += '<div class="panel pad" id="match-section" style="scroll-margin-top:76px"></div>';
   html += "</section>";
   $("search-result").innerHTML = html;
   $("home-ranking").classList.add("hidden");
@@ -1803,24 +2438,15 @@ function renderProfile(p) {
       (p.solo.lp != null ? " " + p.solo.lp + "LP" : "") + " · " + p.solo.win + "승 " + p.solo.lose + "패");
     if (p.most.length) lines.push("모스트: " + p.most.slice(0, 3).map(function (m) {
       return champName(m.id) + " " + m.play + "판"; }).join(", "));
+    if (p.updatedAt) lines.push("전적 갱신: " + fmtTs(p.updatedAt) + " (" + relTime(p.updatedAt) + ")");
     var text = lines.join("\n");
     function done() { $("profile-copy").textContent = "복사됐어!"; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
     } else fallbackCopy(text, done);
   });
-  $("search-result").querySelectorAll("[data-most]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var id = Number(b.getAttribute("data-most"));
-      var pos = "MID";
-      if (champListCache) {
-        var row = champListCache.rows.filter(function (r) { return r.id === id; })[0];
-        var mp = row ? mainPositionOf(row) : null;
-        if (mp) pos = mp.name;
-      }
-      openGuide(id, pos);
-    });
-  });
+  bindMostSection(p);
+  startMatchSection(p);
   $("search-result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function renderRecent() {
@@ -2779,12 +3405,12 @@ function parseMultiInput(text) {
   }).slice(0, 10);
 }
 function searchWithTagFallback(name, tag, region) {
-  return searchSummoner(name, tag || DEFAULT_TAG[region] || "KR1", region).catch(function (e) {
+  return searchSummoner(name, tag || DEFAULT_TAG[region] || "KR1", region, { light: true }).catch(function (e) {
     if (e.status !== 404) throw e;
     return fetchCandidates(name, region).then(function (list) {
       var exact = list.filter(function (x) { return normName(x.riot_id_name) === normName(name); });
       if (exact.length !== 1) throw e;
-      return searchSummoner(exact[0].riot_id_name, exact[0].riot_id_tag_line, region);
+      return searchSummoner(exact[0].riot_id_name, exact[0].riot_id_tag_line, region, { light: true });
     });
   });
 }
