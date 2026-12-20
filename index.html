@@ -180,7 +180,7 @@
     background-color: rgba(0,0,0,.4); background-repeat: no-repeat; border-radius: 8px;
     color: var(--dim); font-size: 11px; font-weight: 800; overflow: hidden;
   }
-  /* 스프라이트 사진이 첫 글자 폴백을 덮는다. 사진이 안 뜨면 글자만 보인다. */
+  /* 사진이 있는 아이콘은 첫 글자를 그리지 않는다. 글자는 사진 정보가 없을 때만 보인다. */
   .icon .sprite-fill { position: absolute; inset: 0; background-repeat: no-repeat; }
   .icon.round { border-radius: 50%; }
   .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -238,6 +238,7 @@
   }
   .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .avatar.has-icon { color: transparent; }
+  .avatar.has-icon .avatar-letter { display: none; }
   .level-badge {
     position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); z-index: 1;
     background: #0a1736; border: 1px solid var(--gold); color: #ffe9b0;
@@ -1053,8 +1054,9 @@ function spriteIcon(entry, alt, size, round) {
   }
   var sprite = entry[entry.length - 3], x = entry[entry.length - 2], y = entry[entry.length - 1];
   var scale = size / 48;
+  /* 사진이 있는 아이콘은 첫 글자를 아예 그리지 않는다(겹쳐 보일 여지 자체를 없앰) */
   return '<span class="icon' + (round ? " round" : "") + '" role="img" aria-label="' + esc(alt) + '" title="' + esc(alt) +
-    '" style="width:' + size + "px;height:" + size + 'px">' + esc((alt || "?").slice(0, 1)) +
+    '" style="width:' + size + "px;height:" + size + 'px">' +
     '<span class="sprite-fill" style="background-image:url(' + DDRAGON + PATCH + "/img/sprite/" + sprite +
     ");background-size:" + (480 * scale) + "px auto;background-position:" + (-x * scale) + "px " + (-y * scale) + 'px"></span></span>';
 }
@@ -2149,6 +2151,7 @@ function profileIconError(img) {
     img.setAttribute("data-fallbacks", rest.slice(1).join("|"));
     img.src = rest[0];
   } else {
+    if (img.parentNode) img.parentNode.classList.remove("has-icon");
     img.remove();
   }
 }
@@ -2166,7 +2169,7 @@ function avatarHtml(p, ringColor, extraStyle) {
   var style = (ringColor ? "border-color:" + ringColor + ";" : "") + (extraStyle || "");
   return '<span class="avatar" aria-hidden="true"' +
     (style ? ' style="' + style + '"' : "") + ">" +
-    esc(String(p.gameName || "?").slice(0, 1)) + img + "</span>";
+    '<span class="avatar-letter">' + esc(String(p.gameName || "?").slice(0, 1)) + "</span>" + img + "</span>";
 }
 /* ===== 1순위: 갱신 시간 · LP 그래프 · 모스트 상세 · 최근 경기 ===== */
 function relTime(tsSec) {
