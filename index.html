@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <meta name="description" content="내전지지 — 롤 5:5 내전을 위한 팬 페이지입니다. 리그 오브 레전드 소환사 전적 검색, 챔피언 티어표·룬·아이템 공략, 칼바람 통계, 멀티서치, 내전 팀짜기를 한곳에서 제공합니다." />
 <meta name="keywords" content="내전지지, 롤 전적검색, 리그오브레전드 전적, 챔피언 공략, 챔피언 티어표, 룬 추천, 아이템 빌드, 칼바람 통계, 멀티서치, 내전 팀짜기, 롤 5:5 내전, naejeongg.com" />
 <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://naejeongg.com/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary" />
-<meta name="theme-color" content="#0a1226" />
+<meta name="theme-color" content="#0F2A1D" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"내전지지","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"ko-KR","url":"https://naejeongg.com/","description":"롤 5:5 내전을 위한 팬 페이지입니다. 리그 오브 레전드 소환사 전적 검색, 챔피언 룬·아이템 공략, 티어표, 칼바람 통계, 멀티서치, 내전 팀짜기","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
 </script>
@@ -831,10 +831,244 @@
   footer{margin-top:48px;padding:24px 0 8px}
   footer h3::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:2px}
   .riot-notice{margin-top:10px;color:#8fa1c4;font-size:11.5px;line-height:1.65;max-width:560px}
+
+  /* ===== v6: 컬러 차트 팔레트 · 마스코트 =====
+     #0F2A1D 딥그린 · #375534 포레스트 · #6B9071 세이지 · #AEC3B0 미스트 · #E3EED4 크림
+     오렌지는 로고의 점처럼 작은 포인트로만 쓴다. */
+  :root{
+    --pine:#0F2A1D; --forest:#375534; --sage:#6B9071; --mist:#AEC3B0; --cream:#E3EED4;
+    --bg:#E3EED4; --bg-deep:#D3E2BE; --nav:#0F2A1D;
+    --surface:#F7FBEE; --surface-2:#EDF4DE; --panel:#F7FBEE;
+    --text:#0F2A1D; --dim:#375534; --border:#AEC3B0;
+    --accent:#375534; --accent-bright:#375534;
+    --blue:#2563A8; --red:#C0392B; --green:#1E7A4C; --gold:#F5A623;
+    --orange:#F5A623; --orange-strong:#EF8F00; --orange-soft:#FFB84D;
+  }
+  body{
+    background:
+      radial-gradient(900px 420px at 95% -120px, rgba(107,144,113,.35), transparent 62%),
+      radial-gradient(1000px 520px at 0% -160px, rgba(174,195,176,.55), transparent 64%),
+      linear-gradient(180deg,#E3EED4 0%,#D8E7C4 55%,#CBDDB4 100%);
+    background-color:#E3EED4; color:var(--pine);
+  }
+  a{color:var(--forest)}
+  .gold{color:#9A5B00} .accent{color:var(--forest)}
+  :focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+
+  /* 헤더·탭: 딥그린 위에 크림/미스트 */
+  header.top{background:linear-gradient(180deg,#16382A,#0F2A1D);border-bottom:1px solid rgba(174,195,176,.35);box-shadow:0 6px 24px rgba(15,42,29,.28)}
+  .brand{color:#F7FBEE}
+  .brand-logo{background:#0F2A1D;border-color:rgba(227,238,212,.35)}
+  .brand small{color:var(--mist)}
+  .patch-badge{background:var(--cream);color:var(--pine)}
+  .kbd-hint{color:var(--mist)}
+  .kbd-hint kbd{background:rgba(227,238,212,.14);border-color:rgba(174,195,176,.45);color:var(--cream)}
+  nav.tabs{background:rgba(227,238,212,.10);border:1px solid rgba(174,195,176,.35)}
+  nav.tabs button{color:var(--mist)}
+  nav.tabs button:hover{background:rgba(227,238,212,.12);color:var(--cream)}
+  nav.tabs button[aria-pressed="true"]{background:var(--cream);color:var(--pine)}
+  nav.tabs button[aria-pressed="true"]::after{background:var(--orange)}
+
+  /* 버튼·칩·입력 */
+  .btn-primary{background:linear-gradient(180deg,#42663F,#375534);color:#F7FBEE;border:1px solid rgba(15,42,29,.35);box-shadow:0 6px 16px rgba(55,85,52,.30)}
+  .btn-primary:hover{background:linear-gradient(180deg,#4C7448,#3E6140)}
+  .btn-ghost{background:rgba(247,251,238,.75);border:1px solid var(--mist);color:var(--pine)}
+  .btn-ghost:hover{border-color:var(--sage);background:#EDF4DE}
+  .chip{background:rgba(247,251,238,.8);border:1px solid var(--mist);color:var(--pine)}
+  .chip:hover{border-color:var(--sage)}
+  .chip[data-on="true"]{background:var(--forest);border-color:var(--forest);color:#F7FBEE}
+  input.field,select.field,textarea.field{background:#F7FBEE;border:1px solid var(--mist);color:var(--pine)}
+  input.field:focus,select.field:focus,textarea.field:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(107,144,113,.35)}
+  input.field::placeholder,textarea.field::placeholder{color:#6B9071}
+  .toggle-btn{border-color:var(--mist);color:var(--forest);background:rgba(247,251,238,.7)}
+  .toggle-btn[data-on="true"]{border-color:var(--forest);color:#F7FBEE;background:var(--forest)}
+  .notice-box{border-color:rgba(239,143,0,.55);background:rgba(245,166,35,.14);color:#7A4700}
+  .error-box{border-color:rgba(192,57,43,.5);background:rgba(192,57,43,.08);color:#8F2318}
+  .auto-note{border-color:var(--sage);background:rgba(174,195,176,.30);color:var(--pine)}
+  .auto-note b{color:var(--forest)}
+  .cand-list button{background:#F7FBEE;border-color:var(--mist);color:var(--pine)}
+  .cand-list button:hover{border-color:var(--sage);background:#EDF4DE}
+  .autocomplete{background:#F7FBEE;border-color:var(--mist);box-shadow:0 18px 40px rgba(15,42,29,.28);color:var(--pine)}
+  .autocomplete button:hover,.autocomplete button:focus-visible,.autocomplete button[data-active="true"]{background:rgba(174,195,176,.45)}
+
+  /* 카드·패널·표 */
+  .panel,.rail-card,.multi-card,.summoner-list{
+    background:linear-gradient(180deg,#F7FBEE,#EDF4DE);border:1px solid var(--mist);
+    box-shadow:0 8px 24px rgba(55,85,52,.12);
+  }
+  .dash-card{background:linear-gradient(180deg,#F7FBEE,#E3EED4);border:1px solid var(--mist);color:var(--pine);box-shadow:0 8px 24px rgba(55,85,52,.10)}
+  .dash-card:hover{border-color:var(--sage)}
+  .dash-card .cap{color:var(--forest)}
+  .pos-meta .col,.rune-card,.stage-col,.role-cell,.chart-box,.match-summary,.most-detail{
+    background:rgba(174,195,176,.20);border-color:var(--mist);
+  }
+  .rune-card.first{border-color:var(--sage);background:rgba(107,144,113,.18)}
+  .build-list li,.counter-col button,.skill-order li,.pos-bar,.stat-cell{background:rgba(174,195,176,.22)}
+  .counter-col button:hover{background:rgba(174,195,176,.45)}
+  .skill-order li{border-color:var(--mist)}
+  .skill-order li.ult{border-color:var(--forest);color:var(--forest)}
+  .pos-bar .track{background:rgba(55,85,52,.18)}
+  .pos-bar .track>div{background:var(--forest)}
+  .role-cell .cap{color:var(--forest)}
+  .stage-col h3 .stage-no{color:#9A5B00}
+  .season-chip{background:rgba(247,251,238,.8);border-color:var(--mist);color:var(--pine)}
+  .icon{background-color:rgba(55,85,52,.16);color:var(--forest)}
+  .rank-head,.summoner-cols{background:var(--forest);color:var(--cream);border-color:var(--forest)}
+  .rank-row,.summoner-row{border-bottom:1px solid rgba(174,195,176,.65);color:var(--pine)}
+  .rank-row:hover,.summoner-row:hover{background:rgba(174,195,176,.35)}
+  .rank-num{color:var(--forest)} .rank-num.top{color:#9A5B00}
+  .summoner-rank{color:var(--sage)}
+  .tier-label{color:var(--pine)}
+  .tier-champ{background:rgba(247,251,238,.85);border-color:var(--mist);color:var(--pine)}
+  .tier-champ:hover{border-color:var(--sage)}
+  .rail-op button{border-bottom:1px solid rgba(174,195,176,.65);color:var(--pine)}
+  .list-rows>li,.roster>li{border-bottom:1px solid rgba(174,195,176,.65)}
+  .faq details{border-bottom:1px solid rgba(174,195,176,.7)}
+  .ranking-more{color:var(--forest);border-top-color:var(--mist)}
+  .ranking-more:hover{background:rgba(174,195,176,.35)}
+  .sec-head h2::before,.rail-card h2::before,footer h3::before{background:var(--orange)}
+  .wr-bar{background:rgba(192,57,43,.55)} .wr-bar>div{background:var(--forest)}
+  .power-bar{background:rgba(192,57,43,.75)} .power-bar>div{background:var(--forest)}
+  .team-card.blue{border-color:var(--forest);background:linear-gradient(180deg,rgba(107,144,113,.28),#F7FBEE)}
+  .team-card.red{border-color:rgba(192,57,43,.65);background:linear-gradient(180deg,rgba(192,57,43,.14),#F7FBEE)}
+  .lane-badge{background:var(--pine);color:var(--cream)}
+  .match-card{background:rgba(247,251,238,.85);border-color:var(--mist)}
+  .match-card.win{border-color:var(--sage);background:linear-gradient(90deg,rgba(107,144,113,.30),rgba(247,251,238,.9) 45%)}
+  .match-card.lose{border-color:rgba(192,57,43,.5);background:linear-gradient(90deg,rgba(192,57,43,.16),rgba(247,251,238,.9) 45%)}
+  .match-card.remake{border-color:var(--mist)}
+  .match-result.win{color:var(--forest)} .match-result.lose{color:var(--red)}
+  .match-champ .lv{background:var(--pine);border-color:var(--mist);color:var(--cream)}
+  .match-items .empty-item,.detail-items .empty-item{background:rgba(174,195,176,.35);border-color:var(--mist)}
+  .match-teams li span{color:var(--forest)} .match-teams li.me span{color:var(--pine)}
+  .match-detail-btn{border-top-color:var(--mist);background:rgba(174,195,176,.25);color:var(--forest)}
+  .match-detail-btn:hover{background:rgba(174,195,176,.5)}
+  .match-detail{border-top-color:var(--mist);background:rgba(227,238,212,.55)}
+  .detail-row{border-bottom:1px solid rgba(174,195,176,.6)}
+  .detail-row.me{background:rgba(107,144,113,.22);outline-color:rgba(55,85,52,.4)}
+  .detail-num{color:var(--forest)}
+  .dmg-bar{background:rgba(55,85,52,.18)}
+  .badge-mvp{background:var(--orange);color:#241300} .badge-ace{background:#C9A7E8;color:#2A1540}
+  .ad-slot{border-color:rgba(107,144,113,.6);color:var(--forest)}
+  .ad-slot .ad-tag{color:var(--sage)}
+  .cta-banner{--text:#E3EED4;--dim:#AEC3B0;border-color:rgba(174,195,176,.5);color:var(--cream);
+    background:radial-gradient(420px 200px at 92% 0%,rgba(107,144,113,.55),transparent 65%),linear-gradient(120deg,#375534,#0F2A1D 72%)}
+  .cta-banner .btn-primary{background:var(--cream);color:var(--pine);border-color:transparent;box-shadow:none}
+  .cta-banner .btn-primary:hover{background:#F7FBEE}
+  .cta-banner .btn-ghost{background:transparent;border-color:rgba(174,195,176,.6);color:var(--cream)}
+  .cta-banner .btn-ghost:hover{background:rgba(227,238,212,.12);border-color:var(--mist)}
+
+  /* 히어로: 딥그린 그라데이션 */
+  .hero{
+    --text:#E3EED4;--dim:#AEC3B0;color:var(--cream);border:1px solid rgba(55,85,52,.6);
+    background:
+      radial-gradient(560px 300px at 92% -12%, rgba(107,144,113,.65), transparent 62%),
+      radial-gradient(620px 340px at -8% 0%, rgba(174,195,176,.28), transparent 60%),
+      linear-gradient(150deg,#375534,#0F2A1D 68%);
+    box-shadow:0 18px 44px rgba(15,42,29,.35);
+  }
+  .hero h1{color:#F7FBEE}
+  .hero-sub{color:#DCE8D2}
+  .hero-hint{color:var(--mist)}
+  .hero-stats{color:var(--mist);border-top-color:rgba(227,238,212,.18)}
+  .hero-stats b{color:#F7FBEE}
+  .search-bar{background:#F7FBEE;color:var(--pine);box-shadow:0 16px 34px rgba(15,42,29,.4),0 0 0 4px rgba(174,195,176,.35)}
+  .search-bar:focus-within{border-color:var(--sage);box-shadow:0 16px 34px rgba(15,42,29,.4),0 0 0 5px rgba(107,144,113,.55)}
+  .search-bar .cap{color:var(--sage)}
+  .search-bar .name-field input,.search-bar select{color:var(--pine)}
+  .search-bar input::placeholder{color:#6B9071}
+  .search-bar .divider{background:var(--mist)}
+  .tag-chip{background:#E3EED4}
+  .tag-chip span,.tag-chip input{color:var(--forest)}
+  .search-btn{background:linear-gradient(180deg,#42663F,#375534);color:#F7FBEE;box-shadow:0 6px 14px rgba(15,42,29,.4)}
+  .search-btn:hover{background:linear-gradient(180deg,#4C7448,#3E6140)}
+  .hero .chip{background:rgba(227,238,212,.14);border-color:rgba(174,195,176,.5);color:var(--cream)}
+  .hero .chip:hover{border-color:var(--mist)}
+  #recent-wrap .dim{color:var(--mist)}
+
+  /* 내전 팀짜기 진입 카드: 크림 카드 + 마스코트 */
+  .hero-team{--text:#0F2A1D;--dim:#375534;color:var(--pine);border:1px solid rgba(227,238,212,.5);
+    background:linear-gradient(170deg,#F7FBEE,#E3EED4 70%);box-shadow:0 14px 30px rgba(15,42,29,.30)}
+  .hero-team-cap{color:var(--forest)}
+  .hero-team .desc{color:var(--forest)}
+  .versus-dots .blue i{background:#375534}
+  .versus-dots .red i{background:#C0392B}
+  .versus-dots b{color:var(--sage)}
+  .hero-team-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .hero-team .mascot{width:58px;height:auto;flex-shrink:0;margin-top:-6px}
+
+  /* 마스코트 + 말풍선 */
+  .mascot-row{display:flex;align-items:flex-end;gap:14px;margin-top:20px}
+  .mascot-row .mascot{width:96px;height:auto;flex-shrink:0;filter:drop-shadow(0 10px 16px rgba(15,42,29,.35))}
+  .mascot-bubble{position:relative;background:#F7FBEE;color:var(--pine);border-radius:16px;
+    padding:11px 16px;font-size:14.5px;font-weight:800;line-height:1.45;word-break:keep-all;
+    box-shadow:0 8px 20px rgba(15,42,29,.25);margin-bottom:34px}
+  .mascot-bubble::before{content:"";position:absolute;left:-7px;bottom:16px;width:14px;height:14px;
+    background:#F7FBEE;transform:rotate(45deg);border-radius:3px}
+  .mascot-bubble small{display:block;font-size:12px;font-weight:700;color:var(--forest);margin-top:2px}
+  @keyframes mascot-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .mascot-bob{animation:mascot-bob 2.6s ease-in-out infinite}
+  @media(max-width:560px){
+    .mascot-row{gap:10px;margin-top:16px}
+    .mascot-row .mascot{width:78px}
+    .mascot-bubble{font-size:13.5px;padding:9px 13px;margin-bottom:26px}
+  }
+  @media(prefers-reduced-motion:reduce){.mascot-bob{animation:none}}
+
+  /* 프로필 헤더: 히어로와 같은 딥그린 */
+  .profile-head{--text:#E3EED4;--dim:#AEC3B0;color:var(--cream);border:1px solid rgba(55,85,52,.6);
+    background:radial-gradient(420px 180px at 8% 0%,rgba(107,144,113,.6),transparent 70%),linear-gradient(120deg,#375534,#0F2A1D 62%);
+    box-shadow:0 12px 32px rgba(15,42,29,.32)}
+  .avatar{background:linear-gradient(150deg,#375534,#0F2A1D);border-color:var(--sage);color:var(--cream)}
+  .level-badge{background:var(--cream);border-color:var(--orange);color:var(--pine)}
+  .meta-chip{border-color:rgba(174,195,176,.45);background:rgba(227,238,212,.12);color:var(--mist)}
+  .meta-chip b{color:#F7FBEE}
+  .profile-seasons .season-chip{background:rgba(227,238,212,.14);border-color:rgba(174,195,176,.4);color:var(--cream)}
+  .region-chip{background:var(--cream);color:var(--pine)}
+  .btn-refresh{background:var(--cream);color:var(--pine);box-shadow:0 6px 16px rgba(15,42,29,.35)}
+  .btn-refresh:hover{background:#F7FBEE}
+  .profile-actions{border-top-color:rgba(227,238,212,.2)}
+  .profile-head .btn-ghost{background:transparent;border-color:rgba(174,195,176,.55);color:var(--cream)}
+  .profile-head .btn-ghost:hover{background:rgba(227,238,212,.12);border-color:var(--mist)}
+  .profile-head .btn-primary{background:var(--cream);color:var(--pine);border-color:transparent;box-shadow:none}
+  .profile-head .btn-primary:hover{background:#F7FBEE}
+  @media(max-width:639px){.profile-update{border-top-color:rgba(227,238,212,.2)}}
+
+  /* 푸터: 딥그린 블록 */
+  footer{--text:#E3EED4;--dim:#AEC3B0;background:linear-gradient(160deg,#16382A,#0F2A1D);
+    border:1px solid rgba(55,85,52,.6);border-radius:20px;padding:26px 24px 20px;color:var(--mist);
+    box-shadow:0 14px 34px rgba(15,42,29,.28)}
+  footer h3{color:#F7FBEE}
+  footer a{color:var(--cream)}
+  footer details summary{color:var(--mist)}
+  .riot-notice{color:#8FAE94}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="mascot-body" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#AEC3B0"/><stop offset="1" stop-color="#6B9071"/>
+</linearGradient>
+<symbol id="mascot" viewBox="0 0 160 150">
+  <ellipse cx="52" cy="140" rx="17" ry="7" fill="#375534"/>
+  <ellipse cx="108" cy="140" rx="17" ry="7" fill="#375534"/>
+  <circle cx="46" cy="40" r="14" fill="#6B9071"/><circle cx="46" cy="40" r="7" fill="#AEC3B0"/>
+  <circle cx="114" cy="40" r="14" fill="#6B9071"/><circle cx="114" cy="40" r="7" fill="#AEC3B0"/>
+  <path d="M80 30c34 0 54 24 54 58 0 30-20 46-54 46S26 118 26 88c0-34 20-58 54-58z" fill="url(#mascot-body)"/>
+  <ellipse cx="80" cy="112" rx="30" ry="19" fill="#E3EED4" opacity=".85"/>
+  <ellipse cx="24" cy="98" rx="10" ry="15" fill="#6B9071" transform="rotate(18 24 98)"/>
+  <ellipse cx="136" cy="98" rx="10" ry="15" fill="#6B9071" transform="rotate(-18 136 98)"/>
+  <path d="M80 30c0-8 2-13 7-18" fill="none" stroke="#375534" stroke-width="4" stroke-linecap="round"/>
+  <path d="M87 12c-9-7-20-6-25 1 7 6 18 6 25-1z" fill="#375534"/>
+  <path d="M88 11c3-10 12-15 20-13-1 9-9 15-20 13z" fill="#6B9071"/>
+  <circle cx="80" cy="8" r="6" fill="#F5A623"/>
+  <ellipse cx="57" cy="80" rx="13" ry="16" fill="#F7FBEE"/>
+  <ellipse cx="103" cy="80" rx="13" ry="16" fill="#F7FBEE"/>
+  <circle cx="59" cy="84" r="7.5" fill="#0F2A1D"/><circle cx="101" cy="84" r="7.5" fill="#0F2A1D"/>
+  <circle cx="62" cy="80" r="2.6" fill="#F7FBEE"/><circle cx="104" cy="80" r="2.6" fill="#F7FBEE"/>
+  <path d="M72 98c3 4 13 4 16 0" fill="none" stroke="#0F2A1D" stroke-width="3.5" stroke-linecap="round"/>
+  <ellipse cx="40" cy="97" rx="8" ry="5" fill="#F5A623" opacity=".45"/>
+  <ellipse cx="120" cy="97" rx="8" ry="5" fill="#F5A623" opacity=".45"/>
+</symbol>
 <symbol id="purifier-icon" viewBox="0 0 120 140">
   <path d="M14 26c0-8 6-14 14-14h64c8 0 14 6 14 14v88c0 8-6 14-14 14H28c-8 0-14-6-14-14z" fill="#ffffff" stroke="#7dd3fc" stroke-width="3"/>
   <rect x="26" y="24" width="68" height="20" rx="6" fill="#e0f2fe"/>
@@ -905,6 +1139,10 @@
         </div>
         <p class="hero-hint">닉네임만 입력하시면 같은 이름의 소환사 목록이 나타납니다. 태그까지 아시면 이름#태그로 바로 이동합니다.</p>
         <div class="hero-stats" id="hero-stats"><span>챔피언 <b>173</b></span><span>KR 솔로랭크 <b>에메랄드+</b> 통계</span><span>패치 <b>16.24</b></span></div>
+        <div class="mascot-row">
+          <svg class="mascot mascot-bob" role="img" aria-label="내전지지 마스코트 세이지 말랑이"><use href="#mascot"/></svg>
+          <p class="mascot-bubble">오늘 밤 내전, 같이 뽑자!<small>닉네임만 넣으시면 팀 밸런스까지 맞춰 드려요.</small></p>
+        </div>
         <p class="red bold small hidden" id="input-error" role="alert"></p>
         <div id="recent-wrap" class="hidden">
           <p class="small bold dim" style="margin:0">방금 검색</p>
@@ -912,7 +1150,10 @@
         </div>
       </div>
       <aside class="hero-team" aria-label="내전 팀짜기 바로가기">
-        <p class="hero-team-cap">5 : 5 내전</p>
+        <div class="hero-team-top">
+          <p class="hero-team-cap">5 : 5 내전</p>
+          <svg class="mascot" aria-hidden="true"><use href="#mascot"/></svg>
+        </div>
         <div class="versus-dots" aria-hidden="true">
           <span class="dot-row blue"><i></i><i></i><i></i><i></i><i></i></span>
           <b>VS</b>
@@ -1164,9 +1405,9 @@ var TIER_LABEL = {
   master: "마스터", grandmaster: "그랜드마스터", challenger: "챌린저"
 };
 var TIER_COLOR = {
-  unranked: "#9a8f7d", iron: "#b0a696", bronze: "#d08a4e", silver: "#b8cfe4",
-  gold: "#e8bc4a", platinum: "#35c4d1", emerald: "#2ecc8f", diamond: "#6f9dff",
-  master: "#c08ff0", grandmaster: "#f06a5e", challenger: "#f0d48a"
+  unranked: "#6B6252", iron: "#6E6255", bronze: "#A85F28", silver: "#5B7A94",
+  gold: "#9A6B00", platinum: "#12808C", emerald: "#12805C", diamond: "#3A6FD8",
+  master: "#8B4FC0", grandmaster: "#C0392B", challenger: "#8A5F00"
 };
 var TIER_OPTIONS = ["unranked","iron","bronze","silver","gold","platinum","emerald","diamond","master","grandmaster","challenger"];
 var DIVISION_TIERS = { iron:1, bronze:1, silver:1, gold:1, platinum:1, emerald:1, diamond:1 };
@@ -1480,7 +1721,7 @@ function mainPositionOf(row) {
 }
 function tierBadge(tier) {
   if (tier == null) return '<span class="dim">-</span>';
-  var colors = ["#f0d48a", "#2ecc8f", "#5b8cff", "#9aa7bd", "#c07a3e", "#8a7a66"];
+  var colors = ["#F2C94C", "#6B9071", "#AEC3B0", "#C9D6C5", "#D8B48F", "#B7AB98"];
   var color = colors[Math.min(Math.max(tier, 0), colors.length - 1)];
   return '<span class="tier-badge" style="color:' + color + '">' + (tier === 0 ? "OP" : tier + "티어") + "</span>";
 }
@@ -1825,7 +2066,7 @@ function renderGuideDetail() {
   var entry = champEntry(sel.championId);
   el.innerHTML =
     '<button type="button" class="btn-ghost btn-sm" id="' + prefix + '-back">' + (isAram ? "← 칼바람 목록" : "← 챔피언 목록") + '</button>' +
-    '<section class="panel pad block" style="border-color:rgba(63,140,255,.45);background:linear-gradient(180deg,rgba(63,140,255,.14),rgba(16,28,56,.92))">' +
+    '<section class="panel pad block" style="border-color:#6B9071;background:linear-gradient(180deg,rgba(107,144,113,.28),#F7FBEE)">' +
     '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">' + champIcon(sel.championId, 76) +
     '<div style="flex:1;min-width:200px"><h1 class="page">' + esc(champName(sel.championId)) +
     ' <span class="accent" style="font-size:16px">' + esc(isAram ? "칼바람 공략" : (POSITION_LABEL[sel.position] || "") + " 공략") + "</span></h1>" +
@@ -2094,7 +2335,7 @@ function renderAramRows() {
     groups[Math.min(5, Math.max(0, row.tier))].push(row);
   });
   var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-  var colors = ["#f0d48a", "#2ecc8f", "#5b8cff", "#9aa7bd", "#c07a3e", "#8a7a66"];
+  var colors = ["#F2C94C", "#6B9071", "#AEC3B0", "#C9D6C5", "#D8B48F", "#B7AB98"];
   html += '<section class="panel pad block"><h2 class="sec">칼바람 티어표</h2>' +
     labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
@@ -2406,7 +2647,7 @@ function lpChartHtml(p) {
   var dots = pts.map(function (r, i) {
     var show = i === 0 || i === pts.length - 1 || r === best;
     return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r.score).toFixed(1) + '" r="' +
-      (show ? 4.5 : 2.4) + '" fill="' + (TIER_COLOR[r.tier] || "#8fc0ff") +
+      (show ? 4.5 : 2.4) + '" fill="' + (TIER_COLOR[r.tier] || "#375534") +
       '" stroke="#0a1226" stroke-width="1.4"><title>' + esc(fmtTs(r.ts)) + " · " +
       esc(tierText(r.tier, r.division)) + " " + r.lp + " LP</title></circle>";
   }).join("");
@@ -2419,7 +2660,7 @@ function lpChartHtml(p) {
     '<svg class="lp-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="솔로랭크 LP 변화 그래프. 시작 ' +
     esc(tierText(first.tier, first.division)) + " " + first.lp + " LP, 현재 " +
     esc(tierText(last.tier, last.division)) + " " + last.lp + ' LP">' +
-    '<path d="' + area + '" fill="rgba(63,140,255,.16)"/>' +
+    '<path d="' + area + '" fill="rgba(107,144,113,.30)"/>' +
     '<polyline points="' + line + '" fill="none" stroke="#3f8cff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
     dots +
     '<text x="' + padL + '" y="' + (H - 6) + '" fill="#9db0d4" font-size="12">' + esc(dateLabel(first.ts)) + "</text>" +
@@ -4236,20 +4477,20 @@ function buildDrawCanvas(draw, logoOk) {
   var diffPct = total > 0 ? Math.abs(draw.blueScore - draw.redScore) / (total / 2) * 100 : 0;
 
   var bg = ctx.createLinearGradient(0, 0, 0, H);
-  bg.addColorStop(0, "#0d1d47"); bg.addColorStop(1, "#060b1a");
+  bg.addColorStop(0, "#E3EED4"); bg.addColorStop(1, "#AEC3B0");
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  [[140, 40, "rgba(63,140,255,.30)"], [1080, 660, "rgba(240,86,74,.22)"]].forEach(function (g) {
+  [[140, 40, "rgba(107,144,113,.45)"], [1080, 660, "rgba(245,166,35,.30)"]].forEach(function (g) {
     var glow = ctx.createRadialGradient(g[0], g[1], 0, g[0], g[1], 520);
     glow.addColorStop(0, g[2]); glow.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
   });
   rrPath(ctx, 14, 14, W - 28, H - 28, 26);
-  ctx.strokeStyle = "rgba(232,188,74,.38)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = "rgba(55,85,52,.45)"; ctx.lineWidth = 2; ctx.stroke();
 
   /* 로고 배지 */
   ctx.save();
   rrPath(ctx, 44, 40, 150, 126, 18);
-  ctx.fillStyle = "#0e1830"; ctx.fill(); ctx.clip();
+  ctx.fillStyle = "#0F2A1D"; ctx.fill(); ctx.clip();
   if (logoOk) {
     ctx.drawImage(naejeonLogo, 272, 305, 482, 405, 44, 40, 150, 126);
   } else {
@@ -4263,34 +4504,34 @@ function buildDrawCanvas(draw, logoOk) {
   }
   ctx.restore();
   rrPath(ctx, 44, 40, 150, 126, 18);
-  ctx.strokeStyle = "rgba(232,188,74,.45)"; ctx.lineWidth = 2; ctx.stroke();
+  ctx.strokeStyle = "rgba(55,85,52,.5)"; ctx.lineWidth = 2; ctx.stroke();
 
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
   ctx.font = "900 43px " + FONT;
-  ctx.fillStyle = "#e8bc4a";
+  ctx.fillStyle = "#375534";
   ctx.fillText("내전지지", 222, 92);
   var titleW = ctx.measureText("내전지지").width;
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = "#0F2A1D";
   ctx.fillText(" 팀 편성 결과", 222 + titleW, 92);
-  ctx.fillStyle = "#e8bc4a";
+  ctx.fillStyle = "#375534";
   rrPath(ctx, 224, 108, 64, 5, 3); ctx.fill();
   var dateStr = new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul",
     year: "numeric", month: "long", day: "numeric", weekday: "short",
     hour: "numeric", minute: "2-digit" });
   ctx.font = "500 24px " + FONT;
-  ctx.fillStyle = "#9db0d4";
+  ctx.fillStyle = "#375534";
   ctx.fillText((teamMode === "rift" ? "소환사의 협곡 5:5" : "증바람 나락 5:5") + " · " + dateStr, 222, 148);
 
   rrPath(ctx, 944, 54, 212, 54, 27);
-  ctx.fillStyle = "rgba(232,188,74,.12)"; ctx.fill();
-  ctx.strokeStyle = "rgba(232,188,74,.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = "rgba(107,144,113,.22)"; ctx.fill();
+  ctx.strokeStyle = "rgba(55,85,52,.5)"; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.font = "800 24px " + FONT;
-  ctx.fillStyle = "#e8bc4a"; ctx.textAlign = "center";
+  ctx.fillStyle = "#375534"; ctx.textAlign = "center";
   ctx.fillText("전력 차 " + diffPct.toFixed(1) + "%", 1050, 90);
 
   function teamPanel(x, title, members, score, color, tint) {
     rrPath(ctx, x, 196, 544, 368, 20);
-    ctx.fillStyle = "#101c38"; ctx.fill();
+    ctx.fillStyle = "#F7FBEE"; ctx.fill();
     ctx.fillStyle = tint; ctx.fill();
     ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
     ctx.textAlign = "left";
@@ -4299,63 +4540,63 @@ function buildDrawCanvas(draw, logoOk) {
     ctx.fillText(title, x + 28, 250);
     ctx.textAlign = "right";
     ctx.font = "700 24px " + FONT;
-    ctx.fillStyle = "#dbe7ff";
+    ctx.fillStyle = "#0F2A1D";
     ctx.fillText("전투력 " + score.toLocaleString(), x + 516, 250);
-    ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(55,85,52,.25)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x + 28, 270); ctx.lineTo(x + 516, 270); ctx.stroke();
     members.forEach(function (m, i) {
       var cy = 306 + i * 54;
       rrPath(ctx, x + 28, cy - 20, 60, 38, 10);
-      ctx.fillStyle = "rgba(0,0,0,.38)"; ctx.fill();
+      ctx.fillStyle = "#0F2A1D"; ctx.fill();
       ctx.textAlign = "center";
       ctx.font = "900 21px " + FONT;
       ctx.fillStyle = "#ffffff";
       ctx.fillText(m.assignedPos || String(i + 1), x + 58, cy + 7);
       ctx.textAlign = "left";
       ctx.font = "800 27px " + FONT;
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#0F2A1D";
       ctx.fillText(fitText(ctx, m.name + (m.tag ? "#" + m.tag : ""), 300), x + 106, cy);
       var tierLabel = tierText(m.tier, m.division);
       var kindLabel = m.posKind === "main" ? " · 본포지션"
         : m.posKind === "sub" ? " · 부포지션 (유효 " + tierText(m.effTier, m.effDivision) + ")"
         : m.posKind === "off" ? " · 타포지션 (유효 " + tierText(m.effTier, m.effDivision) + ")" : "";
       ctx.font = "700 19px " + FONT;
-      ctx.fillStyle = TIER_COLOR[m.tier] || "#9db0d4";
+      ctx.fillStyle = TIER_COLOR[m.tier] || "#375534";
       ctx.fillText(tierLabel, x + 106, cy + 26);
       if (kindLabel) {
         var tw = ctx.measureText(tierLabel).width;
         ctx.font = "500 19px " + FONT;
-        ctx.fillStyle = "#9db0d4";
+        ctx.fillStyle = "#375534";
         ctx.fillText(fitText(ctx, kindLabel, 330 - tw), x + 106 + tw, cy + 26);
       }
       ctx.textAlign = "right";
       ctx.font = "700 20px " + FONT;
-      ctx.fillStyle = "rgba(157,176,212,.85)";
+      ctx.fillStyle = "rgba(55,85,52,.85)";
       ctx.fillText(m.score.toLocaleString(), x + 516, cy);
     });
   }
-  teamPanel(44, "블루팀", draw.blue, draw.blueScore, "#3f8cff", "rgba(63,140,255,.13)");
-  teamPanel(612, "레드팀", draw.red, draw.redScore, "#f0564a", "rgba(240,86,74,.13)");
+  teamPanel(44, "블루팀", draw.blue, draw.blueScore, "#375534", "rgba(107,144,113,.20)");
+  teamPanel(612, "레드팀", draw.red, draw.redScore, "#C0392B", "rgba(192,57,43,.14)");
 
   /* 전력 바와 마무리 문구 */
   rrPath(ctx, 250, 596, 700, 14, 7);
-  ctx.fillStyle = "#f0564a"; ctx.fill();
+  ctx.fillStyle = "#C0392B"; ctx.fill();
   ctx.save();
   rrPath(ctx, 250, 596, 700, 14, 7); ctx.clip();
-  ctx.fillStyle = "#3f8cff";
+  ctx.fillStyle = "#375534";
   ctx.fillRect(250, 596, 700 * (total > 0 ? draw.blueScore / total : 0.5), 14);
   ctx.restore();
   ctx.textAlign = "center";
   ctx.font = "600 23px " + FONT;
-  ctx.fillStyle = "#c9d8f5";
+  ctx.fillStyle = "#0F2A1D";
   ctx.fillText(diffPct < 2 ? "거의 완벽한 밸런스야" : diffPct < 5 ? "꽤 팽팽한 매치업이야" : "포지션 사정상 조금 기울었어", 600, 646);
   ctx.textAlign = "left";
   ctx.font = "500 20px " + FONT;
-  ctx.fillStyle = "rgba(157,176,212,.8)";
+  ctx.fillStyle = "rgba(55,85,52,.85)";
   ctx.fillText("naejeongg.com", 44, 646);
   ctx.textAlign = "right";
   ctx.font = "900 22px " + FONT;
-  ctx.fillStyle = "#e8bc4a";
+  ctx.fillStyle = "#375534";
   ctx.fillText("내전지지", 1156, 646);
   return canvas;
 }
@@ -4453,7 +4694,7 @@ function renderTierBoard() {
       groups[Math.min(5, Math.max(0, p.tier))].push({ row: row, p: p });
     });
     var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-    var colors = ["#f0d48a", "#2ecc8f", "#5b8cff", "#9aa7bd", "#c07a3e", "#8a7a66"];
+    var colors = ["#F2C94C", "#6B9071", "#AEC3B0", "#C9D6C5", "#D8B48F", "#B7AB98"];
     board.innerHTML = '<section class="panel pad">' + labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.p.rank || 999) - (b.p.rank || 999); });
       if (!list.length) return "";
