@@ -353,6 +353,41 @@
   .ad-rect{min-height:250px}
   .ad-half{min-height:250px}
   @media(min-width:1080px){.ad-half{min-height:420px}}
+  /* 아정당 정수기 배너 */
+  .ad-creative{flex-direction:row;justify-content:space-between;gap:16px;border:1px solid rgba(125,211,252,.55);background:linear-gradient(105deg,#e8f7ff 0%,#cdeeff 55%,#a8dcff 100%);color:#0b2b4d;text-decoration:none;text-align:left;padding:14px 18px 14px 22px;transition:border-color .15s,transform .15s}
+  .ad-creative:hover{border-color:#38bdf8}
+  .ad-creative .ad-tag{color:#0369a1;background:rgba(255,255,255,.75);border:1px solid rgba(3,105,161,.35);border-radius:4px;padding:1px 5px}
+  .ad-copy{min-width:0}
+  .ad-brand{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#c2410c;letter-spacing:.02em}
+  .ad-brand::before{content:"";width:8px;height:8px;border-radius:50%;background:#f97316}
+  .ad-headline{display:block;font-size:20px;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin-top:3px;word-break:keep-all}
+  .ad-sub{display:block;font-size:13px;font-weight:600;color:#33597d;margin-top:4px;line-height:1.45;word-break:keep-all}
+  .ad-cta{display:inline-flex;align-items:center;gap:5px;background:#ea580c;color:#fff;font-size:13.5px;font-weight:900;border-radius:999px;padding:9px 16px;white-space:nowrap;box-shadow:0 4px 12px rgba(234,88,12,.35)}
+  .ad-visual{display:flex;align-items:center;gap:14px;flex-shrink:0}
+  .ad-purifier{width:62px;height:74px;flex-shrink:0;filter:drop-shadow(0 8px 12px rgba(3,105,161,.28))}
+  .ad-creative.ad-rect,.ad-creative.ad-half{flex-direction:column;justify-content:center;text-align:center;padding:26px 22px;gap:10px}
+  .ad-rect .ad-headline,.ad-half .ad-headline{font-size:26px}
+  .ad-rect .ad-purifier{width:80px;height:95px}
+  @media(max-width:1079px){.ad-half{display:none}}
+  .ad-half .ad-purifier{width:118px;height:140px}
+  .ad-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px}
+  .ad-chips span{background:rgba(255,255,255,.8);border:1px solid rgba(3,105,161,.3);color:#075985;font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px}
+  .ad-points{list-style:none;margin:4px 0 2px;padding:0;display:grid;gap:7px;text-align:left;font-size:13.5px;font-weight:700;color:#16456e}
+  .ad-points li{display:flex;gap:8px;align-items:center}
+  .ad-points li::before{content:"";width:7px;height:7px;border-radius:50%;background:#0284c7;flex-shrink:0}
+  .ad-rect .ad-cta,.ad-half .ad-cta{width:100%;justify-content:center;padding:12px 16px;font-size:14.5px}
+  @media(max-width:640px){
+    .ad-creative{padding:14px 14px 14px 18px;gap:10px}
+    .ad-headline{font-size:16.5px}
+    .ad-sub{font-size:12px}
+    .ad-visual{flex-direction:column;gap:8px}
+    .ad-purifier{width:46px;height:55px}
+    .ad-cta{font-size:12px;padding:7px 12px}
+    .ad-creative.ad-rect{padding:20px 18px;gap:8px;min-height:0}
+    .ad-rect .ad-headline{font-size:22px}
+    .ad-rect .ad-purifier{width:64px;height:76px}
+  }
+  @media(prefers-reduced-motion:reduce){.ad-creative{transition:none}}
   .dash-grid{display:grid;gap:12px;margin-top:12px}
   @media(min-width:640px){.dash-grid{grid-template-columns:repeat(2,1fr)}}
   @media(min-width:1080px){.dash-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -400,6 +435,19 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="purifier-icon" viewBox="0 0 120 140">
+  <path d="M14 26c0-8 6-14 14-14h64c8 0 14 6 14 14v88c0 8-6 14-14 14H28c-8 0-14-6-14-14z" fill="#ffffff" stroke="#7dd3fc" stroke-width="3"/>
+  <rect x="26" y="24" width="68" height="20" rx="6" fill="#e0f2fe"/>
+  <circle cx="40" cy="34" r="5" fill="#0284c7"/><rect x="52" y="30" width="30" height="8" rx="4" fill="#38bdf8"/>
+  <rect x="30" y="56" width="16" height="22" rx="5" fill="#bae6fd"/><rect x="74" y="56" width="16" height="22" rx="5" fill="#fecaca"/>
+  <path d="M38 78v10M82 78v10" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="38" cy="94" r="3.5" fill="#38bdf8"/><circle cx="82" cy="94" r="3.5" fill="#f87171"/>
+  <path d="M44 102h32l-3 24H47z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2.5"/>
+  <path d="M46.5 112h27l-1.6 12H48z" fill="#38bdf8" opacity=".75"/>
+  <rect x="24" y="128" width="72" height="5" rx="2.5" fill="#bae6fd"/>
+</symbol>
+</defs></svg>
 <header class="top">
   <div class="wrap top-inner">
     <div class="brand"><span class="mark" aria-hidden="true">폰</span>폰허브의 <em>전적검색</em><span class="patch-badge" id="patch-badge">패치 16.24</span></div>
@@ -462,13 +510,25 @@
         <div id="recent-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
       </div>
     </section>
-    <!-- 광고 코드(애드센스 등)는 아래 data-ad-slot 영역 안에 넣으면 돼 -->
-    <div class="ad-slot ad-leaderboard" data-ad-slot="home-top-leaderboard" aria-label="광고 영역"><span class="ad-tag">AD</span><p>광고 영역</p><p class="small">728 × 90 · 모바일 320 × 100</p></div>
+    <!-- 아정당 정수기 배너 -->
+    <a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="home-top-leaderboard" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
+      <span class="ad-tag">AD</span>
+      <span class="ad-copy"><span class="ad-brand">아정당 정수기</span>
+      <span class="ad-headline">정수기 렌탈, 브랜드별로 비교하고 골라</span>
+      <span class="ad-sub">쿠쿠·LG·SK매직 등 렌탈료와 혜택을 한 번에 확인해봐</span></span>
+      <span class="ad-visual"><svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg><span class="ad-cta">혜택 확인하기 →</span></span>
+    </a>
     <div id="search-status" class="block"></div>
     <div id="search-result" class="block" style="scroll-margin-top:76px"></div>
     <div id="home-dashboard" class="block"></div>
     <div id="home-ranking" class="block"></div>
-    <div class="ad-slot ad-leaderboard" data-ad-slot="home-infeed" aria-label="광고 영역"><span class="ad-tag">AD</span><p>광고 영역</p><p class="small">인피드 · 728 × 90</p></div>
+    <a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="home-infeed" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
+      <span class="ad-tag">AD</span>
+      <span class="ad-copy"><span class="ad-brand">아정당 정수기</span>
+      <span class="ad-headline">얼음·냉온·직수 정수기, 뭐가 맞을까?</span>
+      <span class="ad-sub">집에서 쓰는 방식에 맞는 정수기를 비교해봐</span></span>
+      <span class="ad-visual"><svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg><span class="ad-cta">정수기 비교하기 →</span></span>
+    </a>
     <section class="cta-banner block">
       <div style="flex:1;min-width:220px"><h2>오늘 밤 내전, 팀 밸런스 맞춰서 뽑자</h2>
       <p class="sub">전적 검색에서 티어를 확인하고 명단에 바로 추가하면, 포지션까지 맞춰서 5:5로 나눠줘.</p></div>
@@ -509,7 +569,13 @@
       </div>
       <div id="vs-result" style="margin-top:14px"></div>
     </section>
-    <div class="ad-slot ad-leaderboard" data-ad-slot="tier-bottom" aria-label="광고 영역"><span class="ad-tag">AD</span><p>광고 영역</p><p class="small">728 × 90</p></div>
+    <a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="tier-bottom" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
+      <span class="ad-tag">AD</span>
+      <span class="ad-copy"><span class="ad-brand">아정당 정수기</span>
+      <span class="ad-headline">정수기 바꿀 때 됐으면, 렌탈료부터 비교</span>
+      <span class="ad-sub">관리 방식과 혜택까지 확인하고 상담받아봐</span></span>
+      <span class="ad-visual"><svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg><span class="ad-cta">상담·혜택 확인 →</span></span>
+    </a>
   </div>
 
   <!-- 멀티서치 -->
@@ -588,7 +654,14 @@
 
   </div><!-- /content-col -->
   <aside class="rail" aria-label="사이드 영역">
-    <div class="ad-slot ad-rect" data-ad-slot="sidebar-rectangle" aria-label="광고 영역"><span class="ad-tag">AD</span><p>광고 영역</p><p class="small">300 × 250</p></div>
+    <a class="ad-slot ad-rect ad-creative" data-ad-slot="sidebar-rectangle" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
+      <span class="ad-tag">AD</span>
+      <span class="ad-copy"><span class="ad-brand">아정당</span>
+      <span class="ad-headline">정수기 렌탈<br/>가격·혜택 비교</span></span>
+      <svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg>
+      <span class="ad-chips"><span>냉수</span><span>온수</span><span>얼음</span><span>직수</span></span>
+      <span class="ad-cta">정수기 보러 가기 →</span>
+    </a>
     <section class="rail-card rail-op">
       <h2>지금 OP 챔피언 <span class="small dim" style="font-weight:500">KR 에메랄드+</span></h2>
       <div id="rail-op" style="margin-top:8px"><p class="sub small">통계를 불러오는 중…</p></div>
@@ -602,7 +675,19 @@
         <button type="button" class="btn-ghost" data-goto="team">내전 팀짜기 열기</button>
       </div>
     </section>
-    <div class="ad-slot ad-half" data-ad-slot="sidebar-halfpage" aria-label="광고 영역"><span class="ad-tag">AD</span><p>광고 영역</p><p class="small">300 × 600</p></div>
+    <a class="ad-slot ad-half ad-creative" data-ad-slot="sidebar-halfpage" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">
+      <span class="ad-tag">AD</span>
+      <span class="ad-copy"><span class="ad-brand">아정당 정수기</span>
+      <span class="ad-headline">게임할 때도<br/>물 한 잔은<br/>시원하게</span>
+      <span class="ad-sub">브랜드별 정수기 렌탈을<br/>한곳에서 비교해봐</span></span>
+      <svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg>
+      <ul class="ad-points">
+        <li>브랜드별 렌탈료 비교</li>
+        <li>냉온·얼음·직수 선택</li>
+        <li>상담으로 혜택 확인</li>
+      </ul>
+      <span class="ad-cta">아정당에서 확인하기 →</span>
+    </a>
   </aside>
   </div><!-- /layout -->
   <footer>
@@ -627,7 +712,7 @@
         <h3>안내</h3>
         <details><summary>개인정보처리방침</summary><p>이 페이지는 회원가입이 없고, 입력한 닉네임·명단을 서버에 저장하지 않아. 전적 조회는 공개 통계 서비스(딥롤, OP.GG)에 닉네임을 보내 결과를 받아오는 방식으로 동작하며, 직접 연결이 막힌 환경에서는 연결 우회 서버(corsproxy.site 등)를 거쳐 닉네임이 전달될 수 있고, 최근 검색과 내전 명단은 지금 열어둔 화면 안에서만 유지돼. 광고가 붙으면 광고 사업자가 쿠키를 사용할 수 있으며, 그 경우 이 방침을 갱신할게.</p></details>
         <details><summary>이용약관</summary><p>통계와 전적은 공개 데이터 기준이라 실제 게임 기록과 다를 수 있어. 이 페이지의 정보를 이용한 게임 결과에 대해 책임지지 않으며, 데이터 출처 서비스의 정책에 따라 일부 기능이 일시 중단될 수 있어.</p></details>
-        <details><summary>광고 문의</summary><p>상단·사이드·인피드 광고 영역이 준비돼 있어. 광고 게재 문의는 폰허브 디스코드에서 운영자에게 연락해줘.</p></details>
+        <details><summary>광고 문의</summary><p>상단·사이드·인피드 영역에 아정당 정수기 배너가 게재 중이야. 배너를 누르면 아정당 공식 페이지로 이동해. 광고 게재 문의는 폰허브 디스코드에서 운영자에게 연락해줘.</p></details>
       </div>
     </div>
   </footer>
@@ -783,7 +868,7 @@ function spriteIcon(entry, alt, size, round) {
   var scale = size / 48;
   return '<span class="icon' + (round ? " round" : "") + '" role="img" aria-label="' + esc(alt) + '" title="' + esc(alt) +
     '" style="width:' + size + "px;height:" + size + "px;background-image:url(" + DDRAGON + PATCH + "/img/sprite/" + sprite +
-    ");background-size:" + (480 * scale) + "px auto;background-position:" + (-x * scale) + "px " + (-y * scale) + 'px"></span>';
+    ");background-size:" + (480 * scale) + "px auto;background-position:" + (-x * scale) + "px " + (-y * scale) + 'px">' + esc((alt || "?").slice(0, 1)) + "</span>";
 }
 function champEntry(id) { return META ? META.champions[String(id)] : null; }
 function champName(id) { var e = champEntry(id); return e ? e[1] : ("챔피언 #" + id); }
@@ -985,7 +1070,7 @@ function statsCaption(asOf) {
   var label = CHAMP_TIER_LABEL[champTier] || "에메랄드+";
   var fb = champListCache && champListCache.isFallback && champTier === "emerald_plus";
   return "KR 솔로랭크 " + label + " · OP.GG" + (asOf ? " · " + asOf + (fb ? "" : " 조회") : "") +
-    (PATCH ? " · 패치 " + PATCH : "") + (fb ? " · 서버 연결이 안 돼서 저장본을 보여주는 중" : "");
+    (PATCH ? " · 패치 " + PATCH : "");
 }
 
 function bindGuideButtons(scope) {
@@ -1331,7 +1416,11 @@ function renderGuideDetail() {
       });
       html += "</div></section>";
     }
-    html += '<div class="ad-slot ad-leaderboard" data-ad-slot="guide-infeed" aria-label="광고 영역"><span class="ad-tag">AD</span><p>광고 영역</p><p class="small">인피드 · 728 × 90</p></div>';
+    html += '<a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="guide-infeed" href="https://www.ajd.co.kr/electronics/overview/0-4020/total" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">' +
+      '<span class="ad-tag">AD</span><span class="ad-copy"><span class="ad-brand">아정당 정수기</span>' +
+      '<span class="ad-headline">룬 맞췄으면, 물도 시원하게 맞추자</span>' +
+      '<span class="ad-sub">정수기 렌탈료와 혜택을 브랜드별로 비교해봐</span></span>' +
+      '<span class="ad-visual"><svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg><span class="ad-cta">혜택 확인하기 →</span></span></a>';
     html += '<section class="panel pad block" style="display:grid;gap:20px"><h2 class="sec">추천 아이템</h2>' +
       buildRowHtml("핵심 아이템", detail.coreItems) +
       buildRowHtml("시작 아이템", detail.starterItems) +
