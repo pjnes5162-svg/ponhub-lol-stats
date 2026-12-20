@@ -746,18 +746,13 @@
   .rar-1 { background: #FFF1D6; color: #9A6200; }
   .rar-2 { background: #EDF1F6; color: #5D6B84; }
   .aug-list { list-style: none; margin: 0; padding: 0; }
-  .aug-list li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .aug-list li { padding: 7px 0; border-bottom: 1px solid var(--line); }
   .aug-list li:last-child { border-bottom: none; }
   .aug-name { font-weight: 900; font-size: 14.5px; word-break: keep-all; }
-  .aug-meta { font-size: 12px; color: var(--dim); margin-top: 2px; }
-  .aug-meta b { color: var(--green); }
-  .aug-why { font-size: 12.5px; color: var(--dim); line-height: 1.55; margin-top: 3px; word-break: keep-all; }
-  .aug-tier-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 6px 12px; align-items: center; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+  .aug-tier-row { display: grid; grid-template-columns: 36px 1fr; gap: 6px 12px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--line); }
   .aug-tier-row:last-child { border-bottom: none; }
   .aug-tier-row .rk { font-weight: 900; text-align: center; color: var(--dim); }
   .aug-tier-row .rk.top { color: var(--orange-strong); font-size: 16px; }
-  .aug-tier-row .tt { font-weight: 900; font-size: 15px; text-align: right; white-space: nowrap; }
-  .aug-tier-row .tt small { display: block; font-size: 11.5px; font-weight: 700; color: var(--dim); }
   .live-note { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 900; background: var(--blue-soft); color: var(--green); vertical-align: 1px; }
   .riot-notice { margin-top: 10px; color: var(--faint); font-size: 11.5px; line-height: 1.65; max-width: 560px; }
 </style>
@@ -905,7 +900,7 @@
       <h2 class="sec">자주 묻는 질문</h2>
       <details><summary>롤 전적검색은 어떻게 해?</summary><p>위 검색창에 소환사 닉네임을 입력하고 엔터를 누르면 돼. 태그(#KR1 같은 부분)를 몰라도 닉네임만으로 찾아주고, 같은 닉네임이 여러 명이면 후보 중에서 골라주면 돼. 티어, 승패, 승률, LP 그래프, 모스트 챔피언 상세, 포지션 분포, 최근 경기 목록까지 한 화면에서 볼 수 있어. 최근 경기는 솔로랭크·자유랭크·증바람으로 걸러볼 수 있고, 경기를 누르면 양 팀 10명의 KDA·아이템·딜량까지 펼쳐져.</p></details>
       <details><summary>챔피언 룬이랑 아이템은 어디서 봐?</summary><p>챔피언 공략 탭에서 챔피언을 누르면 추천 룬, 핵심 아이템, 시작 아이템, 신발, 스킬 순서, 소환사 주문, 상대하기 힘든·쉬운 챔피언까지 나와. 티어 구간(골드, 에메랄드+, 마스터+ 등)을 바꿔서 내 티어 기준 통계로도 볼 수 있어. 핵심 아이템은 1코어·2코어·3코어 단계별로 나눠서 단계마다 어떤 아이템이 승률이 높은지도 보여줘.</p></details>
-      <details><summary>증바람 증강 추천은 어디서 봐?</summary><p>증바람 탭에서 아수라장(ARAM Mayhem) 증강 티어표와 챔피언 순위를 볼 수 있어. 챔피언을 누르면 프리즘·골드·실버 등급별 추천 증강과 그 이유, 전용 룬, 빌드 단계별 승률, 시작 아이템, 소환사 주문까지 나와. 증강 데이터는 페이지를 열 때 공개 메타 사이트에서 최신본을 가져오려고 시도하고, 연결이 안 되면 내장된 최신 메타 스냅샷을 보여줘.</p></details>
+      <details><summary>증바람 증강 추천은 어디서 봐?</summary><p>증바람 탭에서 아수라장(ARAM Mayhem) 증강 티어표와 챔피언 순위를 볼 수 있어. 챔피언을 누르면 프리즘·골드·실버 등급 순서대로 정리한 추천 증강 이름, 전용 룬, 빌드 단계별 승률, 시작 아이템, 소환사 주문까지 나와. 증강 데이터는 페이지를 열 때 공개 메타 사이트에서 최신본을 가져오려고 시도하고, 연결이 안 되면 내장된 최신 메타 스냅샷을 보여줘.</p></details>
       <details><summary>티어표는 어떤 기준으로 매겨져?</summary><p>KR 솔로랭크 통계의 승률·픽률·밴률을 종합한 OP.GG 챔피언 티어를 포지션별로 보여줘. 기본값은 에메랄드+ 구간이고, 패치가 바뀌면 통계도 같이 갱신돼.</p></details>
       <details><summary>멀티서치는 뭐야?</summary><p>챔피언 선택창에서 복사한 로비 참가 문구나 닉네임 목록을 한 번에 붙여넣으면, 최대 10명의 티어와 모스트 챔피언을 동시에 검색해줘. 내전 명단에 전부 추가하는 버튼도 있어.</p></details>
       <details><summary>내전 팀짜기 밸런스는 어떻게 맞춰?</summary><p>본인 롤 닉네임만 넣으면 전적검색으로 실제 계정인지 확인하고, 티어와 본포지션·부포지션을 전적에서 자동으로 분석해줘. 전적검색에 안 나오는 이름은 등록할 수 없어. 팀을 뽑을 땐 티어 점수와 포지션을 함께 계산해서 양 팀 전투력 차이가 가장 작은 조합들 중에서 골라. 부포지션은 유효 티어를 2단계, 타포지션은 4단계 낮춰서 계산해.</p></details>
@@ -1287,8 +1282,7 @@ var mayhemLiveChamp = {};         /* id -> live 또는 null(실패) */
 var mayhemLiveChampPromise = {};
 
 function mayhemSnapshotCaption() {
-  return "내장 메타 스냅샷 · arammayhem.com 데이터 " + MAYHEM.date + " · 패치 " + MAYHEM.patch +
-    " · 증강 효과 아수라픽 2026-12-14";
+  return "내장 메타 스냅샷 · arammayhem.com 데이터 " + MAYHEM.date + " · 패치 " + MAYHEM.patch;
 }
 function fetchText(url, timeoutMs) {
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
@@ -1308,10 +1302,8 @@ function parseMayhemMeta(text) {
   function pad(n) { return (n.length < 2 ? "0" : "") + n; }
   return { date: m[1] + "-" + pad(m[2]) + "-" + pad(m[3]), patch: p ? p[1] : "" };
 }
-function augItemHtml(rank, name, metaHtml, why) {
-  return '<li><span class="aug-name">' + rank + ". " + esc(name) + "</span>" +
-    (metaHtml ? '<div class="aug-meta">' + metaHtml + "</div>" : "") +
-    (why ? '<p class="aug-why">' + esc(why) + "</p>" : "") + "</li>";
+function augItemHtml(rank, name) {
+  return '<li><span class="aug-name">' + rank + ". " + esc(name) + "</span></li>";
 }
 function augColsHtml(cols) {
   return '<div class="aug-grid">' + RARITY_LABEL.map(function (label, r) {
@@ -1329,13 +1321,11 @@ function augmentRecSnapshotHtml(championId) {
   var entries = MAYHEM.champs[String(championId)];
   if (!entries || !entries.length) return "";
   var cols = [[], [], []];
-  entries.forEach(function (e, i) {
-    var r = Math.floor(i / 4);
+  entries.forEach(function (e) {
     var aug = MAYHEM.augs[e[0]];
     if (!aug) return;
-    cols[r].push(augItemHtml((i % 4) + 1, aug[0],
-      "이 챔피언 선택률 <b>" + (e[1] / 100).toFixed(2) + "%</b> · 전체 증강 " + aug[2] + "티어 " + aug[3] + "위",
-      aug[5]));
+    var r = (aug[1] >= 0 && aug[1] <= 2) ? aug[1] : 2;
+    cols[r].push(augItemHtml(cols[r].length + 1, aug[0]));
   });
   return augmentSectionHtml(augColsHtml(cols),
     esc(mayhemSnapshotCaption()) + ' <span class="live-note" id="aug-live-note">실시간 최신 데이터 확인 중…</span>');
@@ -1344,7 +1334,7 @@ function augmentRecLiveHtml(live) {
   var cols = [[], [], []];
   RARITY_LABEL.forEach(function (label, r) {
     (live.cols[label] || []).forEach(function (it, i) {
-      cols[r].push(augItemHtml(i + 1, it.name, "아수라픽 컨셉 빌드 추천 우선순위", it.why));
+      cols[r].push(augItemHtml(i + 1, it.name));
     });
   });
   return augmentSectionHtml(augColsHtml(cols),
@@ -1433,10 +1423,10 @@ function augTierSectionHtml() {
   }).join("");
   var rows = live ? augTierLiveRows() : augTierSnapshotRows();
   var caption = live
-    ? '<span class="live-note">실시간 최신화됨</span> 아수라픽 추천 빌드 수 기준 · 마지막 수정 ' +
+    ? '<span class="live-note">실시간 최신화됨</span> 아수라픽 · 마지막 수정 ' +
       esc(mayhemLiveTier.date) + (mayhemLiveTier.patch ? " · 패치 " + esc(mayhemLiveTier.patch) : "") +
       " · " + esc(fmtNow()) + " 조회"
-    : esc(mayhemSnapshotCaption()) + " · 전체 증강 234개 중 상위 24개" +
+    : esc(mayhemSnapshotCaption()) +
       (mayhemLiveTierNote ? ' <span class="live-note">' + esc(mayhemLiveTierNote) + "</span>"
                           : ' <span class="live-note">실시간 최신 데이터 확인 중…</span>');
   return '<section class="panel pad"><h2 class="sec">증강 티어표</h2>' +
@@ -1445,11 +1435,7 @@ function augTierSectionHtml() {
     '<div style="margin-top:8px">' + rows.map(function (row) {
       return '<div class="aug-tier-row"><span class="rk' + (row.rank <= 3 ? " top" : "") + '">' + row.rank + "</span>" +
         '<span style="min-width:0"><span class="aug-name">' + esc(row.name) + '</span> ' +
-        '<span class="rar-badge rar-' + row.rarity + '">' + RARITY_LABEL[row.rarity] + "</span>" +
-        (row.why ? '<span class="aug-why" style="display:block">' + esc(row.why) + "</span>" : "") + "</span>" +
-        (live ? '<span class="tt">' + row.builds + "<small>추천 빌드</small></span>"
-              : '<span class="tt">' + esc(row.tier) + "<small>선택률 " + row.pick.toFixed(2) + "%</small></span>") +
-        "</div>";
+        '<span class="rar-badge rar-' + row.rarity + '">' + RARITY_LABEL[row.rarity] + "</span></span></div>";
     }).join("") + "</div></section>";
 }
 function bindAugTier(scope) {
