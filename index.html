@@ -232,6 +232,7 @@
     box-shadow: 0 8px 22px rgba(0,0,0,.45);
   }
   .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar.has-icon { color: transparent; }
   .level-badge {
     position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); z-index: 1;
     background: #0a1736; border: 1px solid var(--gold); color: #ffe9b0;
@@ -1680,15 +1681,40 @@ function leagueCardHtml(title, stat) {
   }
   return html + "</div>";
 }
+/* 실제 롤 프로필 아이콘: 딥롤이 주는 profile_id로 이미지를 불러온다.
+   한 CDN이 막히거나 새 아이콘이 패치 버전 폴더에 아직 없으면 다음 주소로
+   자동 전환하고, 전부 실패할 때만 첫 글자가 보이게 둔다. */
+function profileIconUrls(id) {
+  return [
+    DDRAGON + META.version + "/img/profileicon/" + id + ".png",
+    "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/" + id + ".jpg",
+    "https://opgg-static.akamaized.net/meta/images/profile_icons/profileIcon" + id + ".jpg"
+  ];
+}
+function profileIconError(img) {
+  var rest = (img.getAttribute("data-fallbacks") || "").split("|").filter(Boolean);
+  if (rest.length) {
+    img.setAttribute("data-fallbacks", rest.slice(1).join("|"));
+    img.src = rest[0];
+  } else {
+    img.remove();
+  }
+}
 function avatarHtml(p, ringColor, extraStyle) {
-  var img = (p.profileIcon != null && p.profileIcon >= 0)
-    ? '<img src="' + DDRAGON + META.version + "/img/profileicon/" + p.profileIcon +
-      '.png" alt="" loading="lazy" onerror="this.remove()" />'
-    : "";
+  var raw = (p.profileIcon != null) ? p.profileIcon
+    : (p.profile_id != null ? p.profile_id : p.profileIconId);
+  var id = (typeof raw === "string" && /^\d+$/.test(raw.trim())) ? Number(raw) : num(raw);
+  var img = "";
+  if (id != null && id >= 0) {
+    var urls = profileIconUrls(id);
+    img = '<img src="' + urls[0] + '" data-fallbacks="' + urls.slice(1).join("|") +
+      '" alt="" loading="eager" decoding="async" referrerpolicy="no-referrer"' +
+      ' onload="this.parentNode.classList.add(\'has-icon\')" onerror="profileIconError(this)" />';
+  }
   var style = (ringColor ? "border-color:" + ringColor + ";" : "") + (extraStyle || "");
   return '<span class="avatar" aria-hidden="true"' +
     (style ? ' style="' + style + '"' : "") + ">" +
-    esc(p.gameName.slice(0, 1)) + img + "</span>";
+    esc(String(p.gameName || "?").slice(0, 1)) + img + "</span>";
 }
 function renderProfile(p) {
   lastProfile = p;
@@ -1829,7 +1855,10 @@ function fetchCandidates(name, region) {
 }
 function candidateLabelHtml(s) {
   var tier = tierKeyOf(s.tier);
-  return '<span class="bold">' + esc(s.riot_id_name) + '</span><span class="dim">#' + esc(s.riot_id_tag_line) + "</span>" +
+  return avatarHtml({ gameName: s.riot_id_name, profileIcon: s.profile_id },
+      TIER_COLOR[tier] || "var(--border)",
+      "width:34px;height:34px;font-size:15px;border-radius:9px;border-width:1px;box-shadow:none") +
+    '<span class="bold">' + esc(s.riot_id_name) + '</span><span class="dim">#' + esc(s.riot_id_tag_line) + "</span>" +
     (s.tier ? '<b style="margin-left:auto;color:' + (TIER_COLOR[tier] || "var(--dim)") + '">' +
       esc(tierText(tier, num(s.division))) + "</b>" : "");
 }
