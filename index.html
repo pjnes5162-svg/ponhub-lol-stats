@@ -175,10 +175,13 @@
 
   /* 아이콘 */
   .icon {
+    position: relative;
     display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
     background-color: rgba(0,0,0,.4); background-repeat: no-repeat; border-radius: 8px;
     color: var(--dim); font-size: 11px; font-weight: 800; overflow: hidden;
   }
+  /* 스프라이트 사진이 첫 글자 폴백을 덮는다. 사진이 안 뜨면 글자만 보인다. */
+  .icon .sprite-fill { position: absolute; inset: 0; background-repeat: no-repeat; }
   .icon.round { border-radius: 50%; }
   .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -1051,8 +1054,9 @@ function spriteIcon(entry, alt, size, round) {
   var sprite = entry[entry.length - 3], x = entry[entry.length - 2], y = entry[entry.length - 1];
   var scale = size / 48;
   return '<span class="icon' + (round ? " round" : "") + '" role="img" aria-label="' + esc(alt) + '" title="' + esc(alt) +
-    '" style="width:' + size + "px;height:" + size + "px;background-image:url(" + DDRAGON + PATCH + "/img/sprite/" + sprite +
-    ");background-size:" + (480 * scale) + "px auto;background-position:" + (-x * scale) + "px " + (-y * scale) + 'px">' + esc((alt || "?").slice(0, 1)) + "</span>";
+    '" style="width:' + size + "px;height:" + size + 'px">' + esc((alt || "?").slice(0, 1)) +
+    '<span class="sprite-fill" style="background-image:url(' + DDRAGON + PATCH + "/img/sprite/" + sprite +
+    ");background-size:" + (480 * scale) + "px auto;background-position:" + (-x * scale) + "px " + (-y * scale) + 'px"></span></span>';
 }
 function champEntry(id) { return META ? META.champions[String(id)] : null; }
 function champName(id) { var e = champEntry(id); return e ? e[1] : ("챔피언 #" + id); }
