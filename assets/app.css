@@ -989,10 +989,21 @@
     .rt-row .rt-rune:first-child:hover .rt-tip, .rt-row .rt-rune:last-child:hover .rt-tip { transform: translateY(0); }
   }
   @media (max-width: 640px) {
-    .rt-card { padding: 14px 14px 16px; }
-    .rt-cols { grid-template-columns: 1fr; gap: 20px; }
-    .rt-col.secondary { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
-    .rt-row { gap: 18px; }
+    /* 폰: 메인/보조 룬을 세로로 쌓지 않고 좌우 2단으로 나란히 (인게임 룬 페이지처럼) */
+    .rt-card { padding: 12px 12px 14px; }
+    .rt-cols { grid-template-columns: 1fr 1fr; gap: 0 10px; margin-top: 10px; }
+    .rt-col.secondary { border-left: 1px solid var(--line); padding-left: 10px; }
+    .rt-head { font-size: 12px; gap: 2px 8px; }
+    .rt-head .rt-rank { font-size: 13px; }
+    .rt-path { font-size: 13.5px; gap: 5px; }
+    .rt-path .icon { width: 20px !important; height: 20px !important; }
+    .rt-path .rt-path-kind { font-size: 10.5px; }
+    .rt-row { gap: 5px; margin-top: 8px; }
+    .rt-names { font-size: 10.5px; line-height: 1.45; margin-top: 8px; }
+    .rt-shards { margin-top: 10px; padding-top: 10px; }
+    .rt-shards-label { font-size: 11px; }
+    .rt-shards .rt-row { gap: 10px; margin-top: 6px; }
+    .rt-tip { max-width: min(210px, 62vw); }
   }
 
   /* 챔피언 공략 1페이지: 헤더 + 룬 | 스킬·아이템 2단 + 카운터 */
@@ -1022,10 +1033,14 @@
   .guide-runes .rt-shard { width: 22px; height: 22px; }
   .guide-runes .rt-names { font-size: 11.5px; margin-top: 10px; }
   @media (max-width: 640px) {
-    .guide-runes .rt-row { gap: 18px; }
-    .guide-runes .rt-key { width: 44px; height: 44px; }
-    .guide-runes .rt-minor { width: 34px; height: 34px; }
-    .guide-runes .rt-shard { width: 24px; height: 24px; }
+    /* 폰 컴팩트: 아이콘을 줄여 핵심 룬 4개가 한 줄에 들어가게 */
+    .guide-runes .rt-cols { gap: 0 10px; margin-top: 10px; }
+    .guide-runes .rt-col.secondary { padding-left: 10px; }
+    .guide-runes .rt-row { gap: 5px; margin-top: 8px; }
+    .guide-runes .rt-key { width: clamp(28px, 8.4vw, 34px); height: clamp(28px, 8.4vw, 34px); }
+    .guide-runes .rt-minor { width: clamp(28px, 7.6vw, 30px); height: clamp(28px, 7.6vw, 30px); }
+    .guide-runes .rt-shard { width: 20px; height: 20px; }
+    .guide-runes .rt-names { font-size: 10.5px; margin-top: 8px; }
   }
   .skill-mastery { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px; }
   .skill-mastery .order { font-size: 17px; font-weight: 900; color: var(--blue); letter-spacing: .01em; }
@@ -1050,6 +1065,33 @@
   .alt-builds { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
   .alt-builds summary { cursor: pointer; font-weight: 800; font-size: 13px; color: var(--dim); padding: 8px 0; min-height: 36px; }
   .alt-builds summary:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    /* 폰 공략 1페이지: 룬 바로 아래 스킬·아이템이 가깝게 이어지게 간격·패딩 축소 */
+    .guide-head { padding: 12px 14px; }
+    .guide-head h1.page { font-size: 18px; }
+    .guide-head-meta { margin-top: 6px; gap: 4px 10px; }
+    .guide-main { gap: 10px; }
+    .guide-main.block { margin-top: 10px; }
+    .guide-side { gap: 10px; }
+    .guide-main .panel.pad { padding: 12px 12px 14px; }
+    .guide-main h2.sec { font-size: 15px; }
+    .guide-runes .rt-list { margin-top: 6px; }
+    .rune-tab { min-height: 30px; padding: 4px 10px; font-size: 12.5px; }
+    .skill-mastery { margin-top: 5px; gap: 2px 8px; }
+    .skill-mastery .order { font-size: 15px; }
+    .skill-grid { grid-template-columns: 18px repeat(18, minmax(0,1fr)); gap: 2px; margin-top: 8px; }
+    .skill-grid .sk-lv { font-size: 8.5px; }
+    .skill-grid .sk-key { font-size: 11px; }
+    .skill-grid .sk-cell { height: 18px; font-size: 9.5px; border-radius: 3px; }
+    .item-flow { gap: 8px 6px; margin-top: 10px; }
+    .item-group .ig-label { font-size: 10.5px; margin-bottom: 4px; }
+    .item-group .ig-names { font-size: 10.5px; margin-top: 4px; }
+    .item-group .ig-meta { font-size: 10px; }
+    .item-arrow { padding-top: 10px; }
+    .item-late .late-one { width: 48px; }
+    .spell-row { margin-top: 10px; padding-top: 10px; gap: 6px 10px; }
+    .alt-builds { margin-top: 8px; }
+  }
   .skill-order li.ult { border-color: var(--blue); background: var(--blue-soft); color: #9DBBF5; }
   .stage-col h3 .stage-no { color: var(--blue); }
   .tier-label { color: #EAECEF; }
