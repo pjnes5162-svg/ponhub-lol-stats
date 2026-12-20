@@ -19,7 +19,7 @@ if (window.GA_MEASUREMENT_ID.indexOf("XXXX") === -1) {
   gaScript.async = true;
   gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
   document.head.appendChild(gaScript);
-  gtag("config", window.GA_MEASUREMENT_ID, { page_location: location.origin + location.pathname });
+  gtag("config", window.GA_MEASUREMENT_ID, { page_location: "https://naejeongg.com/" });
 }
 window.trackEvent = function (name, params) {
   try { gtag("event", name, params || {}); } catch (e) { /* 측정 실패가 기능을 막지 않게 */ }
@@ -92,7 +92,7 @@ document.addEventListener("click", function (e) {
         <span class="divider" aria-hidden="true"></span>
         <label class="name-field">
           <span class="sr-only">전적 검색</span>
-          <input id="summoner-name" aria-label="소환사 닉네임" placeholder="소환사명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+          <input id="summoner-name" aria-label="소환사 닉네임 또는 챔피언 이름" placeholder="소환사명 또는 챔피언명" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
         </label>
         <label class="tag-chip">
           <span aria-hidden="true">#</span>
@@ -152,7 +152,7 @@ document.addEventListener("click", function (e) {
     <section class="panel pad block faq">
       <h2 class="sec">자주 묻는 질문</h2>
       <details><summary>롤 전적검색은 어떻게 하나요?</summary><p>위 검색창에 소환사 닉네임을 입력하고 엔터를 누르시면 돼요. 태그(#KR1 같은 부분)를 모르셔도 닉네임만으로 찾아드리고, 같은 닉네임이 여러 명이면 후보 중에서 골라 주시면 돼요. 티어, 승패, 승률, LP 그래프, 모스트 챔피언 상세, 포지션 분포, 최근 경기 목록까지 한 화면에서 보실 수 있어요. 최근 경기는 솔로랭크·자유랭크·증바람으로 걸러보실 수 있고, 경기를 누르시면 양 팀 10명의 KDA·아이템·딜량까지 펼쳐져요.</p></details>
-      <details><summary>챔피언 룬과 아이템은 어디서 보나요?</summary><p>챔피언 공략 탭에서 챔피언을 누르시면 추천 룬, 핵심 아이템, 시작 아이템, 신발, 스킬 순서, 소환사 주문, 상대하기 힘든·쉬운 챔피언까지 나와요. 티어 구간(골드, 에메랄드+, 마스터+ 등)을 바꿔서 내 티어 기준 통계로도 보실 수 있어요. 핵심 아이템은 1코어·2코어·3코어 단계별로 나눠서 단계마다 어떤 아이템이 승률이 높은지도 보여드려요.</p></details>
+      <details><summary>챔피언 룬과 아이템은 어디서 보나요?</summary><p>위 검색창에 챔피언 이름을 입력하시면 자동완성에서 바로 공략으로 이동하실 수 있어요. 챔피언 공략 탭에서 챔피언을 누르시면 추천 룬, 핵심 아이템, 시작 아이템, 신발, 스킬 순서, 소환사 주문, 상대하기 힘든·쉬운 챔피언까지 나와요. 티어 구간(골드, 에메랄드+, 마스터+ 등)을 바꿔서 내 티어 기준 통계로도 보실 수 있어요. 핵심 아이템은 1코어·2코어·3코어 단계별로 나눠서 단계마다 어떤 아이템이 승률이 높은지도 보여드려요.</p></details>
       <details><summary>증바람 증강 추천은 어디서 보나요?</summary><p>증바람 탭에서 아수라장(ARAM Mayhem) 증강 티어표와 챔피언 순위를 보실 수 있어요. 챔피언을 누르시면 프리즘·골드·실버 등급 순서대로 정리한 추천 증강 이름, 전용 룬, 빌드 단계별 승률, 시작 아이템, 소환사 주문까지 나와요. 증강 데이터는 페이지를 여실 때 공개 메타 사이트에서 최신본을 가져오려고 시도하고, 연결이 안 되면 내장된 최신 메타 스냅샷을 보여드려요.</p></details>
       <details><summary>티어표는 어떤 기준으로 매겨지나요?</summary><p>KR 솔로랭크 통계의 승률·픽률·밴률을 종합한 OP.GG 챔피언 티어를 포지션별로 보여드려요. 기본값은 에메랄드+ 구간이고, 패치가 바뀌면 통계도 같이 갱신돼요.</p></details>
       <details><summary>멀티서치는 무엇인가요?</summary><p>챔피언 선택창에서 복사한 로비 참가 문구나 닉네임 목록을 한 번에 붙여넣으시면, 최대 10명의 티어와 모스트 챔피언을 동시에 검색해 드려요. 내전 명단에 전부 추가하는 버튼도 있어요.</p></details>

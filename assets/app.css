@@ -838,6 +838,55 @@
   #recent-wrap .small { color: var(--dim) !important; }
   .autocomplete { background: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,.45); }
   .autocomplete button:hover, .autocomplete button:focus-visible, .autocomplete button[data-active="true"] { background: var(--surface-2); }
+  .autocomplete .ac-champ-name { font-weight: 800; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .autocomplete .ac-guide { margin-left: auto; flex-shrink: 0; color: var(--blue); font-size: 12.5px; font-weight: 800; }
+
+  /* 증바람: 초상화 카드는 컴팩트하게, 등급별 챔피언 구분은 크게 */
+  .aram-meta-card {
+    text-align: left; width: 100%; padding: 14px 16px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 9px;
+  }
+  .aram-meta-card:hover { border-color: #343B4D; background: var(--surface-2); }
+  .aram-meta-cap { font-size: 11.5px; font-weight: 900; color: var(--blue); }
+  .aram-meta-who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .aram-meta-who b { font-size: 17px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aram-meta-who span { display: block; font-size: 12px; font-weight: 600; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aram-meta-stat { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .aram-meta-stat .big { font-size: 24px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+  .aram-meta-stat .dash-sub { font-size: 12.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aram-tier-board { padding: 18px; }
+  .aram-tier-board h2.sec { font-size: 20px; }
+  .aram-tier-group { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+  .aram-tier-group:last-child { border-bottom: none; padding-bottom: 4px; }
+  .aram-tier-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .aram-tier-badge { flex-shrink: 0; font-size: 17px; font-weight: 900; color: #fff; border-radius: 7px; padding: 5px 16px; line-height: 1.35; }
+  .aram-tier-badge.tb-0, .aram-tier-badge.tb-1 { background: #5383E8; }
+  .aram-tier-badge.tb-2 { background: #3AAFA9; }
+  .aram-tier-badge.tb-3 { background: #6B7280; }
+  .aram-tier-badge.tb-4 { background: #3A4152; }
+  .aram-tier-badge.tb-5 { background: #2A2F3D; color: #AEB6C4; }
+  .aram-tier-line { flex: 1; height: 1px; background: var(--line); }
+  .aram-tier-count { flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .aram-tier-champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; }
+  .aram-tier-champ {
+    display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0;
+    padding: 13px 4px 11px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface-2); font-size: 13.5px; font-weight: 800;
+  }
+  .aram-tier-champ:hover { border-color: var(--blue); }
+  .aram-tier-champ .icon { border-radius: 8px; }
+  .aram-tier-champ .nm { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .aram-tier-champ .wr { color: var(--green); font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .aram-tier-group.op .aram-tier-champ { border-color: rgba(83,131,232,.5); }
+  @media (max-width: 700px) {
+    .aram-tier-board { padding: 14px; }
+    .aram-tier-board h2.sec { font-size: 18px; }
+    .aram-tier-group { padding: 14px 0 16px; }
+    .aram-tier-badge { font-size: 15px; padding: 4px 13px; }
+    .aram-tier-champs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .aram-tier-champ { padding: 10px 2px 9px; font-size: 12px; }
+  }
   @media (max-width: 560px) {
     .home-top { padding: 24px 0 20px; }
     .search-bar { padding-left: 12px; }
