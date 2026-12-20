@@ -113,6 +113,11 @@ function switchTab(tab, keepHash) {
   ["search", "guide", "tier", "aram", "multi", "team"].forEach(function (t) {
     $("tab-" + t).classList.toggle("hidden", t !== tab);
   });
+  $("home-top").classList.toggle("hidden", tab !== "search");
+  if (tab === "search" && !$("search-result").innerHTML.trim()) {
+    $("home-ranking").classList.remove("hidden");
+    $("home-dashboard").classList.remove("hidden");
+  }
   document.querySelectorAll("nav.tabs button").forEach(function (b) {
     b.setAttribute("aria-pressed", b.getAttribute("data-tab") === tab ? "true" : "false");
   });
@@ -541,9 +546,9 @@ function mainPositionOf(row) {
 }
 function tierBadge(tier) {
   if (tier == null) return '<span class="dim">-</span>';
-  var colors = ["#D97706", "#2F6FED", "#3E7CB1", "#5D6B84", "#8A94A6", "#AEB6C4"];
-  var color = colors[Math.min(Math.max(tier, 0), colors.length - 1)];
-  return '<span class="tier-badge" style="color:' + color + '">' + (tier === 0 ? "OP" : tier + "티어") + "</span>";
+  var t = Math.min(Math.max(tier, 0), 5);
+  return '<span class="tier-badge t' + t + '" title="' + (tier === 0 ? "OP" : tier + "티어") + '">' +
+    (tier === 0 ? "OP" : tier) + "</span>";
 }
 function statsCaption(asOf) {
   var label = CHAMP_TIER_LABEL[champTier] || "에메랄드+";
@@ -614,8 +619,8 @@ function renderDashboard(cache) {
     rail.innerHTML = top5.map(function (r) {
       var pos = mainPositionOf(r);
       return '<button type="button" data-guide="' + r.id + ":" + (pos ? pos.name : "MID") + '">' +
-        '<b style="width:16px;text-align:center;color:#FFB25E">' + r.rank + "</b>" + champIcon(r.id, 36) +
-        '<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>' + esc(champName(r.id)) + '</b> <span class="small" style="color:#8FA5C9">' +
+        '<b style="width:16px;text-align:center;color:#5383E8">' + r.rank + "</b>" + champIcon(r.id, 36) +
+        '<span style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>' + esc(champName(r.id)) + '</b> <span class="small" style="color:#8B93A7">' +
         esc(pos ? POSITION_LABEL[pos.name] : "") + '</span></span><span class="wr-pill">' + pct(r.winRate) + "</span></button>";
     }).join("");
     bindGuideButtons(rail);
@@ -629,42 +634,60 @@ function renderDashboard(cache) {
   }
 }
 
-/* 홈 챔피언 랭킹 미리보기 */
+/* 홈 챔피언 티어표 (포지션 필터) */
+var homeTierPos = "ALL";
 function renderHomeRanking() {
   var el = $("home-ranking");
-  el.innerHTML = '<p class="sub" style="text-align:center;padding:24px 0">챔피언 통계를 불러오는 중…</p>';
+  if (!champListCache) el.innerHTML = '<p class="sub" style="text-align:center;padding:24px 0">챔피언 통계를 불러오는 중…</p>';
   loadChampionList(false).then(function (cache) {
     renderDashboard(cache);
-    var top = cache.rows.filter(function (r) { return r.rank != null; })
-      .sort(function (a, b) { return a.rank - b.rank; }).slice(0, 10);
-    var html = '<section class="panel home-ranking-panel">' +
-      '<div class="sec-head in-panel">' +
-      '<h2 class="sec">챔피언 랭킹</h2><p class="sec-caption">' + esc(statsCaption(cache.asOf)) + "</p></div>" +
-      '<div class="rank-head"><span style="text-align:center">순위</span><span>챔피언</span>' +
-      '<span class="cell-r">승률</span><span class="cell-r hide-sm">픽률</span><span class="cell-r hide-sm">밴률</span><span class="cell-r hide-sm">KDA</span><span class="cell-r">티어</span></div>';
-    top.forEach(function (row) {
-      var pos = mainPositionOf(row);
-      var wrBar = Math.max(4, Math.min(100, (row.winRate * 100 - 44) * 9));
-      html += '<button type="button" class="rank-row' + (row.rank <= 3 ? " top3" : "") + '" data-guide="' + row.id + ":" + (pos ? pos.name : "MID") + '" aria-label="' + esc(champName(row.id)) + ' 공략 보기">' +
-        '<span class="rank-num' + (row.rank <= 3 ? " top" : "") + '">' + row.rank + trendHtml(row.rank, row.rankPrevPatch) + "</span>" +
-        '<span class="champ-cell">' + champIcon(row.id, 44) +
-        '<span style="min-width:0"><span class="nm">' + esc(champName(row.id)) + '</span><br><span class="ps">' +
-        esc(pos ? (POSITION_LABEL[pos.name] || pos.name) : "") + "</span></span></span>" +
-        '<span class="cell-r wr-cell"><span class="bold green">' + pct(row.winRate) + '</span><span class="wr-mini"><span style="width:' + wrBar.toFixed(0) + '%"></span></span></span>' +
-        '<span class="cell-r dim hide-sm">' + pct(row.pickRate) + "</span>" +
-        '<span class="cell-r dim hide-sm">' + pct(row.banRate) + "</span>" +
-        '<span class="cell-r dim hide-sm">' + row.kda.toFixed(2) + "</span>" +
-        '<span class="cell-r">' + tierBadge(row.tier) + "</span></button>";
+    var entries = cache.rows.map(function (row) {
+      var pos = homeTierPos === "ALL" ? mainPositionOf(row)
+        : row.positions.filter(function (x) { return x.name === homeTierPos; })[0];
+      if (!pos) return null;
+      var rank = homeTierPos === "ALL" ? row.rank : pos.rank;
+      if (rank == null) return null;
+      return {
+        row: row, pos: pos, rank: rank,
+        tier: homeTierPos === "ALL" ? row.tier : pos.tier,
+        winRate: homeTierPos === "ALL" ? row.winRate : pos.winRate,
+        pickRate: homeTierPos === "ALL" ? row.pickRate : pos.pickRate,
+        banRate: homeTierPos === "ALL" ? row.banRate : pos.banRate,
+        kda: homeTierPos === "ALL" ? row.kda : pos.kda
+      };
+    }).filter(Boolean).sort(function (a, b) { return a.rank - b.rank; }).slice(0, 10);
+    var filters = POSITION_ORDER.concat(["ALL"]).map(function (pos) {
+      return '<button type="button" class="ht-filter" data-ht-pos="' + pos + '" data-on="' + (homeTierPos === pos) +
+        '" aria-pressed="' + (homeTierPos === pos) + '">' + (pos === "ALL" ? "전체" : POSITION_LABEL[pos]) + "</button>";
+    }).join('<span class="ht-dot" aria-hidden="true">·</span>');
+    var html = '<section class="panel home-tier-panel">' +
+      '<div class="ht-head"><h2 class="sec">챔피언 티어표</h2>' +
+      '<div class="ht-filters" role="group" aria-label="포지션 선택">' + filters + "</div></div>" +
+      '<p class="ht-caption">' + esc(statsCaption(cache.asOf)) + "</p>" +
+      '<div class="ht-cols"><span class="ht-c-rank">순위</span><span>챔피언</span>' +
+      '<span class="ht-c-pos">포지션</span><span class="ht-c-tier">티어</span>' +
+      '<span class="ht-c-num">승률</span><span class="ht-c-num ht-c-pick">픽률</span>' +
+      '<span class="ht-c-num ht-c-ban">밴률</span><span class="ht-c-num">KDA</span></div>';
+    entries.forEach(function (e) {
+      html += '<button type="button" class="ht-row" data-guide="' + e.row.id + ":" + e.pos.name +
+        '" aria-label="' + esc(champName(e.row.id)) + ' 공략 보기">' +
+        '<span class="ht-rank">' + e.rank + "</span>" +
+        '<span class="champ-cell">' + champIcon(e.row.id, 34) +
+        '<span class="nm">' + esc(champName(e.row.id)) + "</span></span>" +
+        '<span class="ht-pos">' + esc(POSITION_LABEL[e.pos.name] || e.pos.name) + "</span>" +
+        '<span class="ht-tier">' + tierBadge(e.tier) + "</span>" +
+        '<span class="ht-num bold">' + pct(e.winRate) + "</span>" +
+        '<span class="ht-num dim ht-c-pick">' + pct(e.pickRate) + "</span>" +
+        '<span class="ht-num dim ht-c-ban">' + pct(e.banRate) + "</span>" +
+        '<span class="ht-num dim">' + e.kda.toFixed(2) + ":1</span></button>";
     });
-    html += '<button type="button" id="home-ranking-more" class="ranking-more">챔피언 공략에서 전체 보기 →</button></section>';
+    html += '<button type="button" id="home-ranking-more" class="ranking-more">티어표 전체 보기</button></section>';
     el.innerHTML = html;
-    el.querySelectorAll("[data-guide]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var parts = b.getAttribute("data-guide").split(":");
-        openGuide(Number(parts[0]), parts[1]);
-      });
+    el.querySelectorAll("[data-ht-pos]").forEach(function (b) {
+      b.addEventListener("click", function () { homeTierPos = b.getAttribute("data-ht-pos"); renderHomeRanking(); });
     });
-    $("home-ranking-more").addEventListener("click", function () { switchTab("guide"); });
+    bindGuideButtons(el);
+    $("home-ranking-more").addEventListener("click", function () { switchTab("tier"); });
   }, function (e) {
     el.innerHTML = '<section class="panel pad" style="text-align:center"><p class="sub">챔피언 통계를 지금 못 가져왔어요. (' +
       esc(e.message || "네트워크 오류") + ')</p><button type="button" class="btn-ghost" id="home-ranking-retry" style="margin-top:12px">다시 불러오기</button></section>';
@@ -1016,13 +1039,13 @@ function renderGuideDetail() {
       var midY = H - 26 - (H - 44) * (0.5 - min) / (max - min || 1);
       return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;display:block" role="img">' +
         '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + midY + '" y2="' + midY + '" stroke="rgba(157,176,212,.4)" stroke-dasharray="4 4"/>' +
-        '<polyline fill="none" stroke="#3f8cff" stroke-width="2.5" points="' +
+        '<polyline fill="none" stroke="#5383E8" stroke-width="2.5" points="' +
         coords.map(function (c) { return c[0].toFixed(1) + "," + c[1].toFixed(1); }).join(" ") + '"/>' +
         coords.map(function (c, i) {
-          return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="3.5" fill="#F28C13"/>' +
-            '<text x="' + c[0].toFixed(1) + '" y="' + (c[1] - 8) + '" text-anchor="middle" font-size="10" fill="#1B2740" font-weight="700">' +
+          return '<circle cx="' + c[0].toFixed(1) + '" cy="' + c[1].toFixed(1) + '" r="3.5" fill="#5383E8"/>' +
+            '<text x="' + c[0].toFixed(1) + '" y="' + (c[1] - 8) + '" text-anchor="middle" font-size="10" fill="#EAECEF" font-weight="700">' +
             (points[i] * 100).toFixed(1) + '%</text>' +
-            '<text x="' + c[0].toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="#8A94A6">' +
+            '<text x="' + c[0].toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10" fill="#8B93A7">' +
             esc(labels[i]) + "</text>";
         }).join("") + "</svg>";
     }
@@ -1171,7 +1194,7 @@ function renderAramRows() {
     groups[Math.min(5, Math.max(0, row.tier))].push(row);
   });
   var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-  var colors = ["#D97706", "#2F6FED", "#3E7CB1", "#5D6B84", "#8A94A6", "#AEB6C4"];
+  var colors = ["#5383E8", "#3D5A8F", "#2E3444", "#262B38", "#222633", "#1E222D"];
   html += '<section class="panel pad block"><h2 class="sec">증바람 챔피언 티어표</h2>' +
     labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
@@ -1500,12 +1523,12 @@ function lpChartHtml(p) {
     esc(tierText(first.tier, first.division)) + " " + first.lp + " LP, 현재 " +
     esc(tierText(last.tier, last.division)) + " " + last.lp + ' LP">' +
     '<path d="' + area + '" fill="rgba(107,144,113,.30)"/>' +
-    '<polyline points="' + line + '" fill="none" stroke="#3f8cff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<polyline points="' + line + '" fill="none" stroke="#5383E8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
     dots +
-    '<text x="' + padL + '" y="' + (H - 6) + '" fill="#8A94A6" font-size="12">' + esc(dateLabel(first.ts)) + "</text>" +
-    '<text x="' + (W - padR) + '" y="' + (H - 6) + '" fill="#8A94A6" font-size="12" text-anchor="end">' + esc(dateLabel(last.ts)) + "</text>" +
+    '<text x="' + padL + '" y="' + (H - 6) + '" fill="#8B93A7" font-size="12">' + esc(dateLabel(first.ts)) + "</text>" +
+    '<text x="' + (W - padR) + '" y="' + (H - 6) + '" fill="#8B93A7" font-size="12" text-anchor="end">' + esc(dateLabel(last.ts)) + "</text>" +
     '<text x="' + x(pts.length - 1).toFixed(1) + '" y="' + Math.max(12, y(last.score) - 10).toFixed(1) +
-    '" fill="#1B2740" font-size="13" font-weight="800" text-anchor="end">' +
+    '" fill="#EAECEF" font-size="13" font-weight="800" text-anchor="end">' +
     esc(tierText(last.tier, last.division)) + " " + last.lp + " LP</text></svg>" +
     '<div class="lp-legend"><span>현재 <b>' + esc(tierText(last.tier, last.division)) + " " + last.lp + " LP</b></span>" +
     "<span>기간 최고 <b>" + esc(tierText(best.tier, best.division)) + " " + best.lp + " LP</b></span>" +
@@ -2016,6 +2039,7 @@ function renderProfile(p) {
   html += "</section>";
   $("search-result").innerHTML = html;
   $("home-ranking").classList.add("hidden");
+  $("home-dashboard").classList.add("hidden");
   $("add-to-team").addEventListener("click", function () { addProfileToTeam(p); });
   $("profile-refresh").addEventListener("click", function () { runSearch(p.gameName, p.tagLine, p.region, { tagTried: true }); });
   $("profile-copy").addEventListener("click", function () {
@@ -2145,6 +2169,7 @@ function renderSummonerList(name, region, rows) {
     }).join("") + "</section>";
   $("search-result").innerHTML = html;
   $("home-ranking").classList.add("hidden");
+  $("home-dashboard").classList.add("hidden");
   $("search-result").querySelectorAll("[data-summoner]").forEach(function (b) {
     b.addEventListener("click", function () {
       var r = rows[Number(b.getAttribute("data-summoner"))];
@@ -3762,7 +3787,7 @@ $("multi-add-all").addEventListener("click", function () {
   }
   syncModeChips();
   renderTeam();
-  if (PATCH) $("patch-badge").textContent = "패치 " + PATCH.replace(/\.1$/, "");
+  if (PATCH) $("patch-badge").textContent = PATCH.replace(/\.1$/, "");
   /* 홈 랭킹과 상대법 챔피언 목록은 첫 화면을 그린 뒤 한가할 때 채워요 */
   var idle = window.requestIdleCallback
     ? function (fn) { requestIdleCallback(fn, { timeout: 1500 }); }
