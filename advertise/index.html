@@ -4,7 +4,22 @@
 <link rel="canonical" href="https://naejeongg.com/advertise/"><style>body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f6f7f9;color:#14213d;line-height:1.7}
 header{background:#0d1b3e;color:#fff;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}header span{color:#ff7a1a}
 main{max-width:760px;margin:0 auto;padding:32px 20px 64px;background:#fff}h1{font-size:28px}h2{font-size:19px;margin-top:32px}
-a{color:#e85d04}footer{max-width:760px;margin:0 auto;padding:20px;font-size:13px;color:#667}footer a{margin-right:12px;color:#445}</style></head>
+a{color:#e85d04}footer{max-width:760px;margin:0 auto;padding:20px;font-size:13px;color:#667}footer a{margin-right:12px;color:#445}</style><!-- GA4: 측정 ID는 아래 한 곳(GA_MEASUREMENT_ID)만 실제 ID로 교체하면 됩니다.
+     자리표시(G-XXXXXXXXXX)인 동안은 gtag 스크립트를 불러오지 않습니다. -->
+<script>
+window.GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+if (window.GA_MEASUREMENT_ID.indexOf("XXXX") === -1) {
+  var gaScript = document.createElement("script");
+  gaScript.async = true;
+  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
+  document.head.appendChild(gaScript);
+  gtag("js", new Date());
+  gtag("config", window.GA_MEASUREMENT_ID);
+}
+</script>
+</head>
 <body><header><a href="/">내전지지<span>.</span></a></header><main>
 <h1>광고 문의</h1>
 <p>내전지지는 롤 전적·공략·내전 팀짜기를 찾는 이용자가 방문하는 페이지예요. 아래 배너 자리에서 광고를 게재할 수 있어요.</p>
