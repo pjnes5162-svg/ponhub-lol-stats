@@ -994,6 +994,93 @@ function renderGuideRows() {
   });
 }
 
+
+/* 공략 1페이지: 룬 탭 / 스킬표 / 아이템 흐름 */
+function runePanelHtml(detail) {
+  if (!detail.runes.length) return "";
+  var tabs = detail.runes.length > 1
+    ? '<div class="rune-tabs" role="tablist" aria-label="추천 룬 세트">' + detail.runes.map(function (r, i) {
+        return '<button type="button" class="rune-tab" role="tab" data-rune-tab="' + i +
+          '" aria-selected="' + (i === 0) + '">추천 ' + (i + 1) + "</button>";
+      }).join("") + "</div>"
+    : "";
+  return '<section class="panel pad guide-runes"><div class="guide-panel-head"><h2 class="sec">추천 룬</h2>' + tabs + "</div>" +
+    '<div class="rt-list">' + detail.runes.map(function (r, i) {
+      return '<div data-rune-panel="' + i + '"' + (i === 0 ? "" : ' class="hidden"') + ">" + runeTreeCard(r, i) + "</div>";
+    }).join("") + "</div></section>";
+}
+function skillPanelHtml(detail) {
+  var html = '<section class="panel pad"><h2 class="sec">스킬 빌드</h2>';
+  if (detail.skillMastery.length) {
+    html += '<div class="skill-mastery"><span class="order">' + esc(detail.skillMastery.join(" → ")) + "</span>" +
+      '<span class="small dim">마스터 순서</span>' +
+      (detail.skillPickRate != null ? '<span class="small dim">이 순서 픽률 ' + pct(detail.skillPickRate) + "</span>" : "") + "</div>";
+  }
+  if (detail.skillOrder.length) {
+    var order = detail.skillOrder.slice(0, 18);
+    while (order.length < 18) order.push("");
+    html += '<div class="skill-grid" role="img" aria-label="레벨별 스킬 순서: ' +
+      esc(order.map(function (sk, i) { return (i + 1) + "레벨 " + sk; }).join(", ")) + '">' +
+      "<span></span>" + order.map(function (sk, i) { return '<span class="sk-lv">' + (i + 1) + "</span>"; }).join("") +
+      ["Q", "W", "E", "R"].map(function (key) {
+        return '<span class="sk-key">' + key + "</span>" + order.map(function (sk) {
+          var on = sk === key;
+          return '<span class="sk-cell' + (on ? " on" : "") + (key === "R" ? " ult" : "") + '">' + (on ? key : "·") + "</span>";
+        }).join("");
+      }).join("") + "</div>";
+  }
+  return html + "</section>";
+}
+function itemGroupHtml(label, opt, size) {
+  if (!opt || !opt.ids.length) return "";
+  return '<div class="item-group"><p class="ig-label" style="margin-top:0">' + esc(label) + '</p><span class="ig-icons">' +
+    opt.ids.map(function (id, j) {
+      return (j > 0 ? '<span class="dim" aria-hidden="true">→</span>' : "") + itemIcon(id, size);
+    }).join("") + '</span><p class="ig-names">' + esc(opt.ids.map(itemName).join(" · ")) + "</p>" +
+    '<p class="ig-meta">픽률 ' + pct(opt.pickRate) + ' · 승률 <b class="green">' + winRateOf(opt.win, opt.play) + "</b></p></div>";
+}
+function itemPanelHtml(detail) {
+  var core = detail.coreItems[0];
+  var late = detail.lastItems.slice(0, 6);
+  var groups = [
+    itemGroupHtml("시작 아이템", detail.starterItems[0], 34),
+    itemGroupHtml("신발", detail.boots[0], 34),
+    itemGroupHtml("핵심 3코어", core ? { ids: core.ids.slice(0, 3), pickRate: core.pickRate, win: core.win, play: core.play } : null, 38)
+  ].filter(Boolean);
+  var html = '<section class="panel pad"><h2 class="sec">추천 아이템</h2><div class="item-flow">' +
+    groups.join('<span class="item-arrow" aria-hidden="true">→</span>');
+  if (late.length) {
+    html += (groups.length ? '<span class="item-arrow" aria-hidden="true">→</span>' : "") +
+      '<div class="item-group"><p class="ig-label" style="margin-top:0">후반 선택</p><div class="item-late">' +
+      late.map(function (opt) {
+        var id = opt.ids[0];
+        return '<div class="late-one">' + itemIcon(id, 34) + '<p class="ig-names">' + esc(itemName(id)) + "</p>" +
+          '<p class="ig-meta">승률 ' + winRateOf(opt.win, opt.play) + "</p></div>";
+      }).join("") + "</div></div>";
+  }
+  html += "</div>";
+  if (detail.spells.length) {
+    var sp = detail.spells[0];
+    html += '<div class="spell-row"><span class="ig-label">소환사 주문</span><span class="build-icons">' +
+      sp.ids.map(function (id) { return spellIcon(id, 34); }).join("") + '</span><span class="bold" style="font-size:13.5px">' +
+      esc(sp.ids.map(spellName).join(" + ")) + '</span><span class="small dim">픽률 ' + pct(sp.pickRate) +
+      " · 승률 " + winRateOf(sp.win, sp.play) + "</span></div>";
+  }
+  var alt = buildRowHtml("핵심 아이템 다른 조합", detail.coreItems.slice(1, 5)) +
+    buildRowHtml("시작 아이템 다른 선택", detail.starterItems.slice(1)) +
+    buildRowHtml("신발 다른 선택", detail.boots.slice(1)) +
+    buildRowHtml("후반 아이템 전체", detail.lastItems.slice(0, 6));
+  if (detail.spells.length > 1) {
+    alt += '<div><h3 class="sec small dim">소환사 주문 다른 선택</h3><ul class="build-list">' +
+      detail.spells.slice(1).map(function (opt) {
+        return '<li><span class="build-icons">' + opt.ids.map(function (id) { return spellIcon(id, 36); }).join("") +
+          '</span><span class="build-names bold">' + esc(opt.ids.map(spellName).join(" + ")) +
+          '</span><span class="small dim">픽률 ' + pct(opt.pickRate) + " · 승률 " + winRateOf(opt.win, opt.play) + "</span></li>";
+      }).join("") + "</ul></div>";
+  }
+  if (alt) html += '<details class="alt-builds"><summary>다른 빌드·선택지 보기</summary><div style="display:grid;gap:16px;padding-top:8px">' + alt + "</div></details>";
+  return html + "</section>";
+}
 function buildRowHtml(title, options) {
   if (!options.length) return "";
   var html = '<div><h3 class="sec small dim">' + esc(title) + '</h3><ul class="build-list">';
@@ -1060,13 +1147,13 @@ function renderGuideDetail() {
   var entry = champEntry(sel.championId);
   el.innerHTML =
     '<button type="button" class="btn-ghost btn-sm" id="' + prefix + '-back">' + (isAram ? "← 증바람 목록" : "← 챔피언 목록") + '</button>' +
-    '<section class="panel pad block">' +
-    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">' + champIcon(sel.championId, 76) +
+    '<section class="panel guide-head block">' +
+    '<div class="guide-head-main">' + champIcon(sel.championId, 56) +
     '<div style="flex:1;min-width:200px"><h1 class="page">' + esc(champName(sel.championId)) +
-    ' <span class="accent" style="font-size:16px">' + esc(isAram ? "증바람 공략" : (POSITION_LABEL[sel.position] || "") + " 공략") + "</span></h1>" +
-    '<p class="sub">' + esc(entry ? entry[2] : "") + '</p><div id="' + prefix + '-head-stat"></div></div></div>' +
-    '<div id="' + prefix + '-pos-chips" class="toolbar"></div>' +
-    '<p class="sub small" id="' + prefix + '-detail-caption"></p></section>' +
+    '<span class="guide-title-sub">' + esc((isAram ? "증바람 공략" : (POSITION_LABEL[sel.position] || "") + " 공략") + (entry && entry[2] ? " · " + entry[2] : "")) + "</span></h1>" +
+    '<div id="' + prefix + '-head-stat"></div></div></div>' +
+    '<div class="guide-head-meta"><div id="' + prefix + '-pos-chips" class="toolbar"></div>' +
+    '<p class="sub small" id="' + prefix + '-detail-caption"></p></div></section>' +
     (isAram ? '<div id="aram-aug" class="block"></div>' : "") +
     '<div id="' + prefix + '-body" class="block"><p class="sub" style="text-align:center;padding:32px 0">공략을 불러오는 중…</p></div>';
   $(prefix + "-back").addEventListener("click", function () {
@@ -1083,7 +1170,7 @@ function renderGuideDetail() {
     if (isAram && detail.average && detail.average.play > 0) {
       var avg = detail.average;
       $(prefix + "-head-stat").innerHTML =
-        '<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px">' +
+        '<p style="margin:5px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px">' +
         tierBadge(avg.tier) +
         "<span>증바람 " + (avg.rank == null ? "-" : avg.rank) + "위" + trendHtml(avg.rank, avg.rankPrevPatch) + "</span>" +
         '<span>승률 <b class="green">' + pct(avg.winRate) + "</b></span>" +
@@ -1091,7 +1178,7 @@ function renderGuideDetail() {
         " · " + avg.play.toLocaleString() + "판</span></p>";
     } else if (posStat) {
       $(prefix + "-head-stat").innerHTML =
-        '<p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px">' +
+        '<p style="margin:5px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px">' +
         tierBadge(posStat.tier) +
         "<span>" + esc(POSITION_LABEL[sel.position]) + " " + (posStat.rank == null ? "-" : posStat.rank) + "위</span>" +
         '<span>승률 <b class="green">' + pct(posStat.winRate) + "</b></span>" +
@@ -1111,46 +1198,29 @@ function renderGuideDetail() {
     }
     $(prefix + "-detail-caption").textContent = isAram ? aramCaption(cache.asOf) : statsCaption(cache.asOf);
 
-    var html = isAram ? roleStatsHtml(detail) : "";
-    if (detail.runes.length) {
-      html += '<section class="block"><h2 class="sec">추천 룬</h2><div class="rt-list">' +
-        detail.runes.map(runeTreeCard).join("") + "</div></section>";
+    var countersHtml = "";
+    var counters = detail.counters.filter(function (c) { return c.play >= 30; });
+    var hardest = counters.slice().sort(function (a, b) { return a.win / a.play - b.win / b.play; }).slice(0, 5);
+    var easiest = counters.slice().sort(function (a, b) { return b.win / b.play - a.win / a.play; }).slice(0, 5);
+    function counterList(title, list, color) {
+      if (!list.length) return "";
+      return '<div class="counter-col"><h3 class="sec small" style="color:' + color + '">' + title + "</h3><ul>" +
+        list.map(function (c) {
+          return '<li><button type="button" data-counter="' + c.championId + '" aria-label="' + esc(champName(c.championId)) + ' 공략 보기">' +
+            champIcon(c.championId, 30) +
+            '<span class="bold" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px">' + esc(champName(c.championId)) + "</span>" +
+            '<span class="small dim">승률 ' + winRateOf(c.win, c.play) + " · " + c.play + "판</span></button></li>";
+        }).join("") + "</ul></div>";
     }
-    html += '<a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="guide-infeed" href="https://www.ajd.co.kr/electronics/overview/0-4020/total?utm_source=naejeongg&utm_medium=banner&utm_campaign=ajd_guide-infeed" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">' +
-      '<span class="ad-tag">AD</span><span class="ad-copy"><span class="ad-brand">아정당 정수기</span>' +
-      '<span class="ad-headline">룬 맞췄으면, 물도 시원하게 맞추자</span>' +
-      '<span class="ad-sub">정수기 렌탈료와 혜택을 브랜드별로 비교해봐</span></span>' +
-      '<span class="ad-visual"><svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg><span class="ad-cta">혜택 확인하기 →</span></span></a>';
-    html += buildStagesHtml(detail);
-    html += '<section class="panel pad block" style="display:grid;gap:20px"><h2 class="sec">추천 아이템</h2>' +
-      buildRowHtml("핵심 아이템", detail.coreItems.slice(0, 5)) +
-      buildRowHtml("시작 아이템", detail.starterItems) +
-      buildRowHtml("신발", detail.boots) +
-      buildRowHtml("후반 아이템", detail.lastItems.slice(0, 6)) + "</section>";
-
-    html += '<div class="grid2 block">';
-    html += '<section class="panel pad"><h2 class="sec">스킬 순서</h2>';
-    if (detail.skillMastery.length) {
-      html += '<p class="accent bold" style="font-size:18px;margin:10px 0 0">' + esc(detail.skillMastery.join(" → ")) +
-        ' <span class="small dim" style="font-weight:500">마스터 순서</span></p>';
+    if (hardest.length || easiest.length) {
+      countersHtml = '<section class="panel pad block"><h2 class="sec">상대 챔피언</h2>' +
+        '<p class="sub small">' + (isAram ? "증바람에서 만났을 때 내 승률 기준 (30판 이상)" : "같은 포지션에서 만났을 때 내 승률 기준 (30판 이상)") + '</p>' +
+        '<div class="counter-cols">' +
+        counterList("상대하기 힘든 챔피언", hardest, "var(--red)") +
+        counterList("상대하기 쉬운 챔피언", easiest, "var(--green)") +
+        "</div></section>";
     }
-    if (detail.skillOrder.length) {
-      html += '<ol class="skill-order" aria-label="레벨별 스킬 순서">' + detail.skillOrder.map(function (skill, i) {
-        return '<li class="' + (skill === "R" ? "ult" : "") + '" title="' + (i + 1) + '레벨">' + esc(skill) +
-          "<small>" + (i + 1) + "</small></li>";
-      }).join("") + "</ol>";
-      if (detail.skillPickRate != null) {
-        html += '<p class="sub small">이 순서 픽률 ' + pct(detail.skillPickRate) + "</p>";
-      }
-    }
-    html += "</section>";
-    html += '<section class="panel pad"><h2 class="sec">소환사 주문</h2><ul class="build-list">' +
-      detail.spells.map(function (opt) {
-        return '<li><span class="build-icons">' + opt.ids.map(function (id) { return spellIcon(id, 36); }).join("") +
-          '</span><span class="build-names bold">' + esc(opt.ids.map(spellName).join(" + ")) +
-          '</span><span class="small dim">픽률 ' + pct(opt.pickRate) + " · 승률 " + winRateOf(opt.win, opt.play) + "</span></li>";
-      }).join("") + "</ul></section></div>";
-
+    var trendsHtml = "";
     function lineChart(points, labels) {
       if (points.length < 2) return "";
       var min = Math.min.apply(null, points.concat([0.47]));
@@ -1175,41 +1245,41 @@ function renderGuideDetail() {
         }).join("") + "</svg>";
     }
     if (detail.trends.length >= 2 || detail.gameLengths.length >= 2) {
-      html += '<div class="grid2 block">';
+      trendsHtml += '<div class="grid2 block">';
       if (detail.trends.length >= 2) {
-        html += '<section class="panel pad"><h2 class="sec">패치별 승률 추이</h2><div class="chart-box" style="margin-top:12px">' +
+        trendsHtml += '<section class="panel pad"><h2 class="sec">패치별 승률 추이</h2><div class="chart-box" style="margin-top:12px">' +
           lineChart(detail.trends.map(function (t) { return t.rate; }),
                     detail.trends.map(function (t) { return t.version; })) + "</div></section>";
       }
       if (detail.gameLengths.length >= 2) {
-        html += '<section class="panel pad"><h2 class="sec">게임 시간대별 승률</h2><p class="sub small">후반으로 갈수록 강해지는지 약해지는지 봐 주세요</p><div class="chart-box" style="margin-top:12px">' +
+        trendsHtml += '<section class="panel pad"><h2 class="sec">게임 시간대별 승률</h2><p class="sub small">후반으로 갈수록 강해지는지 약해지는지 봐 주세요</p><div class="chart-box" style="margin-top:12px">' +
           lineChart(detail.gameLengths.map(function (g) { return g.rate; }),
                     detail.gameLengths.map(function (g) { return g.length === 0 ? "0~25분" : g.length + "분+"; })) + "</div></section>";
       }
-      html += "</div>";
+      trendsHtml += "</div>";
     }
-    var counters = detail.counters.filter(function (c) { return c.play >= 30; });
-    var hardest = counters.slice().sort(function (a, b) { return a.win / a.play - b.win / b.play; }).slice(0, 5);
-    var easiest = counters.slice().sort(function (a, b) { return b.win / b.play - a.win / a.play; }).slice(0, 5);
-    function counterList(title, list, color) {
-      if (!list.length) return "";
-      return '<div class="counter-col"><h3 class="sec small" style="color:' + color + '">' + title + "</h3><ul>" +
-        list.map(function (c) {
-          return '<li><button type="button" data-counter="' + c.championId + '" aria-label="' + esc(champName(c.championId)) + ' 공략 보기">' +
-            champIcon(c.championId, 30) +
-            '<span class="bold" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px">' + esc(champName(c.championId)) + "</span>" +
-            '<span class="small dim">승률 ' + winRateOf(c.win, c.play) + " · " + c.play + "판</span></button></li>";
-        }).join("") + "</ul></div>";
-    }
-    if (hardest.length || easiest.length) {
-      html += '<section class="panel pad block"><h2 class="sec">상대 챔피언</h2>' +
-        '<p class="sub small">' + (isAram ? "증바람에서 만났을 때 내 승률 기준 (30판 이상)" : "같은 포지션에서 만났을 때 내 승률 기준 (30판 이상)") + '</p>' +
-        '<div class="counter-cols">' +
-        counterList("상대하기 힘든 챔피언", hardest, "var(--red)") +
-        counterList("상대하기 쉬운 챔피언", easiest, "var(--green)") +
-        "</div></section>";
-    }
+    var adHtml = '<a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="guide-infeed" href="https://www.ajd.co.kr/electronics/overview/0-4020/total?utm_source=naejeongg&utm_medium=banner&utm_campaign=ajd_guide-infeed" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">' +
+      '<span class="ad-tag">AD</span><span class="ad-copy"><span class="ad-brand">아정당 정수기</span>' +
+      '<span class="ad-headline">룬 맞췄으면, 물도 시원하게 맞추자</span>' +
+      '<span class="ad-sub">정수기 렌탈료와 혜택을 브랜드별로 비교해봐</span></span>' +
+      '<span class="ad-visual"><svg class="ad-purifier" aria-hidden="true"><use href="#purifier-icon"/></svg><span class="ad-cta">혜택 확인하기 →</span></span></a>';
+    var html = '<div class="guide-main block' + (detail.runes.length ? "" : " solo") + '">' +
+      runePanelHtml(detail) +
+      '<div class="guide-side">' + skillPanelHtml(detail) + itemPanelHtml(detail) + "</div></div>" +
+      countersHtml + adHtml + buildStagesHtml(detail) + trendsHtml +
+      (isAram ? '<div class="block">' + roleStatsHtml(detail) + "</div>" : "");
     $(prefix + "-body").innerHTML = html;
+    el.querySelectorAll("[data-rune-tab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var idx = b.getAttribute("data-rune-tab");
+        el.querySelectorAll("[data-rune-tab]").forEach(function (t) {
+          t.setAttribute("aria-selected", t === b ? "true" : "false");
+        });
+        el.querySelectorAll("[data-rune-panel]").forEach(function (p) {
+          p.classList.toggle("hidden", p.getAttribute("data-rune-panel") !== idx);
+        });
+      });
+    });
     el.querySelectorAll("[data-counter]").forEach(function (b) {
       b.addEventListener("click", function () {
         if (isAram) openAramGuide(Number(b.getAttribute("data-counter")));

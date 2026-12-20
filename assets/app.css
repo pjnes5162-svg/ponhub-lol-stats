@@ -994,6 +994,62 @@
     .rt-col.secondary { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; }
     .rt-row { gap: 18px; }
   }
+
+  /* 챔피언 공략 1페이지: 헤더 + 룬 | 스킬·아이템 2단 + 카운터 */
+  .guide-head { padding: 14px 18px; }
+  .guide-head-main { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .guide-head h1.page { font-size: 20px; }
+  .guide-head .guide-title-sub { color: var(--dim); font-size: 13px; font-weight: 600; margin-left: 4px; }
+  .guide-head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 8px; }
+  .guide-head-meta .toolbar { margin-top: 0; }
+  .guide-head-meta .sub { margin-top: 0; }
+  .guide-main { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+  .guide-main.solo { grid-template-columns: minmax(0,1fr); }
+  .guide-side { display: grid; gap: 16px; min-width: 0; }
+  @media (max-width: 960px) { .guide-main { grid-template-columns: minmax(0,1fr); } }
+  .guide-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+  .rune-tabs { display: flex; gap: 4px; }
+  .rune-tab { min-height: 32px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; font-weight: 700; color: var(--dim); }
+  .rune-tab:hover { color: var(--text); background: var(--surface-2); }
+  .rune-tab[aria-selected="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .guide-runes .rt-list { margin-top: 10px; }
+  .guide-runes .rt-card { border: none; background: transparent; padding: 2px 0 0; }
+  .guide-runes .rt-cols { gap: 8px 18px; margin-top: 12px; }
+  .guide-runes .rt-col.secondary { padding-left: 18px; }
+  .guide-runes .rt-row { gap: 10px; margin-top: 11px; }
+  .guide-runes .rt-key { width: 38px; height: 38px; }
+  .guide-runes .rt-minor { width: 30px; height: 30px; }
+  .guide-runes .rt-shard { width: 22px; height: 22px; }
+  .guide-runes .rt-names { font-size: 11.5px; margin-top: 10px; }
+  @media (max-width: 640px) {
+    .guide-runes .rt-row { gap: 18px; }
+    .guide-runes .rt-key { width: 44px; height: 44px; }
+    .guide-runes .rt-minor { width: 34px; height: 34px; }
+    .guide-runes .rt-shard { width: 24px; height: 24px; }
+  }
+  .skill-mastery { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 8px; }
+  .skill-mastery .order { font-size: 17px; font-weight: 900; color: var(--blue); letter-spacing: .01em; }
+  .skill-grid { display: grid; grid-template-columns: 22px repeat(18, minmax(0,1fr)); gap: 3px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+  .skill-grid .sk-lv { text-align: center; font-size: 9.5px; font-weight: 600; color: var(--faint); line-height: 1.4; }
+  .skill-grid .sk-key { display: grid; place-items: center; font-size: 12.5px; font-weight: 900; color: var(--dim); }
+  .skill-grid .sk-cell { height: 22px; display: grid; place-items: center; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); font-size: 10.5px; font-weight: 700; color: transparent; }
+  .skill-grid .sk-cell.on { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 900; }
+  .skill-grid .sk-cell.ult.on { background: #2F5FB8; border-color: #2F5FB8; }
+  .item-flow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 8px; margin-top: 12px; }
+  .item-group { min-width: 0; }
+  .item-group .ig-label { font-size: 11px; font-weight: 800; color: var(--faint); margin-bottom: 6px; }
+  .item-group .ig-icons { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .item-group .ig-names { font-size: 11.5px; color: var(--dim); line-height: 1.45; margin-top: 6px; word-break: keep-all; }
+  .item-group .ig-meta { font-size: 11px; color: var(--faint); margin-top: 2px; }
+  .item-arrow { align-self: center; color: var(--faint); font-weight: 900; padding-top: 14px; }
+  .item-late { display: flex; flex-wrap: wrap; gap: 8px 6px; }
+  .item-late .late-one { width: 54px; text-align: center; }
+  .item-late .late-one .ig-names { margin-top: 4px; font-size: 10.5px; }
+  .spell-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .spell-row .ig-label { font-size: 11px; font-weight: 800; color: var(--faint); }
+  .alt-builds { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 4px; }
+  .alt-builds summary { cursor: pointer; font-weight: 800; font-size: 13px; color: var(--dim); padding: 8px 0; min-height: 36px; }
+  .alt-builds summary:hover { color: var(--text); }
   .skill-order li.ult { border-color: var(--blue); background: var(--blue-soft); color: #9DBBF5; }
   .stage-col h3 .stage-no { color: var(--blue); }
   .tier-label { color: #EAECEF; }
