@@ -93,15 +93,159 @@ function spellName(id) { var e = spellEntry(id); return e ? e[0] : ("주문 #" +
 function spellIcon(id, size) { return spriteIcon(spellEntry(id), spellName(id), size); }
 function runeEntry(id) { return metaData().runes[String(id)] || null; }
 function runeName(id) { var e = runeEntry(id); return e ? e[0] : ("룬 #" + id); }
-function runeIconByPath(path, alt, size) {
+function runeIconByPath(path, alt, size, noTitle) {
   size = size || 28;
   if (!path) return '<span class="icon round" aria-hidden="true" style="width:' + size + "px;height:" + size + 'px">' + esc((alt || "?").slice(0, 1)) + "</span>";
-  return '<span class="icon round" role="img" aria-label="' + esc(alt) + '" title="' + esc(alt) +
+  return '<span class="icon round" role="img" aria-label="' + esc(alt) + (noTitle ? '' : '" title="' + esc(alt)) +
     '" style="width:' + size + "px;height:" + size + 'px"><img src="' + DDRAGON + "img/" + esc(path) + '" alt="" width="' + size + '" height="' + size + '" loading="lazy" decoding="async"></span>';
 }
-function runeIcon(id, size) { var e = runeEntry(id); return runeIconByPath(e ? e[1] : null, runeName(id), size); }
+function runeIcon(id, size, noTitle) { var e = runeEntry(id); return runeIconByPath(e ? e[1] : null, runeName(id), size, noTitle); }
 function runePageName(id) { var e = metaData().runePages[String(id)] || null; return e ? e[0] : "룬"; }
 function runePageIcon(id, size) { var e = metaData().runePages[String(id)] || null; return runeIconByPath(e ? e[1] : null, runePageName(id), size); }
+/* 인게임 룬 페이지 트리 배치 (Data Dragon runesReforged 슬롯 순서) */
+var RUNE_TREE = {
+  8000: [[8005, 8008, 8021, 8010], [9101, 9111, 8009], [9104, 9105, 9103], [8014, 8017, 8299]],
+  8100: [[8112, 8128, 9923], [8126, 8139, 8143], [8137, 8140, 8141], [8135, 8105, 8106]],
+  8200: [[8214, 8229, 8230, 8992], [8224, 8226, 8275], [8210, 8234, 8233], [8237, 8232, 8236]],
+  8300: [[8351, 8360, 8369], [8306, 8304, 8321], [8313, 8352, 8345], [8347, 8410, 8316]],
+  8400: [[8437, 8439, 8465], [8446, 8463, 8401], [8429, 8444, 8473], [8451, 8453, 8242]]
+};
+var RUNE_DESC = {
+  8005: "적 챔피언에게 공격 3회 연속 적중 시 추가 피해를 입히고 챔피언과의 전투에서 벗어날 때까지 피해량 증폭",
+  8008: "적 챔피언을 기본 공격하면 공격 속도가 최대 6까지 증가. 최대 중첩 시 기본 공격을 하면 추가 적응형 피해를 입힘",
+  8009: "적 챔피언에게 피해를 입히면 마나 또는 기력 소량 회복. 처치 관여 시 마나 또는 기력 회복",
+  8010: "적 챔피언 공격 시 적응형 능력치 중첩 획득. 12회 중첩 시 챔피언 대상 피해량의 일부만큼 체력 회복",
+  8014: "체력이 낮은 적 챔피언에게 입히는 피해량 증가",
+  8017: "체력이 높은 적 챔피언에게 입히는 피해량 증가",
+  8021: "공격 및 이동 시 충전. 충전 중첩 100회 상태로 공격 시 체력 회복 및 이동 속도 증가",
+  8105: "적 챔피언당 1회 한정 처치 관여 시 전투에서 벗어나 있을 때 이동 속도 영구 증가",
+  8106: "적 챔피언당 1회 한정 처치 관여 시 궁극기 재사용 대기시간 영구 감소",
+  8112: "3초 동안 같은 챔피언에게 기본 공격 또는 개별 스킬 3회를 적중시키면 추가 적응형 피해 적용",
+  8126: "이동 또는 행동이 제약된 적 챔피언에게 추가 고정 피해",
+  8128: "체력이 낮은 챔피언에게 피해를 입히면 적응형 피해를 입히고 해당 챔피언의 영혼을 수확",
+  8135: "고유 처치 관여 시 처음으로 획득하는 골드량 증가",
+  8137: "주변의 미추적 상태인 보이지 않는 와드를 자동으로 감지하여 추적합니다. 재사용 대기시간이 깁니다. 11레벨: 10초 동안 와드를 드러냅니다.",
+  8139: "적 챔피언에게 피해를 입히면 체력을 회복합니다.",
+  8140: "챔피언 처치 관여 시 기념품을 1개 획득합니다. (최대 18개)수집한 기념품 하나당 장신구 가속이 6 증가합니다.",
+  8141: "적 정글에 설치한 와드가 깊은 상태가 되어 체력과 지속시간이 증가합니다.9레벨: 강에 설치한 와드 또한 깊은 상태가 됩니다.",
+  8143: "돌진, 도약, 점멸, 순간이동을 사용하거나 은신에서 빠져나온 후 적 챔피언에게 기본 공격과 스킬로 피해를 입히면 추가 고정 피해",
+  8210: "다음 레벨이 되면 추가 효과 획득:5레벨: 스킬 가속 +5 8레벨: 스킬 가속 +5 11레벨: 챔피언 처치 관여 시 기본 스킬의 남은 재사용 대기시간 20% 감소",
+  8214: "공격 또는 스킬 사용 시 대상에 콩콩이를 보내 적에게 피해를 주거나 아군에게 보호막 생성",
+  8224: "궁극기의 피해량, 체력 회복 및 보호막 효과가 증가했습니다. 적 챔피언 처치에 관여하면 궁극기의 현재 재사용 대기시간이 감소합니다.",
+  8226: "적 챔피언에게 스킬을 적중하면 최대 마나가 영구적으로 25만큼 증가합니다. (최대 마나량: 250)최대 마나량 250에 도달하면 5초마다 잃은 마나의 1%를 회복합니다.",
+  8229: "챔피언에게 스킬로 피해를 주면 해당 위치에 피해를 가하는 유성 소환",
+  8230: "챔피언 최대 체력의 25%에 해당하는 피해를 입힐 시 이동 속도 및 둔화 저항 대폭 증가",
+  8232: "강에 있을 때 이동 속도를 얻고 적응형으로 주문력 또는 공격력 증가",
+  8233: "체력이 70% 이상일 경우 적응형 피해 추가 적용",
+  8234: "모든 추가 이동 속도 효과가 7% 증가하고 이동 속도 1% 증가",
+  8236: "게임이 진행됨에 따라 적응형 공격력 또는 주문력 획득량 증가",
+  8237: "10초마다 공격 스킬 적중 시 챔피언을 불태움",
+  8242: "군중 제어 스킬에 영향을 받을 때 방어력과 마법 저항력이 증가합니다.",
+  8275: "소환사 주문 사용 후 잠시 동안 이동 속도 증가 및 유닛 통과 가능",
+  8299: "체력이 낮을 때 적 챔피언 공격 시 추가 피해",
+  8304: "게임 시작 후 12분에 장화 무료 획득. 그 전까지 신발류 아이템 구매 불가. 챔피언 처치 관여 시마다 장화 획득 시점이 45초 앞당겨짐",
+  8306: "점멸이 재사용 대기 중일 때 마법공학 점멸로 대체됨마법공학 점멸: 정신 집중 후 다른 지점으로 순간적으로 이동",
+  8313: "3레벨에 도달하면 탐욕의 영약을 획득합니다.6레벨에 도달하면 힘의 영약을 획득합니다.9레벨에 도달하면 숙련의 영약을 획득합니다.",
+  8316: "아이템으로 얻은 서로 다른 능력치 하나당 잭 중첩 획득. 중첩 하나당 스킬 가속 1 증가5회 및 10회 중첩 시 추가 적응형 능력치 획득",
+  8321: "전설급 아이템 구매 시 골드 일부를 돌려받음",
+  8345: "게임 시작 후 6분까지 2분마다 비스킷 1개 획득. 비스킷 사용 또는 판매 시 체력 회복 및 최대 체력 영구 증가",
+  8347: "소환사 주문 가속 +18아이템 가속 +10",
+  8351: "적 챔피언을 이동 불가 상태로 만들면 3줄기의 빙결 광선이 뻗어 나와 근처 적들을 둔화하고 아군에게 입히는 피해를 감소시킵니다.",
+  8352: "물약 사용 시 즉시 일정량의 체력 회복",
+  8360: "전투에서 벗어났을 때 소환사 주문 교환 가능. 새로운 소환사 주문으로 교환할 때마다 교환 재사용 대기시간 감소.",
+  8369: "적 챔피언과 전투 개시 시 3초 동안 7%의 추가 피해 및 입힌 피해에 따라 골드 획득",
+  8401: "보호막을 얻으면 적 챔피언에게 다음 기본 공격 시 추가 적응형 피해",
+  8410: "이동을 방해받은 근처 적 챔피언에게 이동할 때 이동 속도 증가. 자신이 이동 방해 스킬을 맞힌 적에게 이동할 때는 추가 증가",
+  8429: "12분 후 방어력 +8 및 마법 저항력 +8 증가와 동시에 방어력 및 마법 저항력 3% 증가",
+  8437: "4초마다 적 챔피언 기본 공격 시 추가 마법 피해, 체력 회복, 체력 영구 증가",
+  8439: "적 챔피언을 이동 불가 상태로 만들면 방어력/마법 저항력 증가 및 잠시 후 주변에 큰 마법 피해",
+  8444: "적 챔피언에게 피해를 입으면 일정 시간에 걸쳐 잃은 체력의 일부 회복",
+  8446: "포탑을 대상으로 세 번째 기본 공격 시 추가 피해를 입힙니다.",
+  8451: "근처에서 몬스터 또는 미니언이 죽을 때마다 최대 체력 영구 증가",
+  8453: "보호막 및 체력 회복 5% 증가체력이 40% 이하인 대상에게는 자신이 사용하거나 받는 회복과 보호막 효과가 10% 강화",
+  8463: "적 챔피언 이동 방해 시 주위 아군 챔피언의 체력 회복",
+  8465: "스킬 대상으로 지정한 아군이나 근처에 있는 아군을 보호. 자신 또는 보호받는 아군이 레벨에 비례하여 피해를 입으면 둘 다 보호막 획득.",
+  8473: "적 챔피언으로부터 피해를 입은 뒤 해당 적이 가하는 3회의 스킬 및 기본 공격으로부터 레벨에 비례하여 30~60만큼 피해를 덜 받습니다.지속시간: 1.5초재사용 대기시간: 55초",
+  8992: "챔피언에게 스킬로 피해를 입히면 지속적으로 화상 적용",
+  9101: "대상 처치 시 체력 회복",
+  9103: "적 챔피언 처치 관여 시 영구적으로 생명력 흡수 효과 획득. (최대치 있음) 최대치 도달 시 최대 체력 증가. 다른 전설 룬에 비해 게임 초반에 약하고 후반에 강한 룬",
+  9104: "적 챔피언 처치 관여 시 영구적으로 공격 속도 증가",
+  9105: "적 챔피언 처치 관여 시 영구적으로 기본 스킬 가속 효과 획득",
+  9111: "챔피언 처치 관여 시 잃은 체력의 5%를 회복하며 추가로 20골드 획득",
+  9923: "적 챔피언에 대한 첫 기본 공격 3회 동안 공격 속도 대폭 증가 및 추가 고정 피해 입힘"
+};
+var STAT_MOD_TREE = [[5008, 5005, 5007], [5008, 5010, 5011], [5001, 5013, 5011]];
+var STAT_MOD_ICON = {
+  5001: "StatModsHealthPlusIcon.png", 5002: "StatModsArmorIcon.png", 5003: "StatModsMagicResIcon.png",
+  5005: "StatModsAttackSpeedIcon.png", 5007: "StatModsCDRScalingIcon.png", 5008: "StatModsAdaptiveForceIcon.png",
+  5010: "StatModsMovementSpeedIcon.png", 5011: "StatModsHealthScalingIcon.png", 5013: "StatModsTenacityIcon.png"
+};
+var STAT_MOD_DESC = {
+  5001: "체력 +65", 5005: "공격 속도 +10%", 5007: "스킬 가속 +8", 5008: "적응형 능력치 +9",
+  5010: "이동 속도 +2%", 5011: "체력 +10~180 (레벨 비례)", 5013: "강인함 및 둔화 저항 +10%"
+};
+function runeTreeNode(id, selected, kind) {
+  var name = runeName(id), desc = RUNE_DESC[id] || "";
+  var size = kind === "rt-key" ? 44 : 34;
+  return '<button type="button" class="rt-rune ' + kind + (selected ? " on" : " off") + '"' +
+    ' aria-label="' + esc(name + (desc ? ": " + desc : "") + (selected ? " (선택된 룬)" : "")) + '">' +
+    runeIcon(id, size, true) +
+    '<span class="rt-tip" aria-hidden="true"><b>' + esc(name) + "</b>" + esc(desc) + "</span></button>";
+}
+function runeTreeRows(pageId, selectedIds, isPrimary) {
+  var slots = RUNE_TREE[pageId];
+  if (!slots) slots = [selectedIds];
+  else if (!isPrimary) slots = slots.slice(1);
+  return slots.map(function (row, i) {
+    return '<div class="rt-row">' + row.map(function (id) {
+      return runeTreeNode(id, selectedIds.indexOf(id) !== -1, isPrimary && i === 0 ? "rt-key" : "rt-minor");
+    }).join("") + "</div>";
+  }).join("");
+}
+function statShardRows(statModIds) {
+  return STAT_MOD_TREE.map(function (row, i) {
+    return '<div class="rt-row">' + row.map(function (id) {
+      var name = STAT_MOD_LABEL[id] || ("능력치 파편 #" + id);
+      var desc = STAT_MOD_DESC[id] || "";
+      var selected = statModIds[i] === id;
+      return '<button type="button" class="rt-rune rt-shard ' + (selected ? "on" : "off") + '"' +
+        ' aria-label="' + esc(name + (desc ? ": " + desc : "") + (selected ? " (선택된 파편)" : "")) + '">' +
+        runeIconByPath("perk-images/StatMods/" + STAT_MOD_ICON[id], name, 24, true) +
+        '<span class="rt-tip" aria-hidden="true"><b>' + esc(name) + "</b>" + esc(desc) + "</span></button>";
+    }).join("") + "</div>";
+  }).join("");
+}
+function runeTreeCard(runeSet, i) {
+  return '<div class="rt-card' + (i === 0 ? " first" : "") + '">' +
+    '<div class="rt-head"><span class="rt-rank">' + (i === 0 ? "가장 많이 쓰는 룬" : (i + 1) + "순위") + "</span>" +
+    "<span>픽률 " + pct(runeSet.pickRate) + '</span><span>승률 <b class="green">' + winRateOf(runeSet.win, runeSet.play) + "</b></span></div>" +
+    '<div class="rt-cols"><div class="rt-col primary">' +
+    '<div class="rt-path">' + runePageIcon(runeSet.primaryPageId, 24) + esc(runePageName(runeSet.primaryPageId)) +
+    '<span class="rt-path-kind">메인 룬</span></div>' +
+    runeTreeRows(runeSet.primaryPageId, runeSet.primaryRuneIds, true) +
+    '<p class="rt-names">' + esc(runeSet.primaryRuneIds.map(runeName).join(" · ")) + "</p></div>" +
+    '<div class="rt-col secondary">' +
+    '<div class="rt-path">' + runePageIcon(runeSet.secondaryPageId, 24) + esc(runePageName(runeSet.secondaryPageId)) +
+    '<span class="rt-path-kind">보조 룬</span></div>' +
+    runeTreeRows(runeSet.secondaryPageId, runeSet.secondaryRuneIds, false) +
+    '<p class="rt-names">' + esc(runeSet.secondaryRuneIds.map(runeName).join(" · ")) + "</p>" +
+    '<div class="rt-shards"><div class="rt-shards-label">능력치 파편</div>' +
+    statShardRows(runeSet.statModIds) +
+    '<p class="rt-names">' + esc(runeSet.statModIds.map(function (id) { return STAT_MOD_LABEL[id] || ("#" + id); }).join(" · ")) + "</p></div>" +
+    "</div></div></div>";
+}
+/* 모바일 탭 툴팁: 누른 룬만 열고, 다른 곳을 누르면 닫아요 */
+document.addEventListener("click", function (e) {
+  var node = e.target && e.target.closest ? e.target.closest(".rt-rune") : null;
+  document.querySelectorAll('.rt-rune[data-tip="true"]').forEach(function (b) {
+    if (b !== node) b.removeAttribute("data-tip");
+  });
+  if (node) {
+    if (node.getAttribute("data-tip") === "true") node.removeAttribute("data-tip");
+    else node.setAttribute("data-tip", "true");
+  }
+});
+
 
 /* 탭 */
 var currentTab = "search";
@@ -969,27 +1113,8 @@ function renderGuideDetail() {
 
     var html = isAram ? roleStatsHtml(detail) : "";
     if (detail.runes.length) {
-      html += '<section class="panel pad"><h2 class="sec">추천 룬</h2><div class="rune-grid">';
-      detail.runes.forEach(function (runeSet, i) {
-        html += '<div class="rune-card' + (i === 0 ? " first" : "") + '">' +
-          '<p class="small dim" style="margin:0">' + (i === 0 ? "가장 많이 쓰는 룬" : (i + 1) + "순위") +
-          " · 픽률 " + pct(runeSet.pickRate) + ' · 승률 <b class="green">' + winRateOf(runeSet.win, runeSet.play) + "</b></p>" +
-          '<div class="rune-cols"><div class="rune-col">' +
-          '<p class="bold accent" style="margin:0;display:flex;align-items:center;gap:6px;font-size:14px">' +
-          runePageIcon(runeSet.primaryPageId, 22) + esc(runePageName(runeSet.primaryPageId)) + "</p><ul>" +
-          runeSet.primaryRuneIds.map(function (id) {
-            return "<li>" + runeIcon(id, 28) + "<span>" + esc(runeName(id)) + "</span></li>";
-          }).join("") + '</ul></div><div class="rune-col">' +
-          '<p class="bold" style="margin:0;display:flex;align-items:center;gap:6px;font-size:14px">' +
-          runePageIcon(runeSet.secondaryPageId, 22) + esc(runePageName(runeSet.secondaryPageId)) + "</p><ul>" +
-          runeSet.secondaryRuneIds.map(function (id) {
-            return "<li>" + runeIcon(id, 28) + "<span>" + esc(runeName(id)) + "</span></li>";
-          }).join("") + "</ul>" +
-          '<p class="small dim" style="margin:10px 0 0;line-height:1.6">능력치: ' +
-          esc(runeSet.statModIds.map(function (id) { return STAT_MOD_LABEL[id] || ("#" + id); }).join(" · ")) +
-          "</p></div></div></div>";
-      });
-      html += "</div></section>";
+      html += '<section class="block"><h2 class="sec">추천 룬</h2><div class="rt-list">' +
+        detail.runes.map(runeTreeCard).join("") + "</div></section>";
     }
     html += '<a class="ad-slot ad-leaderboard ad-creative" data-ad-slot="guide-infeed" href="https://www.ajd.co.kr/electronics/overview/0-4020/total?utm_source=naejeongg&utm_medium=banner&utm_campaign=ajd_guide-infeed" target="_blank" rel="noopener sponsored" aria-label="광고: 아정당 정수기 렌탈 비교 페이지로 이동">' +
       '<span class="ad-tag">AD</span><span class="ad-copy"><span class="ad-brand">아정당 정수기</span>' +
