@@ -314,15 +314,22 @@ function mayhemData() {
    페이지를 열면 아수라픽 공개 페이지에서 최신본을 가져오려고 시도하고,
    그게 스냅샷보다 최신일 때만 교체한다. 실패하면 스냅샷을 그대로 보여준다. */
 var RARITY_LABEL = ["프리즘", "골드", "실버"];
+/* 티어표 그룹: 얇은 가로 헤더(배지 + 구분선 + 챔피언 수) + 아이콘 그리드 */
+function tierGroupHtml(label, t, count, champsHtml) {
+  return '<div class="tier-group"><div class="tier-head">' +
+    '<span class="tier-head-badge tb-' + t + '">' + label + "</span>" +
+    '<span class="tier-head-line"></span>' +
+    '<span class="tier-head-count">' + count + "명</span></div>" +
+    '<div class="tier-champs">' + champsHtml + "</div></div>";
+}
 var augTierFilter = "ALL";
 var mayhemLiveTier = null;        /* { date, patch, cols: {프리즘:[{name,why,builds}],...} } */
 var mayhemLiveTierPromise = null;
-var mayhemLiveTierNote = "";
 var mayhemLiveChamp = {};         /* id -> live 또는 null(실패) */
 var mayhemLiveChampPromise = {};
 
 function mayhemSnapshotCaption() {
-  return "내장 메타 스냅샷 · arammayhem.com 데이터 " + mayhemData().date + " · 패치 " + mayhemData().patch;
+  return "패치 " + mayhemData().patch + " 기준";
 }
 function fetchText(url, timeoutMs) { return window.DataService.fetchText(url, timeoutMs); }
 function parseMayhemMeta(text) {
@@ -332,8 +339,49 @@ function parseMayhemMeta(text) {
   function pad(n) { return (n.length < 2 ? "0" : "") + n; }
   return { date: m[1] + "-" + pad(m[2]) + "-" + pad(m[3]), patch: p ? p[1] : "" };
 }
-function augItemHtml(rank, name) {
-  return '<li><span class="aug-name">' + rank + ". " + esc(name) + "</span></li>";
+/* 증강 아이콘: CommunityDragon(아레나 공용 증강) 우선, 증바람 전용 증강은
+   CommunityDragon에 없어 arammayhem.com 아이콘 사용. 없는 이름은 등급색 심볼. */
+var AUG_ICONS = {"운명의 무기": "https://arammayhem.com/augments/weapon-of-destiny.webp", "벌이다!!!": "https://arammayhem.com/augments/bees.webp", "전환: 프리즘": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/transmuteprismatic_large.png", "붐 앤 베이스": "https://arammayhem.com/augments/the-boom-and-the-bass.webp", "검을 뽑아라": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/drawyoursword_large.png", "무한 반복": "https://arammayhem.com/augments/Infinite_Recursion_mayhem_augment.webp", "탱크 엔진": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/tank_engine_large.png", "육중한 힘": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/bluntforce_large.png", "축소 엔진": "https://arammayhem.com/augments/Shrink_Engine_mayhem_augment.webp", "죽지 않아": "https://arammayhem.com/augments/still-here.webp", "기본으로 돌아가기": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/backtobasics_large.png", "보석 건틀릿": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/jeweledgauntlet_large.png", "바람전달자의 축복": "https://arammayhem.com/augments/Windspeaker's_Blessing_mayhem_augment.webp", "유레카": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/eureka_large.png", "이빨 요정": "https://arammayhem.com/augments/Tooth_Fairy_mayhem_augment.webp", "되풀이": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/recursion_large.png", "전부 다 무너뜨려": "https://arammayhem.com/augments/take-em-down-down-down.webp", "거인": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/goliath_large.png", "퀘스트: 강철 같은 심장": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/quest_steelyourheart_large.png", "미친 과학자": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/madscientist_large.png", "환영 무기": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/etherealweapon_large.png", "마도사의 주스 상자": "https://arammayhem.com/augments/Warlock_Juicebox_mayhem_augment.webp", "튕기는 꿀벌": "https://arammayhem.com/augments/bouncing-bees.webp", "이케시아의 몰락": "https://arammayhem.com/augments/Void_Immolation_mayhem_augment.webp", "도주 계획": "https://arammayhem.com/augments/Escape_Plan_mayhem_augment.webp", "강타자": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/heavyhitter_large.png", "장갑 충격": "https://arammayhem.com/augments/armored-impact.webp", "신비한 주먹": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/mysticpunch_large.png", "전환: 골드": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/transmutegold_large.png", "황홀한 나비": "https://arammayhem.com/augments/enchanting-butterflies.webp", "푸른 방어막": "https://arammayhem.com/augments/blue-barrier.webp", "그림자 질주": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/shadowrunner_large.png", "영혼 흡수": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/soulsiphon_large.png", "거인 학살자": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/giantslayer_large.png", "양손잡이": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/dualwield_large.png", "시작부터 끝까지": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/frombeginningtoend_large.png", "선혈포식": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/goredrink_large.png", "다단 중첩": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/stackosaurusrex_large.png", "퀘스트: 우글렛의 마녀 모자": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/quest_woogletswitchcap_large.png", "보석 팔찌": "https://arammayhem.com/augments/jeweled-bracelet.webp", "민병대": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/homeguard_large.png", "광대 대학": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/clowncollege_large.png", "불사르기 업그레이드": "https://arammayhem.com/augments/Upgrade_Immolate_mayhem_augment.webp", "광신자": "https://arammayhem.com/augments/Zealot_mayhem_augment.webp", "극악무도": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/phenomenalevil_large.png", "삐뽀삐뽀": "https://arammayhem.com/augments/Wee_Woo_Wee_Woo_mayhem_augment.webp", "지옥의 전도체": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/infernalconduit_large.png", "궁극의 히드라": "https://arammayhem.com/augments/Ultra_Hydra_mayhem_augment.webp", "순수주의자 - 마법사": "https://arammayhem.com/augments/Purist_-_Caster_mayhem_augment.webp", "점액 천지": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/slimetime_large.png", "소나타": "https://arammayhem.com/augments/Sonata_mayhem_augment.webp", "적응형 능력치": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/adapt_large.png", "장인의 솜씨": "https://arammayhem.com/augments/Forged_By_The_Master_mayhem_augment.webp", "능수능란": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/deft_large.png", "무한의 대검 업그레이드": "https://arammayhem.com/augments/Upgrade_Infinity_Edge_mayhem_augment.webp", "확률적 방어": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/tankitorleaveit_large.png", "영혼 폭탄": "https://arammayhem.com/augments/Spirit_Bomb_mayhem_augment.webp", "폭풍 쇄도 업그레이드": "https://arammayhem.com/augments/upgrade-stormsurge.webp", "마법사 (물리)": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/escapade_large.png", "후원": "https://arammayhem.com/augments/Donation_mayhem_augment.webp", "죽음의 무도 업그레이드": "https://arammayhem.com/augments/Upgrade_Death's_Dance_mayhem_augment.webp", "구원": "https://arammayhem.com/augments/salvation.webp", "전환: 혼돈": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/transmutechaos_large.png", "정신 변환": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/mindtomatter_large.png", "빠르고 안전하게": "https://arammayhem.com/augments/Swift_and_Safe_mayhem_augment.webp", "남작의 도움": "https://arammayhem.com/augments/Hand_of_Baron_mayhem_augment.webp", "마법 흡수": "https://arammayhem.com/augments/sap-magic.webp", "리치 두뇌": "https://arammayhem.com/augments/lich-brain.webp", "취약": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/vulnerability_large.png", "죽음의 순환": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/circleofdeath_large.png", "영혼의 포식자": "https://arammayhem.com/augments/Soul_Eater_mayhem_augment.webp", "영혼의 흐름": "https://arammayhem.com/augments/flow-of-spirit.webp", "상급 조준경 부착": "https://arammayhem.com/augments/Scopier_Weapons_mayhem_augment.webp", "승리를 위한 회전": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/spintowin_large.png", "천상의 신체": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/celestialbody_large.png", "쌍둥이 불꽃": "https://arammayhem.com/augments/Twin_Fire_mayhem_augment.webp", "징수의 총 업그레이드": "https://arammayhem.com/augments/Upgrade_Collector_mayhem_augment.webp", "대마법사": "https://arammayhem.com/augments/Archmage_mayhem_augment.webp", "응급처치 키트": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/firstaidkit_large.png", "하체 운동의 날": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/legday_large.png", "무법자의 투지": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/outlawsgrit_large.png", "묵직한 한 방": "https://arammayhem.com/augments/big-shot.webp", "사악한 정신": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/witchfulthinking_large.png", "부식": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/erosion_large.png", "원 히트 원더": "https://arammayhem.com/augments/one-hit-wonder.webp", "단체 포옹": "https://arammayhem.com/augments/group-hug.webp", "궁극의 반복": "https://arammayhem.com/augments/ultimate-recursion.webp", "확고한 의지로": "https://arammayhem.com/augments/Stay_Resolute_mayhem_augment.webp", "바다의 영혼": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/oceansoul_large.png", "음속 장벽": "https://arammayhem.com/augments/sound-barrier.webp", "최종 형태": "https://arammayhem.com/augments/Final_Form_mayhem_augment.webp", "마법 미사일": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/magicmissile_large.png", "데굴데굴 눈덩이!": "https://arammayhem.com/augments/Biggest_Snowball_Ever_mayhem_augment.webp", "전능의 영혼": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/omnisoul_large.png", "굶주린 속박": "https://arammayhem.com/augments/Ravenous_Bind_mayhem_augment.webp", "퀘스트: 우르프의 챔피언": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/quest_urfschampion_large.png", "프로틴 음료": "https://arammayhem.com/augments/Protein_Shake_mayhem_augment.webp", "과일화": "https://arammayhem.com/augments/fruitify.webp", "로켓 배송": "https://arammayhem.com/augments/From_Downtown_mayhem_augment.webp", "빛의 인도자 결의": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/dawnbringersresolve_large.png", "더욱 굳건한 태세": "https://arammayhem.com/augments/steadfaster-presence.webp", "존야 업그레이드": "https://arammayhem.com/augments/Upgrade_Zhonyas_mayhem_augment.webp", "속행": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/withhaste_large.png", "노련한 저격수": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/skilledsniper_large.png", "우당탕탕": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/slaparound_large.png", "급속 성장": "https://arammayhem.com/augments/Growth_Spurt_mayhem_augment.webp", "최상급 조준경 부착": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/scopiestweapons_large.png", "마법 명사수": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/marksmage_large.png", "능력치 더하기 능력치!": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/statsonstats_large.png", "범람": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/overflow_large.png", "음속 폭발": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/sonicboom_large.png", "속전속결": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/dontblink_large.png", "빵과 버터": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/breadandbutter_large.png", "요새화": "https://arammayhem.com/augments/fortified.webp", "꽁!": "https://arammayhem.com/augments/BONK_mayhem_augment.webp", "전술적 대비": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/bigbrain_large.png", "고독한 전사": "https://arammayhem.com/augments/lonely-warrior.webp", "왕관의 무게": "https://arammayhem.com/augments/heavy-is-the-crown.webp", "창공의 서약": "https://arammayhem.com/augments/Empyrean_Promise_mayhem_augment.webp", "치명적 리듬": "https://arammayhem.com/augments/Critical_Rhythm_mayhem_augment.webp", "메아리 시전": "https://arammayhem.com/augments/Echo_Cast_mayhem_augment.webp", "마나 없음, 상관없음": "https://arammayhem.com/augments/no-mana-no-problem.webp", "차가운 냉기": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/icecold_large.png", "흡수": "https://arammayhem.com/augments/Siphon_mayhem_augment.webp", "전장의 교향곡": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/symphonyofwar_large.png", "지형 생성됨": "https://arammayhem.com/augments/Terrain_d_mayhem_augment.webp", "채널 고정": "https://arammayhem.com/augments/Dont_Change_the_Channel_mayhem_augment.webp", "너만을 위해": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/allforyou_large.png", "자비의 일격": "https://arammayhem.com/augments/Mercy_s_Strike_mayhem_augment.webp", "골드 강탈": "https://arammayhem.com/augments/Goldrend_mayhem_augment.webp", "핏빛 코발트": "https://arammayhem.com/augments/crimson-cobalt.webp", "고반동": "https://arammayhem.com/augments/recoil.webp", "무리한 진입": "https://arammayhem.com/augments/Overextender_mayhem_augment.webp", "가속 추구": "https://arammayhem.com/augments/Pursuit_of_Haste_mayhem_augment.webp", "끝없는 학살": "https://arammayhem.com/augments/Endless_Decimation_mayhem_augment.webp", "폭격기": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/divebomber_large.png", "결투의 대가": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/masterofduality_large.png", "비전 원칙": "https://arammayhem.com/augments/arcane-axiom.webp", "신난다!": "https://arammayhem.com/augments/Get_Excited!_mayhem_augment.webp", "치명적 치유": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/criticalhealing_large.png", "탭 댄서": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/tapdancer_large.png", "거석상의 용기": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/courageofthecolossus_large.png", "떴다, 징크스": "https://arammayhem.com/augments/get-jinxed.webp", "조준경 부착": "https://arammayhem.com/augments/Scoped_Weapons_mayhem_augment.webp", "압력솥": "https://arammayhem.com/augments/Pressure_Cooker_mayhem_augment.webp", "궁극의 각성": "https://arammayhem.com/augments/Ultimate_Awakening_mayhem_augment.webp", "빵과 치즈": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/breadandcheese_large.png", "앙파상": "https://arammayhem.com/augments/En_Passant_mayhem_augment.webp", "돌진": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/dashing_large.png", "작은 도움": "https://arammayhem.com/augments/Lil_Extra_Help_mayhem_augment.webp", "점멸 난사": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/flashy_large.png", "더블 타임": "https://arammayhem.com/augments/double-time.webp", "마법공학의 영혼": "https://arammayhem.com/augments/Hextech_Soul_mayhem_augment.webp", "태풍": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/typhoon_large.png", "잔혹 행위": "https://arammayhem.com/augments/Cruelty_mayhem_augment.webp", "감시의 장막": "https://arammayhem.com/augments/Poltergeist_mayhem_augment.webp", "바늘에 실 끼우기": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/threadtheneedle_large.png", "능력치 더하기 능력치 더하기 능력치!": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/statsonstatsonstats_large.png", "광휘의 검 업그레이드": "https://arammayhem.com/augments/Upgrade_Sheen_mayhem_augment.webp", "검무": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/bladewaltz_large.png", "주문 분산": "https://arammayhem.com/augments/Spellsplit_mayhem_augment.webp", "불여우": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/firfox_large.png", "3연발": "https://arammayhem.com/augments/Tripleshot_mayhem_augment.webp", "신비한 방호": "https://arammayhem.com/augments/mystic-guard.webp", "치명적인 공격": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/itscritical_large.png", "소환술사": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/minionmancer_large.png", "신념을 통한 강화": "https://arammayhem.com/augments/Empowered_By_The_Faithful_mayhem_augment.webp", "확보된 킬": "https://arammayhem.com/augments/Kill_Secured_mayhem_augment.webp", "거인의 결의": "https://arammayhem.com/augments/Titan_s_Resolve_mayhem_augment.webp", "강력한 방패": "https://arammayhem.com/augments/Mighty_Shield_mayhem_augment.webp", "부메랑 투척": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/okboomerang_large.png", "위력 추구": "https://arammayhem.com/augments/Pursuit_of_Power_mayhem_augment.webp", "꽃피는 새벽의 검 업그레이드": "https://arammayhem.com/augments/Upgrade_Mikael's_Blessing_mayhem_augment.webp", "불길한 서약": "https://arammayhem.com/augments/Ominous_Pact_mayhem_augment.webp", "열의": "https://arammayhem.com/augments/Hellbent_mayhem_augment.webp", "지옥불 영혼": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/infernalsoul_large.png", "굶주린 히드라 업그레이드": "https://arammayhem.com/augments/Upgrade_Sheen_mayhem_augment.webp", "과충전": "https://arammayhem.com/augments/Overloaded_mayhem_augment.webp", "해악의 숫자 3": "https://arammayhem.com/augments/third-times-the-harm.webp", "대지의 각성": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/earthwake_large.png", "2연속 방어": "https://arammayhem.com/augments/Double_Defense_mayhem_augment.webp", "능력치!": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/stats_large.png", "도취": "https://arammayhem.com/augments/Juiced_mayhem_augment.webp", "출발할 시간": "https://arammayhem.com/augments/It_s_Go_Time_mayhem_augment.webp", "지옥불 난사 발동": "https://arammayhem.com/augments/Triggered_Inferno_mayhem_augment.webp", "한 발에 두 놈": "https://arammayhem.com/augments/Double_Tap_mayhem_augment.webp", "빵과 잼": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/breadandjam_large.png", "원기 회복": "https://arammayhem.com/augments/Rejuvenation_mayhem_augment.webp", "불을 밝혀": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/lightemup_large.png", "화염 낙인": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/firebrand_large.png", "타오르는 새벽": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/searingdawn_large.png", "최첨단 발명가": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/apexinventor_large.png", "난공불락": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/canttouchthis_large.png", "처형 시간": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/itskillingtime_large.png", "판도라의 상자": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/pandoras_box_large.png", "믿음직한 무기": "https://arammayhem.com/augments/Trusty_Weapon_mayhem_augment.webp", "궁극기 대변혁": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/ultimaterevolution_large.png", "궁극의 저지 불가": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/ultimateunstoppable_large.png", "말랑 찰싹 손": "https://arammayhem.com/augments/Squishy_Slappy_Grab_mayhem_augment.webp", "넘을 수 없는 벽": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/impassable_large.png", "모시핏 괴물": "https://arammayhem.com/augments/mosh-monster.webp", "신성한 중재": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/slowactingpainkillers_large.png", "고슴도치": "https://arammayhem.com/augments/Porcupine_mayhem_augment.webp", "죽음의 춤": "https://arammayhem.com/augments/totentanz.webp", "대지의 영혼": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/mountainsoul_large.png", "밤의 추적": "https://arammayhem.com/augments/Nightstalking_mayhem_augment.webp", "요정 마법": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/feymagic_large.png", "도망갈 수 없어요": "https://arammayhem.com/augments/Stuck_In_Here_With_Me_mayhem_augment.webp", "적응형 와드": "https://arammayhem.com/augments/Adaptive_Ward_mayhem_augment.webp", "가라앉은 자의 축복": "https://arammayhem.com/augments/gift-of-the-drowned.webp", "눈 오는 날": "https://arammayhem.com/augments/Snowday_mayhem_augment.webp", "자연의 회복": "https://arammayhem.com/augments/Nature_is_Healing_mayhem_augment.webp", "점멸탄": "https://arammayhem.com/augments/Flashbang_mayhem_augment.webp", "퀸카": "https://arammayhem.com/augments/Prom_Queen_mayhem_augment.webp", "초월 의식": "https://arammayhem.com/augments/Rite_of_Ascension_mayhem_augment.webp", "핀볼": "https://arammayhem.com/augments/Pinball_mayhem_augment.webp", "폴터가이스트": "https://arammayhem.com/augments/Poltergeist_mayhem_augment.webp", "간지럼 괴물": "https://arammayhem.com/augments/tickle-monster.webp", "상어 미끼": "https://arammayhem.com/augments/Shark_Bait_mayhem_augment.webp", "날쌘걸음": "https://arammayhem.com/augments/Quickstep_mayhem_augment.webp", "신성한 눈덩이": "https://arammayhem.com/augments/Holy_Snowball_mayhem_augment.webp", "트럼펫 폭발": "https://arammayhem.com/augments/brass-blast.webp", "감쇠 광선": "https://raw.communitydragon.org/latest/game/assets/ux/cherry/augments/icons/shrinkray_large.png", "점멸 2": "https://arammayhem.com/augments/Flash_2_mayhem_augment.webp", "공포": "https://arammayhem.com/augments/Terror_mayhem_augment.webp", "갈라진 하늘 업그레이드": "https://arammayhem.com/augments/Upgrade_Infinity_Edge_mayhem_augment.webp", "연쇄 반응": "https://arammayhem.com/augments/Chain_Reaction_mayhem_augment.webp", "아티스트 보호": "https://arammayhem.com/augments/hands-off-the-talent.webp", "바늘꽂이": "https://arammayhem.com/augments/Pin_Cushion_mayhem_augment.webp", "다중 공격": "https://arammayhem.com/augments/Multishot_mayhem_augment.webp", "빙글빙글": "https://arammayhem.com/augments/Spin_Me_Right_Round_mayhem_augment.webp", "RISE": "https://arammayhem.com/augments/rise.webp", "유리 대포": "https://arammayhem.com/augments/Glass_Cannon_mayhem_augment.webp", "나는 왕이다": "https://arammayhem.com/augments/King_Me_mayhem_augment.webp", "도망갈 수 없어": "https://arammayhem.com/augments/Stuck_In_Here_With_Me_mayhem_augment.webp"};
+var AUG_SYMBOL = ["✦", "◆", "●"];
+function augIconHtml(name, rarity) {
+  var r = (rarity >= 0 && rarity <= 2) ? rarity : 2;
+  var url = AUG_ICONS[name];
+  if (!url) return '<span class="aug-ico rar-ico-' + r + '" aria-hidden="true"><span class="aug-sym">' + AUG_SYMBOL[r] + "</span></span>";
+  return '<span class="aug-ico rar-ico-' + r + '"><img class="aug-ico-img" src="' + esc(url) +
+    '" alt="" width="36" height="36" loading="lazy" decoding="async" data-rarity="' + r + '"></span>';
+}
+document.addEventListener("error", function (e) {
+  var img = e.target;
+  if (!img || !img.classList || !img.classList.contains("aug-ico-img")) return;
+  var r = Number(img.getAttribute("data-rarity")) || 0;
+  if (img.parentNode) img.parentNode.innerHTML = '<span class="aug-sym" aria-hidden="true">' + AUG_SYMBOL[r] + "</span>";
+}, true);
+document.addEventListener("click", function (e) {
+  var card = e.target && e.target.closest ? e.target.closest(".aug-card") : null;
+  if (!card) return;
+  var open = card.classList.toggle("open");
+  card.setAttribute("aria-expanded", open ? "true" : "false");
+});
+function augCardHtml(o) {
+  var grade = o.grade ? '<span class="aug-grade' + (/^S/.test(o.grade) ? " g-s" : "") + '">' + esc(o.grade) + "</span>" : "";
+  var rar = o.showRarity ? '<span class="rar-badge rar-' + o.rarity + '">' + RARITY_LABEL[o.rarity] + "</span>" : "";
+  return '<button type="button" class="aug-card" aria-expanded="false" aria-label="' + esc(o.name) + ' 설명 펼치기">' +
+    augIconHtml(o.name, o.rarity) +
+    '<span class="aug-body"><span class="aug-top">' +
+    (o.rankLabel ? '<span class="aug-rank' + (o.rankTop ? " top" : "") + '">' + esc(o.rankLabel) + "</span>" : "") +
+    '<span class="aug-name">' + esc(o.name) + "</span>" + grade + rar + "</span>" +
+    (o.desc ? '<span class="aug-desc">' + esc(o.desc) + "</span>" : "") +
+    (o.meta ? '<span class="aug-meta">' + esc(o.meta) + "</span>" : "") +
+    "</span></button>";
+}
+function augItemHtml(rank, name, rarity, grade, desc, meta) {
+  return "<li>" + augCardHtml({ rankLabel: rank + ".", name: name, rarity: rarity,
+    grade: grade, desc: desc, meta: meta }) + "</li>";
+}
+function augMetaByName(name) {
+  var augs = mayhemData().augs;
+  for (var i = 0; i < augs.length; i++) if (augs[i][0] === name) return augs[i];
+  return null;
 }
 function augColsHtml(cols) {
   return '<div class="aug-grid">' + RARITY_LABEL.map(function (label, r) {
@@ -355,21 +403,23 @@ function augmentRecSnapshotHtml(championId) {
     var aug = mayhemData().augs[e[0]];
     if (!aug) return;
     var r = (aug[1] >= 0 && aug[1] <= 2) ? aug[1] : 2;
-    cols[r].push(augItemHtml(cols[r].length + 1, aug[0]));
+    var meta = "전체 " + aug[3] + "위" + (e[1] ? " · 이 챔피언 선택률 " + (e[1] / 100).toFixed(1) + "%" : "");
+    cols[r].push(augItemHtml(cols[r].length + 1, aug[0], r, aug[2], aug[5], meta));
   });
-  return augmentSectionHtml(augColsHtml(cols),
-    esc(mayhemSnapshotCaption()) + ' <span class="live-note" id="aug-live-note">실시간 최신 데이터 확인 중…</span>');
+  return augmentSectionHtml(augColsHtml(cols), esc(mayhemSnapshotCaption()));
 }
 function augmentRecLiveHtml(live) {
   var cols = [[], [], []];
   RARITY_LABEL.forEach(function (label, r) {
     (live.cols[label] || []).forEach(function (it, i) {
-      cols[r].push(augItemHtml(i + 1, it.name));
+      var snap = augMetaByName(it.name);
+      cols[r].push(augItemHtml(i + 1, it.name, r,
+        snap ? snap[2] : "", it.why || (snap ? snap[5] : ""),
+        snap ? "전체 " + snap[3] + "위" : ""));
     });
   });
   return augmentSectionHtml(augColsHtml(cols),
-    '<span class="live-note">실시간 최신화됨</span> 아수라픽 · 마지막 수정 ' + esc(live.date) +
-    (live.patch ? " · 패치 " + esc(live.patch) : "") + " · " + esc(fmtNow()) + " 조회");
+    "패치 " + esc(live.patch || mayhemData().patch) + " 기준");
 }
 function loadMayhemLiveChamp(championId) {
   if (Object.prototype.hasOwnProperty.call(mayhemLiveChamp, championId)) {
@@ -410,16 +460,13 @@ function renderAugmentRec(championId) {
   if (!box) return;
   var html = augmentRecSnapshotHtml(championId);
   box.innerHTML = html || '<section class="panel pad"><h2 class="sec">추천 증강</h2>' +
-    '<p class="sub small">이 챔피언의 증강 추천 데이터가 아직 없어요. <span class="live-note" id="aug-live-note">실시간 최신 데이터 확인 중…</span></p></section>';
+    '<p class="sub small">이 챔피언의 증강 추천 데이터가 아직 없어요.</p>' +
+    '<p class="sub small">' + esc(mayhemSnapshotCaption()) + "</p></section>";
   loadMayhemLiveChamp(championId).then(function (live) {
     if (!guideSelection || guideSelection.mode !== "aram" || guideSelection.championId !== championId) return;
     var boxNow = $("aram-aug");
     if (!boxNow) return;
-    if (live && live.date >= mayhemData().date) { boxNow.innerHTML = augmentRecLiveHtml(live); return; }
-    var note = $("aug-live-note");
-    if (note) note.textContent = live
-      ? "실시간 확인 완료 · 아수라픽 " + live.date + " 수정본보다 내장 스냅샷이 최신이라 이걸 보여줘요"
-      : "실시간 연결이 안 돼서 내장 스냅샷을 보여줘요";
+    if (live && live.date >= mayhemData().date) boxNow.innerHTML = augmentRecLiveHtml(live);
   });
 }
 
@@ -452,20 +499,21 @@ function augTierSectionHtml() {
       '" aria-pressed="' + (augTierFilter === o[0]) + '">' + o[1] + "</button>";
   }).join("");
   var rows = live ? augTierLiveRows() : augTierSnapshotRows();
-  var caption = live
-    ? '<span class="live-note">실시간 최신화됨</span> 아수라픽 · 마지막 수정 ' +
-      esc(mayhemLiveTier.date) + (mayhemLiveTier.patch ? " · 패치 " + esc(mayhemLiveTier.patch) : "") +
-      " · " + esc(fmtNow()) + " 조회"
-    : esc(mayhemSnapshotCaption()) +
-      (mayhemLiveTierNote ? ' <span class="live-note">' + esc(mayhemLiveTierNote) + "</span>"
-                          : ' <span class="live-note">실시간 최신 데이터 확인 중…</span>');
+  var caption = "패치 " + esc((live && mayhemLiveTier.patch) || mayhemData().patch) + " 기준";
   return '<section class="panel pad"><h2 class="sec">증강 티어표</h2>' +
     '<p class="sub small">' + caption + "</p>" +
     '<div class="toolbar" role="group" aria-label="증강 등급 선택">' + chips + "</div>" +
     '<div style="margin-top:8px">' + rows.map(function (row) {
-      return '<div class="aug-tier-row"><span class="rk' + (row.rank <= 3 ? " top" : "") + '">' + row.rank + "</span>" +
-        '<span style="min-width:0"><span class="aug-name">' + esc(row.name) + '</span> ' +
-        '<span class="rar-badge rar-' + row.rarity + '">' + RARITY_LABEL[row.rarity] + "</span></span></div>";
+      var snap = live ? augMetaByName(row.name) : null;
+      var grade = row.tier || (snap ? snap[2] : "");
+      var desc = row.why || (snap ? snap[5] : "");
+      var meta = live
+        ? (snap ? "전체 " + snap[3] + "위 · " : "") + (row.builds ? "빌드 " + row.builds.toLocaleString() + "개" : "")
+        : "선택률 " + row.pick.toFixed(1) + "%";
+      return '<div class="aug-tier-row">' + augCardHtml({
+        rankLabel: row.rank + "위", rankTop: row.rank <= 3, name: row.name,
+        rarity: row.rarity, grade: grade, showRarity: true, desc: desc, meta: meta
+      }) + "</div>";
     }).join("") + "</div></section>";
 }
 function bindAugTier(scope) {
@@ -479,7 +527,7 @@ function bindAugTier(scope) {
 }
 function ensureMayhemLiveTier() {
   if (mayhemLiveTierPromise) return mayhemLiveTierPromise;
-  if (!("DOMParser" in window)) { mayhemLiveTierNote = "실시간 연결이 안 돼서 내장 스냅샷을 보여줘요"; return Promise.resolve(null); }
+  if (!("DOMParser" in window)) return Promise.resolve(null);
   mayhemLiveTierPromise = fetchText(window.DataService.endpoints.arampick + "/augments/ranking/", 15000).then(function (text) {
     var doc = new DOMParser().parseFromString(text, "text/html");
     var meta = parseMayhemMeta(doc.body ? doc.body.textContent : "");
@@ -498,14 +546,9 @@ function ensureMayhemLiveTier() {
     });
     var total = cols["프리즘"].length + cols["골드"].length + cols["실버"].length;
     mayhemLiveTier = (meta && total >= 30) ? { date: meta.date, patch: meta.patch, cols: cols } : null;
-    if (!mayhemLiveTier) mayhemLiveTierNote = "실시간 연결이 안 돼서 내장 스냅샷을 보여줘요";
-    else if (mayhemLiveTier.date < mayhemData().date) {
-      mayhemLiveTierNote = "실시간 확인 완료 · 아수라픽 " + mayhemLiveTier.date + " 수정본보다 내장 스냅샷이 최신이에요";
-    }
     return mayhemLiveTier;
   }, function () {
     mayhemLiveTier = null;
-    mayhemLiveTierNote = "실시간 연결이 안 돼서 내장 스냅샷을 보여줘요";
     return null;
   }).then(function (live) {
     var box = $("aug-tier");
@@ -1338,7 +1381,7 @@ function renderAramList() {
     var btn = $("aram-refresh");
     btn.disabled = true; btn.textContent = "갱신 중…";
     aramListCache = null;
-    mayhemLiveTier = null; mayhemLiveTierPromise = null; mayhemLiveTierNote = "";
+    mayhemLiveTier = null; mayhemLiveTierPromise = null;
     mayhemLiveChamp = {}; mayhemLiveChampPromise = {};
     loadAramList(true).then(function () { renderAramList(); }, function () { renderAramList(); });
   });
@@ -1389,18 +1432,16 @@ function renderAramRows() {
     groups[Math.min(5, Math.max(0, row.tier))].push(row);
   });
   var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-  var colors = ["#5383E8", "#3D5A8F", "#2E3444", "#262B38", "#222633", "#1E222D"];
   html += '<section class="panel pad block"><h2 class="sec">증바람 챔피언 티어표</h2>' +
     labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.rank || 999) - (b.rank || 999); });
       if (!list.length) return "";
-      return '<div class="tier-row"><div class="tier-label" style="background:' + colors[t] + '">' + label + "</div>" +
-        '<div class="tier-champs">' + list.map(function (row) {
+      return tierGroupHtml(label, t, list.length, list.map(function (row) {
           return '<button type="button" class="tier-champ" data-aram="' + row.id +
             '" title="' + esc(champName(row.id)) + " 승률 " + pct(row.winRate) + " 픽률 " + pct(row.pickRate) + '">' +
-            champIcon(row.id, 40) + "<span>" + esc(champName(row.id)) + "</span>" +
+            champIcon(row.id, 48) + "<span>" + esc(champName(row.id)) + "</span>" +
             '<span class="green">' + pct(row.winRate) + "</span></button>";
-        }).join("") + "</div></div>";
+        }).join(""));
     }).join("") + "</section>";
   /* 순위표 */
   var q = aramSearch.trim().toLowerCase();
@@ -3767,17 +3808,15 @@ function renderTierBoard() {
       groups[Math.min(5, Math.max(0, p.tier))].push({ row: row, p: p });
     });
     var labels = ["OP", "1티어", "2티어", "3티어", "4티어", "5티어"];
-    var colors = ["#D97706", "#2F6FED", "#3E7CB1", "#5D6B84", "#8A94A6", "#AEB6C4"];
     board.innerHTML = '<section class="panel pad">' + labels.map(function (label, t) {
       var list = groups[t].sort(function (a, b) { return (a.p.rank || 999) - (b.p.rank || 999); });
       if (!list.length) return "";
-      return '<div class="tier-row"><div class="tier-label" style="background:' + colors[t] + '">' + label + "</div>" +
-        '<div class="tier-champs">' + list.map(function (x) {
+      return tierGroupHtml(label, t, list.length, list.map(function (x) {
           return '<button type="button" class="tier-champ" data-guide="' + x.row.id + ":" + tierPosition +
             '" title="' + esc(champName(x.row.id)) + " 승률 " + pct(x.p.winRate) + " 픽률 " + pct(x.p.pickRate) + '">' +
-            champIcon(x.row.id, 40) + "<span>" + esc(champName(x.row.id)) + "</span>" +
+            champIcon(x.row.id, 48) + "<span>" + esc(champName(x.row.id)) + "</span>" +
             '<span class="green">' + pct(x.p.winRate) + "</span></button>";
-        }).join("") + "</div></div>";
+        }).join(""));
     }).join("") + "</section>";
     bindGuideButtons(board);
   }, function (e) {
