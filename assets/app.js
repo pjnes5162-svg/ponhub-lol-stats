@@ -989,9 +989,357 @@ function openAramGuide(championId) {
   renderGuideDetail();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+/* ---------------- 프로 빌드 (딥롤 프로 선수 전적) ----------------
+   선수 이름만 고정해 두고 소속·포지션·KR 계정은 딥롤 프로 정보에서 실시간으로
+   받아요. 계정이 확인되지 않은 선수는 화면에 내보내지 않고, 최근 판이 없으면
+   없다고 그대로 표시해요. */
+var PRO_ROSTER = {
+  TOP: ["Zeus", "Kiin", "Kingen", "Siwoo", "Morgan", "DnDn"],
+  JUNGLE: ["Oner", "Canyon", "Cuzz", "Pyosik", "Kanavi", "Peanut"],
+  MID: ["Faker", "Chovy", "ShowMaker", "Bdd", "Scout", "Clozer"],
+  ADC: ["Gumayusi", "Peyz", "Ruler", "Deft", "Teddy", "Aiming"],
+  SUPPORT: ["Keria", "Delight", "Kellin", "Andil", "Lehends", "Effort"]
+};
+var PRO_POS_FROM_API = { Top: "TOP", Jungle: "JUNGLE", Mid: "MID", Bot: "ADC", Support: "SUPPORT" };
+var PRO_POS_FROM_MATCH = { Top: "TOP", Jungle: "JUNGLE", Middle: "MID", Bot: "ADC", Supporter: "SUPPORT" };
+var proInfoCache = {};
+var proRecentCache = {};
+var proChampCache = {};
+var proView = { position: "MID", name: null, token: 0 };
+
+function proApi(path, params) {
+  return fetchJson(window.DataService.endpoints.deeplol + path + "?" +
+    new URLSearchParams(params).toString(), 20000);
+}
+function loadProInfo(name) {
+  if (proInfoCache[name]) return proInfoCache[name];
+  proInfoCache[name] = proApi("/summoner/strm_pro_info", { name: name, status: "pro" }).then(function (d) {
+    if (!d || d.status !== "pro" || !Array.isArray(d.account_list)) return null;
+    var kr = d.account_list.filter(function (a) { return a && a.platform_id === "KR" && a.puu_id; });
+    if (!kr.length) return null;
+    kr.sort(function (a, b) { return (b.last_game_date || 0) - (a.last_game_date || 0); });
+    var acc = kr[0];
+    return {
+      name: d.name || name,
+      team: (d.team_al && d.team_al !== "-") ? d.team_al : "",
+      position: PRO_POS_FROM_API[d.position] || "",
+      account: acc.riot_id || "", tag: acc.riot_tag || "", puuId: acc.puu_id,
+      tier: acc.tier || "", lp: acc.lp, lastGame: acc.last_game_date || 0
+    };
+  }, function () { delete proInfoCache[name]; return null; });
+  return proInfoCache[name];
+}
+function loadProGame(info, matchId) {
+  return proApi("/match/match-cached", { match_id: matchId, platform_id: "KR" }).then(function (m) {
+    if (!m || !m.match_basic_dict || !Array.isArray(m.participants_list)) return null;
+    var me = m.participants_list.filter(function (x) { return x.puu_id === info.puuId; })[0];
+    if (!me) return null;
+    var opp = m.participants_list.filter(function (x) {
+      return x.side !== me.side && x.position === me.position;
+    })[0] || null;
+    return { info: info, basic: m.match_basic_dict, me: me, opp: opp };
+  }, function () { return null; });
+}
+/* 실패하면 null, 기록이 없으면 빈 배열로 구분해요 */
+function loadProGames(info, championId, count) {
+  return proApi("/match/matches", {
+    puu_id: info.puuId, platform_id: "KR", offset: "0", count: String(count),
+    queue_type: "ALL", champion_id: String(championId || 0),
+    only_list: "1", last_updated_at: "1"
+  }).then(function (d) {
+    var list = (d && Array.isArray(d.match_id_list)) ? d.match_id_list : [];
+    return Promise.all(list.slice(0, count).map(function (it) { return loadProGame(info, it.match_id); }));
+  }).then(function (games) { return games.filter(Boolean); }, function () { return null; });
+}
+function proRuneIds(me) {
+  var r = me.rune_detail_dict || {};
+  return [r.perk_0, r.perk_1, r.perk_2, r.perk_3, r.perk_4, r.perk_5]
+    .filter(function (id) { return id > 0; });
+}
+function proGameCardHtml(g, opts) {
+  opts = opts || {};
+  var me = g.me, basic = g.basic, stat = me.final_stat_dict || {}, info = g.info;
+  var remake = !!basic.is_remake;
+  var result = remake ? "다시하기" : (me.is_win ? "승리" : "패배");
+  var kda = stat.deaths > 0 ? ((stat.kills + stat.assists) / stat.deaths).toFixed(2) : "Perfect";
+  var r = me.rune_detail_dict || {};
+  var runeIds = proRuneIds(me);
+  var dict = me.final_item_dict || {};
+  var items = "";
+  for (var i = 0; i <= 6; i++) {
+    var itemId = dict["item_" + i];
+    items += itemId ? itemIcon(itemId, 30) : '<span class="pro-empty-item" aria-hidden="true"></span>';
+  }
+  var meta = [queueLabel(basic.queue_id), relTime(Math.floor(basic.creation_timestamp)) || "",
+    basic.game_version ? "패치 " + basic.game_version : "", POS_LABEL[me.position] || ""]
+    .filter(Boolean).join(" · ");
+  var player = (info.team ? info.team + " " : "") + info.name;
+  var tree = "";
+  if (r.perk_primary_style && r.perk_sub_style) {
+    tree = '<details class="pro-rune-tree"><summary>룬 페이지 전체 보기</summary>' +
+      '<div class="rt-cols pro-rt-cols">' +
+      '<div class="rt-col primary"><div class="rt-path">' + runePageIcon(r.perk_primary_style, 22) +
+      esc(runePageName(r.perk_primary_style)) + '<span class="rt-path-kind">메인 룬</span></div>' +
+      runeTreeRows(r.perk_primary_style, runeIds.slice(0, 4), true) + "</div>" +
+      '<div class="rt-col secondary"><div class="rt-path">' + runePageIcon(r.perk_sub_style, 22) +
+      esc(runePageName(r.perk_sub_style)) + '<span class="rt-path-kind">보조 룬</span></div>' +
+      runeTreeRows(r.perk_sub_style, runeIds.slice(4, 6), false) +
+      '<div class="rt-shards"><div class="rt-shards-label">능력치 파편</div>' +
+      statShardRows([r.stat_perk_0, r.stat_perk_1, r.stat_perk_2]) + "</div></div></div></details>";
+  }
+  return '<article class="pro-game"><div class="pro-game-head">' +
+    (opts.linkChampion
+      ? '<button type="button" class="pro-champ-btn" data-pro-champ="' + me.champion_id +
+        '" data-pro-pos="' + esc(me.position || "") + '" aria-label="' +
+        esc(champName(me.champion_id)) + ' 공략 보기">' + champIcon(me.champion_id, 44) + "</button>"
+      : champIcon(me.champion_id, 44)) +
+    '<div class="pro-game-who"><p class="pro-game-title">' +
+    (opts.linkPro
+      ? '<button type="button" class="pro-name-btn" data-pro-name="' + esc(info.name) + '">' +
+        esc(player) + "</button>"
+      : "<b>" + esc(player) + "</b>") +
+    '<span class="dim"> · ' + esc(champName(me.champion_id)) +
+    (g.opp ? " vs " + esc(champName(g.opp.champion_id)) : "") + "</span></p>" +
+    '<p class="pro-game-meta"><span class="' + (remake ? "dim" : me.is_win ? "pro-win" : "pro-lose") + '">' +
+    result + "</span> " + stat.kills + " / " + stat.deaths + " / " + stat.assists +
+    ' <span class="dim">KDA ' + kda + " · " + esc(meta) + "</span></p></div></div>" +
+    '<div class="pro-build-row"><div class="pro-items">' + items + "</div>" +
+    '<div class="pro-spells-runes">' +
+    spellIcon(me.spell_id_dict && me.spell_id_dict.spell_1, 24) +
+    spellIcon(me.spell_id_dict && me.spell_id_dict.spell_2, 24) +
+    runeIcon(r.perk_0, 24) + runePageIcon(r.perk_sub_style, 24) + "</div></div>" +
+    (runeIds.length
+      ? '<p class="pro-rune-names">' + esc(runeIds.map(runeName).join(" · ")) + "</p>" : "") +
+    tree + "</article>";
+}
+function bindProButtons(scope) {
+  scope.querySelectorAll("[data-pro-open]").forEach(function (b) {
+    b.addEventListener("click", function () { openProBuild(b.getAttribute("data-pro-open")); });
+  });
+  scope.querySelectorAll("[data-pro-name]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var name = b.getAttribute("data-pro-name");
+      var pos = proView.position;
+      POSITION_ORDER.forEach(function (p) {
+        if (PRO_ROSTER[p].indexOf(name) >= 0) pos = p;
+      });
+      openProBuild(pos, name);
+    });
+  });
+  scope.querySelectorAll("[data-pro-champ]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      openGuide(Number(b.getAttribute("data-pro-champ")),
+        PRO_POS_FROM_MATCH[b.getAttribute("data-pro-pos")] || proView.position);
+    });
+  });
+}
+/* 챔피언 공략 상세 안 프로 빌드: 같은 포지션 프로의 최근 솔로랭크 같은 챔피언 판 */
+function renderGuideProBuild(sel) {
+  var box = $("guide-pro-build");
+  if (!box) return;
+  var names = PRO_ROSTER[sel.position] || [];
+  function headHtml(caption) {
+    return '<div class="guide-panel-head"><h2 class="sec">프로 빌드</h2>' +
+      '<button type="button" class="btn-ghost btn-sm" data-pro-open="' + sel.position +
+      '">선수별 최근 판 보기</button></div>' +
+      '<p class="sub small">' + esc(POSITION_LABEL[sel.position] || "") +
+      " 프로 선수가 최근 솔로랭크에서 " + esc(champName(sel.championId)) +
+      " 플레이한 판의 아이템·룬이에요. " + caption + "</p>";
+  }
+  box.innerHTML = '<section class="panel pad">' + headHtml("딥롤 전적에서 불러오는 중…") + "</section>";
+  bindProButtons(box);
+  var key = sel.championId + "/" + sel.position;
+  if (!proChampCache[key]) {
+    proChampCache[key] = Promise.all(names.map(loadProInfo)).then(function (infos) {
+      var ok = infos.filter(Boolean);
+      return Promise.all(ok.map(function (info) {
+        return loadProGames(info, sel.championId, 2).then(function (games) {
+          if (!games) return { info: info, games: null };
+          return {
+            info: info,
+            games: games.filter(function (g) {
+              return g.basic.queue_id === 420 && !g.basic.is_remake &&
+                g.me.champion_id === sel.championId;
+            }).slice(0, 2)
+          };
+        });
+      })).then(function (rows) {
+        var games = [], failed = infos.length - ok.length;
+        rows.forEach(function (row) {
+          if (row.games === null) failed++;
+          else games = games.concat(row.games);
+        });
+        games.sort(function (a, b) {
+          return b.basic.creation_timestamp - a.basic.creation_timestamp;
+        });
+        return { games: games.slice(0, 6), failed: failed, checked: ok.length, at: fmtNow() };
+      });
+    });
+  }
+  proChampCache[key].then(function (res) {
+    if (!guideSelection || guideSelection.championId !== sel.championId ||
+        guideSelection.position !== sel.position || guideSelection.mode !== "ranked") return;
+    var box2 = $("guide-pro-build");
+    if (!box2) return;
+    var body;
+    if (res.games.length) {
+      body = '<div class="pro-game-list">' + res.games.map(function (g) {
+        return proGameCardHtml(g, { linkPro: true });
+      }).join("") + "</div>" +
+      (res.failed ? '<p class="sub small">일부 선수 정보는 불러오지 못했어요.</p>' : "");
+    } else if (res.failed >= names.length) {
+      body = '<p class="sub">프로 전적을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</p>' +
+        '<button type="button" class="btn-ghost" id="guide-pro-retry" style="margin-top:12px">다시 불러오기</button>';
+    } else {
+      body = '<p class="sub">최근 솔로랭크에서 이 챔피언을 플레이한 ' +
+        esc(POSITION_LABEL[sel.position] || "") + " 프로 선수를 찾지 못했어요." +
+        (res.failed ? " 일부 선수 정보는 불러오지 못했어요." : "") + "</p>";
+    }
+    box2.innerHTML = '<section class="panel pad">' +
+      headHtml("딥롤 전적 기준 · " + res.at + " 조회") + body + "</section>";
+    bindProButtons(box2);
+    var retry = $("guide-pro-retry");
+    if (retry) retry.addEventListener("click", function () {
+      delete proChampCache[key];
+      renderGuideProBuild(sel);
+    });
+  });
+}
+function openProBuild(position, name) {
+  if (POSITION_ORDER.indexOf(position) < 0) {
+    position = (guideSelection && guideSelection.mode === "ranked" && guideSelection.position) || "MID";
+  }
+  proView.position = position;
+  if (name) proView.name = name;
+  if (currentTab !== "guide") switchTab("guide", true);
+  setHash("pro/" + position + (proView.name ? "/" + encodeURIComponent(proView.name) : ""));
+  renderProBuild();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (window.trackEvent) window.trackEvent("pro_build_open", { position: position });
+}
+function renderProBuild() {
+  var token = ++proView.token;
+  $("guide-list").classList.add("hidden");
+  $("guide-detail").classList.add("hidden");
+  var el = $("guide-pro");
+  el.classList.remove("hidden");
+  var posChips = POSITION_ORDER.map(function (pos) {
+    return '<button type="button" class="chip" data-pro-pos-chip="' + pos + '" data-on="' +
+      (proView.position === pos) + '" aria-pressed="' + (proView.position === pos) + '">' +
+      POSITION_LABEL[pos] + "</button>";
+  }).join("");
+  var backLabel = (guideSelection && guideSelection.mode === "ranked")
+    ? "← " + champName(guideSelection.championId) + " 공략" : "← 챔피언 목록";
+  el.innerHTML =
+    '<button type="button" class="btn-ghost btn-sm" id="pro-back">' + esc(backLabel) + "</button>" +
+    '<section class="block"><h1 class="page accent">프로 빌드</h1>' +
+    '<p class="sub">LCK 프로 선수의 최근 솔로랭크 판에서 챔피언·아이템·룬을 그대로 가져와요. ' +
+    "소속·계정은 딥롤 프로 정보 기준이고, 챔피언을 누르면 공략으로 이동해요.</p>" +
+    '<div class="toolbar" role="group" aria-label="포지션 선택">' + posChips + "</div>" +
+    '<div class="toolbar" id="pro-player-chips" role="group" aria-label="선수 선택">' +
+    '<span class="sub small" style="margin:0">선수 정보를 불러오는 중…</span></div></section>' +
+    '<div id="pro-games" class="block"></div>';
+  $("pro-back").addEventListener("click", function () {
+    if (guideSelection && guideSelection.mode === "ranked") {
+      setHash("guide/" + guideSelection.championId + "/" + guideSelection.position);
+      renderGuideDetail();
+    } else {
+      guideSelection = null;
+      setHash("guide");
+      renderGuideList();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  el.querySelectorAll("[data-pro-pos-chip]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      proView.name = null;
+      openProBuild(b.getAttribute("data-pro-pos-chip"));
+    });
+  });
+  var names = PRO_ROSTER[proView.position] || [];
+  Promise.all(names.map(loadProInfo)).then(function (infos) {
+    if (token !== proView.token) return;
+    var ok = infos.filter(Boolean);
+    var chipsBox = $("pro-player-chips");
+    if (!chipsBox) return;
+    if (!ok.length) {
+      chipsBox.innerHTML = '<span class="sub small" style="margin:0">선수 정보를 불러오지 못했어요.</span>';
+      $("pro-games").innerHTML = '<section class="panel pad"><p class="sub" style="margin:0">' +
+        '딥롤 프로 정보에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.</p>' +
+        '<button type="button" class="btn-ghost" id="pro-retry" style="margin-top:12px">다시 불러오기</button></section>';
+      $("pro-retry").addEventListener("click", function () { renderProBuild(); });
+      return;
+    }
+    if (!proView.name || !ok.some(function (info) { return info.name === proView.name; })) {
+      proView.name = ok.slice().sort(function (a, b) { return b.lastGame - a.lastGame; })[0].name;
+      setHash("pro/" + proView.position + "/" + encodeURIComponent(proView.name));
+    }
+    chipsBox.innerHTML = ok.map(function (info) {
+      return '<button type="button" class="chip" data-pro-pick="' + esc(info.name) + '" data-on="' +
+        (proView.name === info.name) + '" aria-pressed="' + (proView.name === info.name) + '">' +
+        esc((info.team ? info.team + " " : "") + info.name) + "</button>";
+    }).join("");
+    chipsBox.querySelectorAll("[data-pro-pick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        openProBuild(proView.position, b.getAttribute("data-pro-pick"));
+      });
+    });
+    var selected = ok.filter(function (info) { return info.name === proView.name; })[0];
+    renderProGames(selected, token, infos.length - ok.length);
+  });
+}
+function renderProGames(info, token, failedCount) {
+  var box = $("pro-games");
+  if (!box || !info) return;
+  var tierText2 = (info.tier && info.tier.toLowerCase() !== "unranked")
+    ? info.tier + (info.lp != null ? " " + info.lp + " LP" : "") : "";
+  var head = '<section class="panel pad"><div class="pro-head-card">' +
+    '<span class="pro-player">' + esc((info.team ? info.team + " " : "") + info.name) + "</span>" +
+    '<span class="dim">' + esc([POSITION_LABEL[info.position] || "", tierText2,
+      info.account ? info.account + "#" + info.tag : "",
+      info.lastGame ? "최근 경기 " + (relTime(info.lastGame) || "") : ""]
+      .filter(Boolean).join(" · ")) + "</span>" +
+    '<a class="small bold" href="https://www.deeplol.gg/pro/' + encodeURIComponent(info.name) +
+    '" target="_blank" rel="noopener noreferrer">딥롤에서 보기 ↗</a></div>' +
+    '<p class="sub small">최근 솔로랭크 판 기준 · ' + fmtNow() + " 조회" +
+    (failedCount ? " · 일부 선수 정보는 불러오지 못했어요" : "") + "</p>";
+  box.innerHTML = head + '<p class="sub">최근 판을 불러오는 중…</p></section>';
+  if (!proRecentCache[info.name]) {
+    proRecentCache[info.name] = loadProGames(info, 0, 12).then(function (games) {
+      if (!games) return null;
+      return games.filter(function (g) {
+        return g.basic.queue_id === 420 && !g.basic.is_remake;
+      }).slice(0, 8);
+    });
+  }
+  proRecentCache[info.name].then(function (games) {
+    if (token !== proView.token || proView.name !== info.name) return;
+    var box2 = $("pro-games");
+    if (!box2) return;
+    if (games === null) {
+      box2.innerHTML = head + '<p class="sub">최근 판을 불러오지 못했어요.</p>' +
+        '<button type="button" class="btn-ghost" id="pro-games-retry" style="margin-top:12px">다시 불러오기</button></section>';
+      $("pro-games-retry").addEventListener("click", function () {
+        delete proRecentCache[info.name];
+        renderProGames(info, token, failedCount);
+      });
+      return;
+    }
+    if (!games.length) {
+      box2.innerHTML = head + '<p class="sub">최근 솔로랭크 기록을 찾지 못했어요. ' +
+        "다른 선수를 선택해 보세요.</p></section>";
+      return;
+    }
+    box2.innerHTML = head + '<div class="pro-game-list">' + games.map(function (g) {
+      return proGameCardHtml(g, { linkChampion: true });
+    }).join("") + "</div></section>";
+    bindProButtons(box2);
+  });
+}
 function renderGuideList() {
   if (guideSelection && guideSelection.mode !== "aram") { renderGuideDetail(); return; }
   $("guide-detail").classList.add("hidden");
+  $("guide-pro").classList.add("hidden");
   var el = $("guide-list");
   el.classList.remove("hidden");
   var chips = ["ALL"].concat(POSITION_ORDER).map(function (pos) {
@@ -1001,6 +1349,9 @@ function renderGuideList() {
   el.innerHTML =
     '<section><h1 class="page accent">챔피언 공략</h1>' +
     '<p class="sub" id="guide-caption">챔피언 통계를 불러오는 중…</p>' +
+    '<button type="button" class="pro-entry" id="guide-pro-entry"><span><b>프로 빌드</b>' +
+    '<span class="pro-entry-sub">LCK 프로 선수 최근 솔로랭크 아이템·룬 보기</span></span>' +
+    '<span aria-hidden="true">→</span></button>' +
     '<div class="toolbar">' + chips +
     '<span class="grow"><label class="sr-only" for="champion-search">챔피언 이름 검색</label>' +
     '<input class="field" id="champion-search" placeholder="챔피언 검색" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(guideSearch) + '"></span></div>' +
@@ -1017,6 +1368,9 @@ function renderGuideList() {
     '<div id="guide-rows" class="block"></div>';
   el.querySelectorAll("[data-pos]").forEach(function (b) {
     b.addEventListener("click", function () { guidePosition = b.getAttribute("data-pos"); renderGuideList(); });
+  });
+  $("guide-pro-entry").addEventListener("click", function () {
+    openProBuild(guidePosition !== "ALL" ? guidePosition : "MID");
   });
   $("guide-tier").addEventListener("change", function (e) {
     champTier = e.target.value;
@@ -1325,6 +1679,7 @@ function renderGuideDetail() {
   var isAram = sel.mode === "aram";
   var prefix = isAram ? "aram" : "guide";
   $(prefix + "-list").classList.add("hidden");
+  if (!isAram) $("guide-pro").classList.add("hidden");
   var el = $(prefix + "-detail");
   el.classList.remove("hidden");
   var entry = champEntry(sel.championId);
@@ -1338,7 +1693,8 @@ function renderGuideDetail() {
     '<div class="guide-head-meta"><div id="' + prefix + '-pos-chips" class="toolbar"></div>' +
     '<p class="sub small" id="' + prefix + '-detail-caption"></p></div></section>' +
     (isAram ? '<div id="aram-aug" class="block"></div>' : "") +
-    '<div id="' + prefix + '-body" class="block"><p class="sub" style="text-align:center;padding:32px 0">공략을 불러오는 중…</p></div>';
+    '<div id="' + prefix + '-body" class="block"><p class="sub" style="text-align:center;padding:32px 0">공략을 불러오는 중…</p></div>' +
+    (isAram ? "" : '<div id="guide-pro-build" class="block"></div>');
   $(prefix + "-back").addEventListener("click", function () {
     guideSelection = null;
     setHash(isAram ? "aram" : "guide");
@@ -1346,6 +1702,7 @@ function renderGuideDetail() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   if (isAram) renderAugmentRec(sel.championId);
+  else renderGuideProBuild(sel);
   loadChampionDetail(sel.championId, sel.position, sel.mode).then(function (cache) {
     if (!guideSelection || guideSelection.championId !== sel.championId || guideSelection.position !== sel.position || guideSelection.mode !== sel.mode) return;
     var detail = cache.detail;
@@ -1453,6 +1810,14 @@ function renderGuideDetail() {
       countersHtml + adHtml + buildStagesHtml(detail) + trendsHtml +
       (isAram ? '<div class="block">' + roleStatsHtml(detail) + "</div>" : "");
     $(prefix + "-body").innerHTML = html;
+    /* 프로 빌드 칸은 공략 본문(룬·스킬·아이템) 바로 아래로 옮겨요 */
+    if (!isAram) {
+      var proBox = $("guide-pro-build");
+      var mainEl = el.querySelector(".guide-main");
+      if (proBox && mainEl && mainEl.parentNode) {
+        mainEl.parentNode.insertBefore(proBox, mainEl.nextSibling);
+      }
+    }
     el.querySelectorAll("[data-rune-tab]").forEach(function (b) {
       b.addEventListener("click", function () {
         var idx = b.getAttribute("data-rune-tab");
@@ -4238,7 +4603,7 @@ $("multi-add-all").addEventListener("click", function () {
 /* 초기화 */
 (function init() {
   if (PATCH) {
-    $("source-line").textContent = "전적 데이터는 딥롤, 챔피언 통계는 OP.GG KR 솔로랭크 에메랄드+, 증바람 챔피언 통계는 OP.GG KR 칼바람 나락, 증강 추천·티어는 arammayhem.com·아수라픽 공개 메타 기준이며, 챔피언·아이템 이름은 패치 " + PATCH + " 기준입니다.";
+    $("source-line").textContent = "전적·프로 빌드 데이터는 딥롤, 챔피언 통계는 OP.GG KR 솔로랭크 에메랄드+, 증바람 챔피언 통계는 OP.GG KR 칼바람 나락, 증강 추천·티어는 arammayhem.com·아수라픽 공개 메타 기준이며, 챔피언·아이템 이름은 패치 " + PATCH + " 기준입니다.";
   }
   syncModeChips();
   renderTeam();
@@ -4276,6 +4641,8 @@ $("multi-add-all").addEventListener("click", function () {
     switchTab("team", true);
   } else if (parts[0] === "mayhem") {
     switchTab("aram", true);
+  } else if (parts[0] === "pro") {
+    openProBuild(parts[1], parts[2] ? decodeURIComponent(parts[2]) : null);
   } else if (["guide", "tier", "aram", "multi", "team"].indexOf(parts[0]) >= 0) {
     switchTab(parts[0], true);
   }

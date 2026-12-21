@@ -1219,4 +1219,52 @@
     .promo-dots .dot-row { gap: 3px; }
   }
 
+  /* 프로 빌드: 딥롤 프로 선수 최근 판 */
+  .pro-entry {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; margin-top: 14px; padding: 13px 16px; text-align: left;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+  }
+  .pro-entry:hover { border-color: #343B4D; background: var(--surface-2); }
+  .pro-entry b { font-size: 15px; font-weight: 900; color: var(--blue); }
+  .pro-entry-sub { display: block; margin-top: 2px; font-size: 12.5px; color: var(--dim); }
+  .pro-game-list { display: grid; gap: 10px; margin-top: 14px; }
+  @media (min-width: 900px) { .pro-game-list { grid-template-columns: 1fr 1fr; } }
+  .pro-game { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 13px 14px; min-width: 0; }
+  .pro-game-head { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .pro-champ-btn { padding: 0; border-radius: 6px; flex-shrink: 0; }
+  .pro-game-who { min-width: 0; }
+  .pro-game-title { margin: 0; font-size: 14.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pro-name-btn { padding: 0; font: inherit; font-weight: 900; color: var(--text); }
+  .pro-name-btn:hover { color: var(--blue); text-decoration: underline; }
+  .pro-game-meta { margin: 2px 0 0; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .pro-win { color: var(--blue); font-weight: 900; }
+  .pro-lose { color: var(--red); font-weight: 900; }
+  .pro-build-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 11px; }
+  .pro-items { display: flex; gap: 4px; }
+  .pro-empty-item { width: 30px; height: 30px; border-radius: 6px; background: rgba(255,255,255,.05); border: 1px solid var(--border); }
+  .pro-spells-runes { display: flex; gap: 4px; align-items: center; }
+  .pro-rune-names { margin: 9px 0 0; font-size: 12px; line-height: 1.55; color: var(--dim); word-break: keep-all; }
+  .pro-rune-tree { margin-top: 8px; border-top: 1px solid var(--line); }
+  .pro-rune-tree summary { cursor: pointer; font-weight: 800; font-size: 12.5px; color: var(--dim); padding: 8px 0 2px; min-height: 32px; }
+  .pro-rune-tree summary:hover { color: var(--text); }
+  .pro-rt-cols { gap: 8px 16px; margin-top: 8px; }
+  .pro-rt-cols .rt-col.secondary { padding-left: 16px; }
+  .pro-game .rt-row { gap: 9px; margin-top: 10px; }
+  .pro-game .rt-key { width: 38px; height: 38px; }
+  .pro-game .rt-minor { width: 30px; height: 30px; }
+  .pro-game .rt-shard { width: 22px; height: 22px; }
+  .pro-head-card { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .pro-head-card .pro-player { font-size: 19px; font-weight: 900; }
+  @media (max-width: 640px) {
+    .pro-entry { padding: 11px 13px; }
+    .pro-game { padding: 11px 12px; }
+    .pro-rt-cols { gap: 0 10px; }
+    .pro-rt-cols .rt-col.secondary { padding-left: 10px; }
+    .pro-game .rt-row { gap: 5px; margin-top: 8px; }
+    .pro-game .rt-key { width: clamp(28px, 8.4vw, 34px); height: clamp(28px, 8.4vw, 34px); }
+    .pro-game .rt-minor { width: clamp(28px, 7.6vw, 30px); height: clamp(28px, 7.6vw, 30px); }
+    .pro-game .rt-shard { width: 20px; height: 20px; }
+  }
+
   footer { border-top-color: var(--border); }
