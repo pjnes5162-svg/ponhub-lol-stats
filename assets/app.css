@@ -1587,3 +1587,23 @@
   .team-card.blue { border-top-color: #4C8DF6; }
   .versus-dots .blue i, #home-team-slots .blue i { background: #4C8DF6; }
   .brand-logo, .brand-logo img { width: 36px; height: 36px; }
+
+  /* 끌어 옮길 수 있는 의견 버튼 */
+  .fbw-fab { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 13px; border: 1px solid var(--blue); border-radius: 999px; background: #0E1A1C; color: #5EEAD4; font-size: 12.5px; font-weight: 800; cursor: grab; touch-action: none; user-select: none; }
+  .fbw-fab:active { cursor: grabbing; }
+  .fbw-panel { position: fixed; z-index: 61; width: 262px; max-width: calc(100vw - 16px); box-sizing: border-box; display: grid; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .fbw-panel[hidden] { display: none; }
+  .fbw-head { display: flex; justify-content: space-between; align-items: center; }
+  .fbw-head b { font-size: 14px; }
+  .fbw-close { width: 28px; height: 28px; font-size: 18px; color: var(--dim); }
+  .fbw-rate { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .fbw-rate label { position: relative; cursor: pointer; }
+  .fbw-rate input { position: absolute; opacity: 0; }
+  .fbw-rate span { display: grid; place-items: center; height: 36px; border: 1px solid var(--border); border-radius: 8px; font-weight: 800; }
+  .fbw-rate input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--ink-on-accent); }
+  .fbw-rate input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .fbw-ends { display: flex; justify-content: space-between; margin-top: -4px; font-size: 11px; color: var(--faint); }
+  .fbw-panel textarea { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 13px; resize: none; }
+  .fbw-send { min-height: 38px; border-radius: 8px; background: var(--blue); color: var(--ink-on-accent); font-weight: 800; }
+  .fbw-note { margin: 0; font-size: 11.5px; color: var(--faint); }
+  .fbw-note.bad { color: var(--red); }

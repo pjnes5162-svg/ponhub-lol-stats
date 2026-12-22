@@ -81,6 +81,7 @@ function shell({ url, title, desc, body, image = 'og-home.png', robots = '' }) {
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="/assets/app.css?v=${VERSION}">
 <script src="/assets/analytics.js?v=${VERSION}"></script>
+<script src="/assets/feedback.js?v=${VERSION}" defer></script>
 </head>
 <body data-tab="page">
 <header class="top">
@@ -161,6 +162,8 @@ const PAGES = [
 <p class="lead">내전지지는 회원가입 없이 이용할 수 있어요. 이름, 연락처 같은 개인정보를 직접 수집하지 않아요.</p>
 <h2>전적 검색</h2>
 <p>입력하신 소환사 닉네임은 전적을 불러오기 위해 공개 전적 데이터 서비스로 전송돼요. 내전 명단은 서버에 저장되지 않고 공유 링크 주소 안에만 담기므로, 링크를 받은 사람은 명단을 볼 수 있어요.</p>
+<h2>의견 보내기</h2>
+<p>의견 버튼으로 보낸 만족도와 의견은 운영자 메일로 전달되며 사이트를 고치는 데만 써요.</p>
 <h2>쿠키와 방문 측정</h2>
 <p>방문 통계를 위해 Google Analytics(GA4)를 사용해요. GA4는 쿠키를 이용해 방문 페이지, 체류 시간, 기기 종류 같은 통계를 수집해요. 페이지 주소와 제목을 보낼 때 검색한 닉네임과 내전 명단은 빼고 보내요. 브라우저 설정에서 쿠키를 차단하실 수 있어요. 광고가 게재될 경우 광고 사업자의 쿠키가 사용될 수 있으며, 그때 이 방침을 업데이트해요.</p>
 <h2>문의</h2>
