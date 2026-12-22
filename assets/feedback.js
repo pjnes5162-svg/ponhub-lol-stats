@@ -33,15 +33,27 @@
   }
   function clamp(v, max) { return Math.max(8, Math.min(v, Math.max(8, max - 8))); }
   function vw() { return document.documentElement.clientWidth; }
-  var pos = null; // null이면 CSS의 오른쪽 아래 자리
+  var pos = null; // 끌어 옮긴 자리. null이면 처음 자리
+  // 처음 자리: 검색창 오른쪽. 검색창이 없거나 옆이 좁으면 상단바의 패치 표시 왼쪽
+  function home() {
+    var w = fab.offsetWidth, h = fab.offsetHeight;
+    var bar = document.querySelector(".search-bar");
+    var r = bar && bar.getBoundingClientRect();
+    if (r && r.width && r.right + 8 + w <= vw() - 8) return { x: r.right + 8, y: r.top + scrollY + (r.height - h) / 2 };
+    var badge = document.querySelector(".patch-badge");
+    var b = badge && badge.getBoundingClientRect();
+    if (b && b.width) return { x: b.left - 8 - w, y: b.top + (b.height - h) / 2 };
+    return { x: vw() - w - 14, y: 13 };
+  }
   function place() {
     if (pos) {
       pos.x = clamp(pos.x, vw() - fab.offsetWidth);
       pos.y = clamp(pos.y, innerHeight - fab.offsetHeight);
-      fab.style.left = pos.x + "px";
-      fab.style.top = pos.y + "px";
-      fab.style.right = fab.style.bottom = "auto";
     }
+    var at = pos || home();
+    fab.style.left = at.x + "px";
+    fab.style.top = at.y + "px";
+    fab.style.right = fab.style.bottom = "auto";
     if (panel.hidden) return;
     var b = fab.getBoundingClientRect();
     var top = b.top - panel.offsetHeight - 8;
@@ -87,6 +99,9 @@
     if (e.key === "Escape" && !panel.hidden) { open(false); fab.focus(); }
   });
   addEventListener("resize", place);
+  addEventListener("load", place);
+  // 탭이 바뀌면 검색창이 사라지거나 나타나요
+  new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["data-tab"] });
   panel.addEventListener("input", function () { say("이름·연락처는 적지 마세요."); });
   panel.addEventListener("submit", function (e) {
     e.preventDefault();
