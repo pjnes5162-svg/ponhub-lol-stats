@@ -1402,3 +1402,159 @@
   .rank-num.tc3, .ht-rank.tc3 { color: #3FCB7A; font-weight: 900; }
   .rank-num.tc4, .ht-rank.tc4 { color: #6EA4FF; font-weight: 900; }
   .rank-num.tc5, .ht-rank.tc5 { color: #8B93A7; }
+
+  /* ===== 라인별 티어표: 밑줄 탭 + 티어 구간 + 왼쪽 색 띠 ===== */
+  .lt-panel { padding: 0 0 4px; overflow: hidden; }
+  .lt-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 16px 16px 0; }
+  .lt-caption { margin: 0; font-size: 12px; color: var(--faint); }
+  .lt-bar { display: flex; flex-wrap: wrap; align-items: flex-end; border-bottom: 1px solid var(--border); }
+  .lt-bar .lt-tabs { border-bottom: none; }
+  .lt-select { margin: 8px 12px 6px; }
+  .lt-select select { width: auto; min-height: 36px; padding: 4px 10px; border-radius: 999px; font-weight: 700; }
+  .lt-tabs { display: flex; flex-wrap: wrap; flex: 1 1 auto; gap: 0 4px; margin-top: 6px; padding: 0 8px; border-bottom: 1px solid var(--border); }
+  .lt-tab { padding: 0 12px; min-height: 42px; font-size: 14px; font-weight: 700; color: var(--dim); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .lt-tab:hover { color: var(--text); }
+  .lt-tab[data-on="true"] { color: var(--text); font-weight: 900; border-bottom-color: var(--blue); }
+  .lt-tab.lt-aram { margin-left: auto; }
+  .lt-head, .lt-row { display: grid; align-items: center; gap: 0 8px; padding: 0 16px 0 12px; grid-template-columns: 52px minmax(0,1fr) 76px 64px 64px 48px 68px; }
+  .lt-head { min-height: 38px; font-size: 12px; font-weight: 600; color: var(--faint); }
+  .lt-head > :nth-child(n+3) { justify-content: flex-end; }
+  .lt-th { display: flex; align-items: center; gap: 3px; height: 38px; padding: 0; font-size: 12px; font-weight: 600; color: var(--faint); }
+  .lt-th i { font-style: normal; font-size: 10px; }
+  .lt-th[data-on="true"] { color: var(--blue); font-weight: 800; }
+  .lt-c { justify-content: center; }
+  .lt-group { display: flex; align-items: baseline; gap: 8px; padding: 14px 16px 6px; font-size: 12px; color: var(--faint); }
+  .lt-group b { font-size: 15px; font-weight: 900; }
+  .lt-row { --tier: #4B5263; width: 100%; min-height: 58px; text-align: left; font-size: 14px; box-shadow: inset 3px 0 0 var(--tier); border-bottom: 1px solid var(--line); }
+  .lt-row:hover { background: var(--surface-2); }
+  .lt-row.tc0 { --tier: #8A4FE0; } .lt-row.tc1 { --tier: #D93A40; } .lt-row.tc2 { --tier: #C96400; }
+  .lt-row.tc3 { --tier: #1E8A50; } .lt-row.tc4 { --tier: #3B6FD0; }
+  .lt-group.tc0 b { color: #B48CF5; } .lt-group.tc1 b { color: #FF6369; } .lt-group.tc2 b { color: #FF9F3D; }
+  .lt-group.tc3 b { color: #3FCB7A; } .lt-group.tc4 b { color: #6EA4FF; } .lt-group.tc5 b { color: var(--dim); }
+  .lt-rank { display: flex; flex-direction: column; align-items: center; line-height: 1.25; }
+  .lt-rank b { font-size: 16px; font-weight: 900; }
+  .tc0 .lt-rank b { color: #B48CF5; } .tc1 .lt-rank b { color: #FF6369; } .tc2 .lt-rank b { color: #FF9F3D; }
+  .tc3 .lt-rank b { color: #3FCB7A; } .tc4 .lt-rank b { color: #6EA4FF; }
+  .lt-diff { font-size: 10.5px; font-weight: 700; color: var(--faint); }
+  .lt-diff.up { color: #3FCB7A; }
+  .lt-diff.down { color: #FF6369; }
+  .lt-champ { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .lt-champ > span:last-child { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .lt-champ b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lt-champ small { font-size: 11.5px; color: var(--faint); }
+  .lt-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); }
+  .lt-win { color: var(--text); font-weight: 800; }
+  .lt-win i { display: block; width: 56px; height: 3px; margin: 4px 0 0 auto; border-radius: 2px; background: var(--border); }
+  .lt-win u { display: block; height: 100%; border-radius: 2px; background: var(--blue); }
+  .lt-play { font-size: 12.5px; color: var(--faint); }
+  @media (max-width: 700px) {
+    .lt-head, .lt-row { grid-template-columns: 40px minmax(0,1fr) 62px 54px; padding: 0 10px 0 8px; }
+    .lt-head .lt-wide, .lt-row .lt-wide { display: none; }
+    .lt-tabs { padding: 0 2px; gap: 0; }
+    .lt-tab { padding: 0 8px; font-size: 13px; }
+    .lt-win i { width: 44px; }
+  }
+  .lt-icon { position: relative; display: inline-flex; flex-shrink: 0; }
+  .lt-icon em { position: absolute; left: -4px; top: -4px; min-width: 13px; height: 13px; padding: 0 1px; border-radius: 4px; border: 1px solid var(--surface); box-sizing: content-box; font-style: normal; font-size: 9px; font-weight: 800; line-height: 13px; text-align: center; color: #fff; background: var(--tier); }
+  /* 증바람 순위표: 중간 폭에서 티어 칸이 다음 줄로 밀리지 않게 */
+  @media (min-width: 640px) and (max-width: 759px) { .rank-head, .rank-row { grid-template-columns: 56px minmax(0,1fr) 62px 62px 62px 48px 48px; } }
+
+  /* ===== 상세 공략 요약판 ===== */
+  body:is([data-tab="guide"]) .content-col:has(#guide-detail:not(.hidden)) { max-width: 1040px; }
+  .gb-face { align-self: flex-start; }
+  .gb-face em { position: absolute; left: -6px; top: -6px; min-width: 22px; height: 22px; padding: 0 3px; border-radius: 6px; border: 2px solid var(--surface); font-style: normal; font-size: 12px; font-weight: 900; line-height: 22px; text-align: center; color: #fff; background: #4B5263; }
+  .gb-face.t0 em { background: #8A4FE0; } .gb-face.t1 em { background: #D93A40; } .gb-face.t2 em { background: #C96400; }
+  .gb-face.t3 em { background: #1E8A50; } .gb-face.t4 em { background: #3B6FD0; }
+  /* 색: 먹색 바탕 + 청록 강조 */
+  .gx-head { padding: 0 14px; }
+  .gx-head .guide-head-main { align-items: flex-end; flex-wrap: nowrap; }
+  .gx-head .guide-head-meta { margin: 6px 0 0; }
+  .gx-head .guide-head-meta .toolbar { display: none; }
+  .gx-head .gb-face { align-self: flex-end; border-radius: 10px; box-shadow: 0 0 0 2px #2DD4BF; }
+  .gx-tabs { display: flex; gap: 6px; margin-top: 10px; }
+  .gx-tabs button { padding: 0 16px; min-height: 36px; border: 1px solid var(--border); border-bottom: none; border-radius: 9px 9px 0 0; font-size: 13.5px; font-weight: 800; color: var(--dim); }
+  .gx-tabs button[aria-current] { background: #152422; border-color: #2DD4BF; color: #5EEAD4; }
+  .gx-head + #guide-body { margin-top: 8px; }
+  .gb { display: grid; grid-template-columns: 250px 190px minmax(0,1fr); grid-template-areas: "top top top" "runes core skill" "runes set set"; background: #131C1D; border: 1px solid #23393A; border-top: 2px solid #2DD4BF; }
+  .gb.solo { grid-template-columns: 190px minmax(0,1fr); grid-template-areas: "top top" "core skill" "set set"; }
+  .gb > div { min-width: 0; }
+  .gb-top { grid-area: top; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 18px; padding: 12px 14px; border-bottom: 1px solid #23393A; }
+  .gx-lines { display: flex; gap: 4px; }
+  .gx-lines button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 8px; color: var(--faint); }
+  .gx-lines button span { font-size: 12px; font-weight: 700; }
+  .gx-lines button b { font-size: 14px; }
+  .gx-lines button[data-on="true"] { background: #1B3130; color: #5EEAD4; }
+  .gx-nums { display: flex; gap: 16px; }
+  .gx-cell { text-align: center; }
+  .gx-cell h3 { margin: 0 0 3px; font-size: 12px; font-weight: 800; color: #5EEAD4; }
+  .gx-cell b { display: block; font-size: 15px; font-weight: 800; }
+  .gx-cell .gx-big { font-size: 17px; }
+  .gx-cell span { display: block; font-size: 11.5px; color: var(--faint); }
+  .gx-hard { display: flex; gap: 5px; }
+  .gx-hard button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; }
+  .gx-hard small { font-size: 10.5px; color: var(--dim); }
+  .gb-runes { grid-area: runes; border-right: 1px solid #23393A; }
+  .gb-core { grid-area: core; padding: 12px 8px; }
+  .gb-skill { grid-area: skill; }
+  .gb-set { grid-area: set; display: flex; border-top: 1px solid #23393A; }
+  .gb .panel { background: none; border: none; border-radius: 0; box-shadow: none; }
+  .gb .panel.pad { padding: 12px 10px; }
+  .gb-runes .guide-panel-head h2, .gb-runes .rt-names, .gb-runes .rt-path-kind, .gb-runes .rt-rank, .gb-skill h2, .gb .skill-mastery, .gb .skill-grid .sk-lv, .gb .skill-grid > span:first-child { display: none; }
+  .gb-runes .rt-card { display: flex; flex-direction: column; }
+  .gb-runes .rt-head { order: 2; justify-content: center; margin-top: 12px; }
+  .gb-runes .rt-cols { margin-top: 8px; gap: 0 8px; }
+  .gb-runes .rt-col.secondary { padding-left: 8px; }
+  .gb-runes .rt-row { gap: 3px; }
+  .gb-runes .rt-key { width: 26px; height: 26px; }
+  .gb-runes .rt-minor { width: 25px; height: 25px; }
+  .gb-runes .rt-shard { width: 17px; height: 17px; }
+  .gb-runes .rt-rune.on { border-color: #2DD4BF; }
+  .gb-runes .rune-tab { padding: 4px 8px; min-height: 30px; font-size: 12px; }
+  .gb-runes .rune-tab[aria-selected="true"] { background: #14897A; border-color: #14897A; color: #fff; }
+  .gb-steps { display: grid; gap: 12px; }
+  .gb-step { display: flex; align-items: flex-start; justify-content: center; gap: 4px; }
+  .gb-step h3 { flex-shrink: 0; width: 34px; margin: 10px 0 0; font-size: 11.5px; color: var(--faint); }
+  .gb-step > i { margin-top: 12px; font-style: normal; font-size: 8.5px; color: var(--faint); }
+  .gb-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .gb-item small { font-size: 10px; color: var(--dim); }
+  .gb .skill-grid { gap: 2px; margin-top: 0; }
+  .gb .skill-grid .sk-key { color: #5EEAD4; }
+  .gb .skill-grid .sk-cell { height: 25px; }
+  .gb .skill-grid .sk-cell.on { background: #2DD4BF; border-color: #2DD4BF; color: #06201C; }
+  .gb .skill-grid .sk-cell.ult.on { background: #F59E6C; border-color: #F59E6C; color: #2A1206; }
+  .gb-quick { display: flex; flex-wrap: wrap; flex: 1; }
+  .gb-box { flex: 1 1 118px; padding: 10px 10px 12px; }
+  .gb-box h3 { margin: 0 0 7px; font-size: 12px; color: #5EEAD4; }
+  .gb-box small { display: block; margin-top: 5px; font-size: 10px; color: var(--faint); }
+  .gb-icons { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+  .gb-icons i { font-style: normal; color: var(--faint); }
+  .gb-key { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: #1B3130; color: #5EEAD4; font-weight: 900; }
+  details.alt-builds.panel summary { padding: 0; min-height: 28px; }
+  /* 창이 좁아도 세 칸 배치를 유지하고 크기만 줄여요 */
+  @media (max-width: 899px) {
+    .gb { grid-template-columns: 200px 158px minmax(0,1fr); }
+    .gb.solo { grid-template-columns: 158px minmax(0,1fr); }
+    .gb .panel.pad { padding: 10px 6px; }
+    .gb-core { padding: 10px 2px; }
+    .gb-runes .rt-key, .gb-runes .rt-minor { width: 20px; height: 20px; }
+    .gb-runes .rt-shard { width: 15px; height: 15px; }
+    .gb-runes .rt-cols { gap: 0 3px; }
+    .gb-runes .rt-col.secondary { padding-left: 4px; }
+    .gb-runes .rt-row { gap: 2px; }
+    .gb-runes .rt-path { font-size: 12px; gap: 3px; }
+    .gb-runes .rt-head { font-size: 11px; }
+    .gb .gb-item .icon { width: 28px !important; height: 28px !important; }
+    .gb-step h3 { width: 28px; font-size: 10.5px; }
+    .gb .skill-grid { grid-template-columns: 14px repeat(18, minmax(0,1fr)); gap: 1px; }
+    .gb .skill-grid .sk-cell { height: 20px; font-size: 8.5px; border-radius: 2px; }
+  }
+  @media (max-width: 699px) {
+    .gb, .gb.solo { grid-template-columns: minmax(0,1fr); grid-template-areas: "top" "runes" "core" "skill" "set"; }
+    .gb.solo { grid-template-areas: "top" "core" "skill" "set"; }
+    .gb-runes { border-right: none; border-bottom: 1px solid #23393A; }
+    .gb-runes .rt-key, .gb-runes .rt-minor { width: 28px; height: 28px; }
+    .gb-runes .rt-row { gap: 4px; }
+    .gb-top { justify-content: center; }
+    .gb .gb-item .icon { width: 34px !important; height: 34px !important; }
+  }
+  .gb-runes .rt-head .green { color: #5EEAD4; }
