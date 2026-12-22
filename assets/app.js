@@ -332,7 +332,7 @@ function updateTitle(h) {
   try {
     if (p[0] === "guide" && p[1]) t = champName(p[1]) + " " + (POSITION_LABEL[p[2]] || "") + " 룬·아이템 공략 | 내전지지";
     else if (p[0] === "aram" && p[1]) t = champName(p[1]) + " 증바람 증강 추천 | 내전지지";
-    else if (p[0] === "summoner" && p[2]) t = decodeURIComponent(p[2]) + (p[3] ? "#" + decodeURIComponent(p[3]) : "") + " 전적 | 내전지지";
+    else if (p[0] === "summoner" && p[2]) t = "소환사 전적 | 내전지지"; /* 제목은 방문 측정에 전송돼서 닉네임을 넣지 않아요 */
   } catch (e) { /* 이름을 못 읽으면 탭 제목을 써요 */ }
   document.title = t;
 }
@@ -2901,6 +2901,10 @@ function renderProfile(p, opts) {
   placeProfileExtra();
   $("home-ranking").classList.add("hidden");
   $("home-dashboard").classList.add("hidden");
+  /* 외부 전적 주소에는 닉네임이 들어 있어요. 링크는 그대로 열되 방문 측정의 외부 클릭 기록에는 안 잡히게 해요 */
+  document.querySelectorAll('.profile-actions a').forEach(function (a) {
+    ["click", "auxclick"].forEach(function (type) { a.addEventListener(type, function (e) { e.stopPropagation(); }); });
+  });
   $("add-to-team").addEventListener("click", function () { addProfileToTeam(p); });
   $("profile-refresh").addEventListener("click", function () { refreshProfile(p); });
   $("profile-copy").addEventListener("click", function () {

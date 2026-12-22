@@ -1,6 +1,6 @@
 /* 방문 측정(GA4). 모든 페이지가 이 파일 하나를 써요. 측정 ID를 바꿀 때는 아래 한 곳만 고치면 돼요.
-   검색한 닉네임과 내전 명단은 주소의 # 뒤와 페이지 제목에 들어가요. 구글로 보내지 않도록
-   주소는 # 앞까지만, 제목은 처음 열린 페이지 제목으로 고정해서 보내요. */
+   검색한 닉네임과 내전 명단은 주소의 # 뒤에만 있어요. 구글로 보내지 않도록 주소는 # 앞까지만 보내고,
+   페이지 제목(app.js의 updateTitle)에도 닉네임을 넣지 않아요. */
 window.GA_MEASUREMENT_ID = "G-XYN7MW44X1";
 window.dataLayer = window.dataLayer || [];
 window.gtag = function () { window.dataLayer.push(arguments); };
