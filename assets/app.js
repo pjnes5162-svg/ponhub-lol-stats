@@ -2219,6 +2219,14 @@ function searchSummoner(name, tag, region, opts) {
     });
   });
 }
+/* 외부 전적 주소에는 닉네임이 들어 있어요. 링크는 그대로 열되 방문 측정의 외부 클릭 기록에는 안 잡히게 해요 */
+["search-status", "search-result"].forEach(function (id) {
+  ["click", "auxclick"].forEach(function (type) {
+    $(id).addEventListener(type, function (e) {
+      if (e.target.closest && e.target.closest('a[target="_blank"]')) e.stopPropagation();
+    });
+  });
+});
 function externalLinks(p) {
   var slug = encodeURIComponent(p.gameName) + "-" + encodeURIComponent(p.tagLine);
   var links = [
@@ -2901,10 +2909,6 @@ function renderProfile(p, opts) {
   placeProfileExtra();
   $("home-ranking").classList.add("hidden");
   $("home-dashboard").classList.add("hidden");
-  /* 외부 전적 주소에는 닉네임이 들어 있어요. 링크는 그대로 열되 방문 측정의 외부 클릭 기록에는 안 잡히게 해요 */
-  document.querySelectorAll('.profile-actions a').forEach(function (a) {
-    ["click", "auxclick"].forEach(function (type) { a.addEventListener(type, function (e) { e.stopPropagation(); }); });
-  });
   $("add-to-team").addEventListener("click", function () { addProfileToTeam(p); });
   $("profile-refresh").addEventListener("click", function () { refreshProfile(p); });
   $("profile-copy").addEventListener("click", function () {
