@@ -2691,7 +2691,7 @@ function teamDetailHtml(match, side) {
     return acc;
   }, { kills: 0, deaths: 0, assists: 0, gold: 0, dmg: 0 });
   var title = side === "BLUE" ? "블루팀" : "레드팀";
-  var color = side === "BLUE" ? "var(--blue)" : "var(--red)";
+  var color = side === "BLUE" ? "#4C8DF6" : "var(--red)";
   return '<div class="team-detail"><div class="team-detail-head"><h4 style="color:' + color + '">' +
     title + " " + (basic.is_remake ? "다시하기" : (win ? "승리" : "패배")) + "</h4>" +
     '<span class="small dim">' + totals.kills + " / " + totals.deaths + " / " + totals.assists +

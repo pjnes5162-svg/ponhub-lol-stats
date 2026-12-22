@@ -63,7 +63,7 @@ function shell({ url, title, desc, body, image = 'og-home.png', robots = '' }) {
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0F1117" />
+<meta name="theme-color" content="#0E1A1C" />
 <title>${esc(title)} | 내전지지</title>
 <meta name="description" content="${esc(desc)}" />${robots}
 <meta property="og:type" content="website" />
@@ -75,6 +75,7 @@ function shell({ url, title, desc, body, image = 'og-home.png', robots = '' }) {
 <meta property="og:image" content="${SITE}/assets/img/${image}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="${SITE}${url}" />
+<link rel="icon" type="image/svg+xml" href="/assets/img/mark.svg" />
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png" />
 <link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
@@ -84,7 +85,7 @@ function shell({ url, title, desc, body, image = 'og-home.png', robots = '' }) {
 <body data-tab="page">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="/" aria-label="내전지지 홈"><span class="brand-logo"><img src="/assets/img/logo.png" alt="" width="64" height="27" /></span><span class="brand-name">내전지지</span></a>
+    <a class="brand" href="/" aria-label="내전지지 홈"><span class="brand-logo"><img src="/assets/img/mark.svg" alt="" width="30" height="30" /></span><span class="brand-name">내전지지<small>NJ.GG</small></span></a>
     <nav class="tabs" aria-label="주요 메뉴">
 ${NAV.map(([href, label]) => `      <a href="${href}">${label}</a>`).join('\n')}
     </nav>
