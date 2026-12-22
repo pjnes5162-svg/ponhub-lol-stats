@@ -607,6 +607,11 @@
   .cand-list { display: grid; gap: 6px; margin-top: 10px; }
   .cand-list button { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; min-height: 48px; font-size: 14px; }
   .cand-list button:hover { border-color: var(--orange); background: var(--orange-soft); }
+  .autocomplete .ac-who, .cand-list .ac-who { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .autocomplete .ac-tier, .cand-list .ac-tier { flex-shrink: 0; font-size: 13px; white-space: nowrap; }
+  .autocomplete .ac-add, .cand-list .ac-add { flex-shrink: 0; color: var(--blue); border: 1px solid var(--blue); border-radius: 999px; padding: 2px 9px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .autocomplete .ac-state { padding: 12px 14px; font-size: 13.5px; color: var(--dim); line-height: 1.55; word-break: keep-all; }
+  .autocomplete .ac-state[data-dismiss="true"] { cursor: pointer; }
   .roster { list-style: none; margin: 6px 0 0; padding: 0; }
   .roster > li { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .roster > li:last-child { border-bottom: none; }

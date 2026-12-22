@@ -2862,9 +2862,10 @@ function candidateLabelHtml(s) {
   return avatarHtml({ gameName: s.riot_id_name, profileIcon: s.profile_id },
       TIER_COLOR[tier] || "var(--border)",
       "width:34px;height:34px;font-size:15px;border-radius:9px;border-width:1px;box-shadow:none") +
-    '<span class="bold">' + esc(s.riot_id_name) + '</span><span class="dim">#' + esc(s.riot_id_tag_line) + "</span>" +
-    (s.tier ? '<b style="margin-left:auto;color:' + (TIER_COLOR[tier] || "var(--dim)") + '">' +
-      esc(tierText(tier, num(s.division))) + "</b>" : "");
+    '<span class="ac-who"><span class="bold">' + esc(s.riot_id_name) +
+    '</span><span class="dim">#' + esc(s.riot_id_tag_line) + "</span></span>" +
+    '<b class="ac-tier" style="color:' + (TIER_COLOR[tier] || "var(--dim)") + '">' +
+    esc(tierText(tier, num(s.division))) + "</b>";
 }
 /* 이름만 검색: 같은 이름 소환사 목록 (아이콘·티어/LP·승률·게임 수) */
 function fetchCandidateDetail(s, region) {
@@ -3485,7 +3486,7 @@ function participantSummary(p) {
   return parts.join(" · ");
 }
 function notFoundError(name) {
-  var err = new Error("전적검색에 안 나오는 닉네임이라 등록할 수 없어요. 본인 롤 닉네임#태그를 정확히 넣어 주세요: " + name);
+  var err = new Error("전적검색에서 ‘" + name + "’ 프로필을 못 찾아서 등록할 수 없어요. 닉네임 철자를 확인하거나, 이름만 입력해서 뜨는 프로필 후보에서 본인 프로필을 골라 주세요");
   err.notFound = true;
   return err;
 }
@@ -3514,12 +3515,12 @@ function resolveTeamProfile(raw, region) {
         });
     }
     if (exact.length > 1) {
-      var amb = new Error("같은 닉네임이 " + exact.length + "명 있어요. 본인 계정을 골라 주세요");
+      var amb = new Error("같은 닉네임 프로필이 " + exact.length + "개 있어요. 아래에서 본인 프로필을 눌러 추가해 주세요");
       amb.ambiguous = true; amb.candidates = exact;
       throw amb;
     }
     var nf = notFoundError(name);
-    nf.candidates = list.slice(0, 5);
+    nf.candidates = list.slice(0, 8);
     throw nf;
   }, function () {
     /* 후보 조회가 막히면 기본 태그로 한 번만 확인해봐 */
@@ -3535,7 +3536,7 @@ function syncTeamBusyUI() {
   if (submit) {
     submit.disabled = teamBusy;
     submit.textContent = teamBusy ? "전적 확인 중…"
-      : (editingId != null ? "다시 확인해서 저장" : "전적 확인하고 추가");
+      : (editingId != null ? "다시 확인해서 저장" : "프로필 찾아 추가");
   }
   if (bulk) {
     bulk.disabled = teamBusy;
@@ -3573,7 +3574,7 @@ function verifyTeamRoster(mode, opts) {
         confirmed++;
       } else if (r.err && (r.err.notFound || r.err.ambiguous)) {
         rosters[mode] = rosters[mode].filter(function (p) { return p.id !== r.item.id; });
-        rejected.push(r.item.raw + (r.err.ambiguous ? " (동명이인이라 #태그 필요)" : ""));
+        rejected.push(r.item.raw + (r.err.ambiguous ? " (같은 이름이 여럿이라 프로필 후보에서 골라야 해요)" : ""));
         if (editingId === r.item.id) resetParticipantForm();
       } else {
         entry.verified = false;
@@ -3772,9 +3773,84 @@ document.querySelectorAll("[data-mode]").forEach(function (b) {
     renderTeam();
   });
 });
+/* 닉네임만 입력해도 프로필 후보(아이콘·티어·#태그)가 뜨고, 누르면 바로 추가돼요 */
+var teamAcTimer = null, teamAcSeq = 0, teamAcList = [], teamAcIndex = -1;
 function hideTeamAutocomplete() {
+  teamAcSeq++;
+  teamAcList = []; teamAcIndex = -1;
+  clearTimeout(teamAcTimer);
   var box = $("p-autocomplete");
   if (box) { box.classList.add("hidden"); box.innerHTML = ""; }
+  var input = $("p-name");
+  if (input) input.setAttribute("aria-expanded", "false");
+}
+function showTeamAcState(msg, dismissible) {
+  teamAcList = []; teamAcIndex = -1;
+  var box = $("p-autocomplete");
+  box.innerHTML = '<div class="ac-state" role="status"' +
+    (dismissible ? ' data-dismiss="true" title="눌러서 닫기"' : "") + ">" +
+    esc(msg) + (dismissible ? " 눌러서 닫을 수 있어요." : "") + "</div>";
+  box.classList.remove("hidden");
+  $("p-name").setAttribute("aria-expanded", "true");
+  if (dismissible) {
+    box.querySelector("[data-dismiss]").addEventListener("click", hideTeamAutocomplete);
+  }
+}
+function pickTeamCandidate(s) {
+  if (!s || teamBusy) return;
+  $("p-name").value = s.riot_id_name + "#" + s.riot_id_tag_line;
+  hideTeamAutocomplete();
+  submitParticipant();
+}
+function renderTeamAutocomplete(list, q) {
+  /* 입력한 닉네임과 똑같은 프로필을 먼저 보여줘요 */
+  var exact = list.filter(function (s) { return normName(s.riot_id_name) === normName(q); });
+  var rest = list.filter(function (s) { return normName(s.riot_id_name) !== normName(q); });
+  teamAcList = exact.concat(rest).slice(0, 8);
+  teamAcIndex = -1;
+  if (!teamAcList.length) {
+    showTeamAcState("‘" + q + "’ 프로필 후보가 없어요. 닉네임 철자를 확인해 주세요. 전적검색에 안 나오는 이름은 등록할 수 없어요.", true);
+    return;
+  }
+  var box = $("p-autocomplete");
+  box.innerHTML = '<div class="ac-state" style="padding-bottom:2px">본인 프로필을 눌러 추가해 주세요 · #태그는 안 쳐도 돼요</div>' +
+    teamAcList.map(function (s, i) {
+      return '<button type="button" role="option" aria-selected="false" data-team-ac="' + i +
+        '" aria-label="' + esc(s.riot_id_name) + "#" + esc(s.riot_id_tag_line) + ' 프로필 추가">' +
+        candidateLabelHtml(s) +
+        '<span class="ac-add">' + (editingId != null ? "이걸로 수정" : "추가") + "</span></button>";
+    }).join("");
+  box.classList.remove("hidden");
+  $("p-name").setAttribute("aria-expanded", "true");
+  box.querySelectorAll("[data-team-ac]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      pickTeamCandidate(teamAcList[Number(b.getAttribute("data-team-ac"))]);
+    });
+  });
+}
+function queueTeamAutocomplete() {
+  var input = $("p-name");
+  var raw = input.value;
+  var q = raw.trim().split("#")[0].trim();
+  clearTimeout(teamAcTimer);
+  if (!q || raw.indexOf("#") >= 0) { hideTeamAutocomplete(); return; }
+  if (q.length < 2) {
+    teamAcSeq++;
+    showTeamAcState("두 글자 이상 입력하시면 프로필 후보가 떠요. #태그는 안 쳐도 돼요.");
+    return;
+  }
+  var seq = ++teamAcSeq;
+  showTeamAcState("‘" + q + "’ 프로필 후보 찾는 중…");
+  teamAcTimer = setTimeout(function () {
+    fetchCandidates(q, teamRegion()).then(function (list) {
+      if (seq !== teamAcSeq) return;
+      if ($("p-name").value.trim().split("#")[0].trim() !== q) return;
+      renderTeamAutocomplete(list, q);
+    }, function () {
+      if (seq !== teamAcSeq) return;
+      showTeamAcState("프로필 후보를 못 불러왔어요. 이름만 입력하고 ‘프로필 찾아 추가’를 눌러도 확인할 수 있어요.", true);
+    });
+  }, 250);
 }
 function resetParticipantForm() {
   editingId = null;
@@ -3788,36 +3864,30 @@ function resetParticipantForm() {
 }
 $("p-cancel").addEventListener("click", resetParticipantForm);
 
-/* 닉네임 입력 자동완성: 실제 계정 후보만 보여줘 */
-var teamAcTimer = null, teamAcSeq = 0;
-$("p-name").addEventListener("input", function (e) {
-  var q = e.target.value.trim().split("#")[0].trim();
-  clearTimeout(teamAcTimer);
-  if (q.length < 2 || e.target.value.indexOf("#") >= 0) { hideTeamAutocomplete(); return; }
-  teamAcTimer = setTimeout(function () {
-    var seq = ++teamAcSeq;
-    fetchCandidates(q, teamRegion()).then(function (list) {
-      if (seq !== teamAcSeq) return;
-      var box = $("p-autocomplete");
-      if (!list.length) { hideTeamAutocomplete(); return; }
-      box.innerHTML = list.slice(0, 7).map(function (s, i) {
-        return '<button type="button" role="option" data-team-ac="' + i + '">' +
-          candidateLabelHtml(s) + "</button>";
-      }).join("");
-      box.classList.remove("hidden");
-      box.querySelectorAll("[data-team-ac]").forEach(function (b) {
-        b.addEventListener("click", function () {
-          var s = list[Number(b.getAttribute("data-team-ac"))];
-          $("p-name").value = s.riot_id_name + "#" + s.riot_id_tag_line;
-          hideTeamAutocomplete();
-          $("p-name").focus();
-        });
-      });
-    }, function () { if (seq === teamAcSeq) hideTeamAutocomplete(); });
-  }, 250);
+/* 닉네임 입력 자동완성: 실제 계정 프로필 후보만 보여주고, 누르면 바로 추가해요 */
+$("p-name").addEventListener("input", queueTeamAutocomplete);
+$("p-name").addEventListener("focus", function () {
+  if (this.value.trim() && this.value.indexOf("#") < 0) queueTeamAutocomplete();
 });
 $("p-name").addEventListener("keydown", function (e) {
-  if (e.key === "Escape") hideTeamAutocomplete();
+  if (e.key === "Escape") { hideTeamAutocomplete(); return; }
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && teamAcList.length) {
+    e.preventDefault();
+    var dir = e.key === "ArrowDown" ? 1 : -1;
+    teamAcIndex = (teamAcIndex + dir + teamAcList.length) % teamAcList.length;
+    $("p-autocomplete").querySelectorAll("[data-team-ac]").forEach(function (b, i) {
+      b.setAttribute("data-active", i === teamAcIndex ? "true" : "false");
+      b.setAttribute("aria-selected", i === teamAcIndex ? "true" : "false");
+    });
+    return;
+  }
+  if (e.key === "Enter" && teamAcIndex >= 0 && teamAcList[teamAcIndex]) {
+    e.preventDefault();
+    pickTeamCandidate(teamAcList[teamAcIndex]);
+  }
+});
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".nick-wrap")) hideTeamAutocomplete();
 });
 
 /* 동명이인·비슷한 이름 후보를 눌러서 본인 계정으로 다시 확인 */
@@ -3826,7 +3896,10 @@ function renderTeamCandidates(candidates, heading) {
   if (!candidates || !candidates.length) { wrap.innerHTML = ""; return; }
   wrap.innerHTML = '<p class="small bold dim" style="margin:12px 0 0">' + esc(heading) + "</p>" +
     '<div class="cand-list">' + candidates.map(function (s, i) {
-      return '<button type="button" data-team-cand="' + i + '">' + candidateLabelHtml(s) + "</button>";
+      return '<button type="button" data-team-cand="' + i + '" aria-label="' +
+        esc(s.riot_id_name) + "#" + esc(s.riot_id_tag_line) + ' 프로필 추가">' +
+        candidateLabelHtml(s) +
+        '<span class="ac-add">' + (editingId != null ? "이걸로 수정" : "추가") + "</span></button>";
     }).join("") + "</div>";
   wrap.querySelectorAll("[data-team-cand]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -3881,11 +3954,11 @@ function submitParticipant() {
     syncTeamBusyUI();
     if (e && e.ambiguous) {
       fail(e.message);
-      renderTeamCandidates(e.candidates, "본인 계정을 골라 주세요. 고른 계정만 전적 확인해서 등록돼요");
+      renderTeamCandidates(e.candidates, "본인 프로필을 눌러 추가해 주세요. 고른 프로필만 전적 확인해서 등록돼요");
     } else if (e && e.notFound) {
       fail(e.message);
       if (e.candidates && e.candidates.length) {
-        renderTeamCandidates(e.candidates, "혹시 이 계정이에요? 눌러서 확인해 주세요");
+        renderTeamCandidates(e.candidates, "혹시 이 프로필이에요? 본인이면 눌러서 추가해 주세요");
       }
     } else {
       fail("전적 서버 응답이 없어서 확인을 못 했어요. 확인 안 된 이름은 등록할 수 없으니까 잠시 뒤 다시 넣어 주세요");
@@ -3937,7 +4010,7 @@ $("bulk-add").addEventListener("click", function () {
     var parts = [];
     if (added.length) parts.push(added.length + "명 등록됐어요 (" + added.join(", ") + ")");
     if (rejected.length) parts.push("전적검색에 없어 거부했어요: " + rejected.join(", "));
-    if (ambiguous.length) parts.push("동명이인이라 #태그까지 적어야 해요: " + ambiguous.join(", "));
+    if (ambiguous.length) parts.push("같은 이름이 여럿이라 위 입력칸에서 프로필 후보를 골라 추가해 주세요: " + ambiguous.join(", "));
     if (failed.length) parts.push("서버 응답이 없어 확인하지 못했어요: " + failed.join(", "));
     if (skipped.length) parts.push("이미 명단에 있어 건너뛰었어요: " + skipped.join(", "));
     msg.textContent = parts.join(" · ");

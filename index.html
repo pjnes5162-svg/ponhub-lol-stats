@@ -238,14 +238,14 @@ document.addEventListener("click", function (e) {
 
     <form class="panel pad block" id="participant-form">
       <h2 class="sec" id="participant-form-title">롤 닉네임으로 참가자 추가</h2>
-      <p class="sub small">본인 롤 닉네임만 넣어 주세요. 티어와 본포지션·부포지션은 전적을 분석해서 자동으로 나눠 드려요. 전적검색에 실제로 나오는 닉네임만 등록되고, 검색에 안 나오는 이름은 거부돼요.</p>
+      <p class="sub small">롤 닉네임만 입력해 주세요. <b>#태그를 안 쳐도</b> 아이콘·티어·#태그가 붙은 프로필 후보가 뜨니까, 본인 프로필을 눌러 추가하시면 돼요. 티어와 본포지션·부포지션은 전적을 분석해서 자동으로 나눠 드리고, 전적검색에 실제로 나오는 계정만 등록돼요.</p>
       <div class="nick-row">
         <div class="nick-wrap">
-          <label><span class="sr-only">본인 롤 닉네임</span>
-            <input class="field" id="p-name" placeholder="본인 롤 닉네임 (예: Hide on bush#KR1)" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" enterkeyhint="done" /></label>
-          <div class="autocomplete hidden" id="p-autocomplete" role="listbox" aria-label="닉네임 후보"></div>
+          <label><span class="sr-only">본인 롤 닉네임 (#태그 없이 입력해도 돼요)</span>
+            <input class="field" id="p-name" placeholder="롤 닉네임만 입력 (예: Hide on bush)" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" enterkeyhint="done" aria-autocomplete="list" aria-controls="p-autocomplete" aria-expanded="false" /></label>
+          <div class="autocomplete hidden" id="p-autocomplete" role="listbox" aria-label="프로필 후보"></div>
         </div>
-        <button type="submit" class="btn-primary" id="p-submit">전적 확인하고 추가</button>
+        <button type="submit" class="btn-primary" id="p-submit">프로필 찾아 추가</button>
         <button type="button" class="btn-ghost hidden" id="p-cancel">취소</button>
       </div>
       <div class="auto-note" aria-label="자동으로 정해지는 것">
@@ -257,7 +257,7 @@ document.addEventListener("click", function (e) {
       <div id="p-candidates"></div>
       <details class="bulk">
         <summary>닉네임 명단 한 번에 붙여넣기</summary>
-        <p class="sub small">한 줄에 롤 닉네임 한 명씩만 적어 주세요. 티어·본포·부포는 한 명씩 전적검색으로 확인해서 자동으로 채워 드려요. 검색에 안 나오는 이름은 등록되지 않아요.</p>
+        <p class="sub small">한 줄에 롤 닉네임 한 명씩만 적어 주세요. #태그는 안 적어도 돼요. 티어·본포·부포는 한 명씩 전적검색으로 확인해서 자동으로 채워 드려요. 같은 이름이 여럿인 사람은 위 입력칸에 이름만 쳐서 뜨는 프로필 후보에서 골라 추가해 주세요. 검색에 안 나오는 이름은 등록되지 않아요.</p>
         <textarea class="field" id="bulk-text" rows="5" placeholder="Hide on bush#KR1&#10;닉네임#태그&#10;닉네임만 적어도 돼요" style="margin-top:10px;resize:vertical" autocapitalize="off" spellcheck="false"></textarea>
         <button type="button" class="btn-ghost" id="bulk-add" style="margin-top:10px">전적 확인하고 명단 추가</button>
         <p class="small dim" id="bulk-msg" role="status" style="margin:8px 0 0"></p>
