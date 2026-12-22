@@ -815,7 +815,7 @@
     nav.tabs button[aria-pressed="true"]::after { left: 8px; right: 8px; }
   }
 
-  /* 홈 상단 검색 + 버튼 3개 */
+  /* 홈 상단: 전적 검색 + 내전 팀짜기 */
   .home-top { padding: 36px 0 26px; }
   .search-wrap { max-width: 640px; margin: 0 auto; }
   .search-bar {
@@ -837,12 +837,47 @@
     background: var(--blue); font-size: 15px; font-weight: 700;
   }
   .search-btn:hover { background: #4673D6; }
-  .home-quick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-  .home-quick button { min-height: 40px; padding: 8px 18px; border-radius: 6px; font-size: 14px; font-weight: 700; }
-  .home-quick-main { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
-  .home-quick-main:hover { background: #4673D6; }
-  .home-quick-sub { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .home-quick-sub:hover { background: var(--surface-2); }
+  .home-team {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: stretch;
+    margin-top: 28px; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .home-team h2 { margin: 0; font-size: clamp(25px, 3vw, 36px); font-weight: 800; line-height: 1.25; letter-spacing: -.03em; word-break: keep-all; }
+  .home-team .sub { font-size: 14.5px; word-break: keep-all; }
+  .home-team textarea { display: block; margin-top: 18px; resize: vertical; font-size: 16px; line-height: 1.5; }
+  .home-team .btn-primary { width: 100%; min-height: 52px; margin-top: 10px; font-size: 16px; }
+  #home-team-msg { margin: 8px 0 0; color: #B9CCF2; }
+  #home-team-msg:empty { display: none; }
+  .home-team-board { display: flex; flex-direction: column; }
+  .home-team-count { margin: 0 0 12px; font-size: 16px; color: var(--dim); }
+  .home-team-count b { font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+  #home-team-slots {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(42px, 1fr); gap: 6px;
+    margin: 0; padding: 0; list-style: none;
+  }
+  #home-team-slots li {
+    display: flex; align-items: center; min-width: 0; padding: 0 14px; border: 1px dashed #343B4D; border-radius: 6px;
+    font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #home-team-slots li.on { display: block; align-content: center; background: var(--blue-soft); border: 1px solid #2C3A55; }
+  .home-team-board .sub { margin-top: 12px; color: var(--dim); }
+  /* 전적 검색 결과가 나오면 팀짜기 안내는 접어서 결과가 바로 보이게 해요 */
+  .home-top:has(~ .layout #home-ranking.hidden) .home-team { display: none; }
+  @media (max-width: 760px) {
+    .home-team { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 16px; padding: 20px 16px; }
+    .home-team textarea { margin-top: 14px; }
+    #home-team-slots { grid-auto-rows: 34px; gap: 5px; }
+    #home-team-slots li { padding: 0 10px; font-size: 13.5px; }
+    .home-team-board:not(:has(li.on)) { display: none; }
+    .home-team-count { margin-bottom: 8px; }
+    .home-team-count b { font-size: 24px; }
+  }
+  /* 메뉴 아래 제목이 붙지 않게 여백을 두고, 홈에서는 티어표와 오른쪽 칸의 윗선을 맞춰요 */
+  body:not([data-tab="search"]) .layout { padding-top: 28px; }
+  #search-status:empty, #search-result:empty { margin-top: 0; }
+  #home-ranking { margin-top: 0; }
+  #draw-result { scroll-margin-top: 72px; }
+  @media (max-width: 900px) { #draw-result { scroll-margin-top: 112px; } }
+  @media (max-width: 560px) { body:not([data-tab="search"]) .layout { padding-top: 20px; } }
   #recent-wrap { margin-top: 16px; }
   #recent-wrap .small { color: var(--dim) !important; }
   .autocomplete { background: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,.45); }
@@ -901,7 +936,6 @@
     .search-bar { padding-left: 12px; }
     .search-btn { min-width: 84px; padding: 0 14px; }
     .search-btn .search-btn-label { display: inline; }
-    .home-quick button { padding: 8px 13px; font-size: 13.5px; }
   }
 
   /* 버튼 · 칩 · 입력 */
@@ -952,7 +986,7 @@
   .tier-badge { border: none; background: #252A36; color: #C7CDDA; border-radius: 5px; padding: 2px 9px; min-width: 30px; text-align: center; }
   .tier-badge.t0, .tier-badge.t1 { background: var(--blue); color: #fff; }
   .foot-ad .ad-half { max-width: 360px; margin: 36px auto 0; }
-  body[data-tab="multi"] .foot-ad { display: none; }
+  body:is([data-tab="search"], [data-tab="multi"], [data-tab="team"]) .foot-ad { display: none; }
   .multi-bottom-banner { width: 100%; }
   .ht-row .champ-cell { min-width: 0; }
   .ht-row .champ-cell .nm { overflow: hidden; text-overflow: ellipsis; }

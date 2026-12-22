@@ -1469,7 +1469,7 @@ function renderGuideRows() {
       '<span class="cell-r bold green">' + pct(winRate) + "</span>" +
       '<span class="cell-r dim hide-sm">' + pct(pickRate) + "</span>" +
       '<span class="cell-r dim hide-sm">' + pct(row.banRate) + "</span>" +
-      '<span class="cell-r dim hide-sm">' + (posStat ? posStat.kda : row.kda).toFixed(2) + "</span>" +
+      '<span class="cell-r dim hide-sm">' + (!useOverall && posStat ? posStat.kda : row.kda).toFixed(2) + "</span>" +
       '<span class="cell-r">' + tierBadge(tier) + "</span></button>";
   });
   html += "</div>";
@@ -4069,18 +4069,18 @@ $("participant-form").addEventListener("submit", function (e) {
 });
 
 /* 닉네임 명단 붙여넣기: 한 줄에 한 명, 전부 전적검색으로 확인된 계정만 등록 */
-$("bulk-add").addEventListener("click", function () {
-  if (teamBusy) return;
+function runBulkAdd() {
+  if (teamBusy) return Promise.resolve(false);
   var lines = $("bulk-text").value.split("\n")
     .map(function (l) { return l.trim(); }).filter(Boolean);
   var msg = $("bulk-msg");
-  if (!lines.length) { msg.textContent = "롤 닉네임을 한 줄에 한 명씩 적어 주세요"; return; }
-  if (lines.length > 20) { msg.textContent = "한 번에 20명까지만 확인할 수 있어요"; return; }
+  if (!lines.length) { msg.textContent = "롤 닉네임을 한 줄에 한 명씩 적어 주세요"; return Promise.resolve(false); }
+  if (lines.length > 20) { msg.textContent = "한 번에 20명까지만 확인할 수 있어요"; return Promise.resolve(false); }
   var mode = teamMode;
   teamBusy = true;
   syncTeamBusyUI();
   msg.textContent = lines.length + "명 전적 확인 중…";
-  Promise.all(lines.map(function (line) {
+  return Promise.all(lines.map(function (line) {
     return resolveTeamProfile(line, teamRegion()).then(
       function (profile) { return { line: line, data: participantFromProfile(profile) }; },
       function (err) { return { line: line, err: err }; });
@@ -4113,8 +4113,53 @@ $("bulk-add").addEventListener("click", function () {
     if (skipped.length) parts.push("이미 명단에 있어 건너뛰었어요: " + skipped.join(", "));
     msg.textContent = parts.join(" · ");
     renderTeam();
+    return !retryLines.length;
+  });
+}
+$("bulk-add").addEventListener("click", runBulkAdd);
+
+/* 첫 화면 팀짜기: 적은 사람 수를 바로 보여주고, 제출하면 팀짜기 탭의 명단 추가로 이어져요 */
+function homeTeamNames() {
+  return parseMultiInput($("home-team-text").value, 99);
+}
+function renderHomeTeam() {
+  var names = homeTeamNames(), html = "";
+  for (var i = 0; i < 10; i++) {
+    html += names[i] ? '<li class="on">' + esc(names[i].name) + "</li>" : "<li></li>";
+  }
+  $("home-team-slots").innerHTML = html;
+  $("home-team-count").textContent = names.length;
+  $("home-team-btn").textContent = !names.length ? "닉네임 넣고 팀 짜기"
+    : names.length === 10 ? "10명으로 팀 짜기" : names.length + "명 명단에 넣기";
+  $("home-team-msg").textContent = names.length > 20 ? "한 번에 20명까지만 넣을 수 있어요."
+    : names.length > 10 ? "10명이 넘으면 다음 화면에서 출전할 사람을 골라 주세요." : "";
+}
+$("home-team-text").addEventListener("input", renderHomeTeam);
+$("home-team").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var names = homeTeamNames();
+  if (!names.length) {
+    $("home-team-msg").textContent = "닉네임을 한 명 이상 적어 주세요.";
+    $("home-team-text").focus();
+    return;
+  }
+  if (names.length > 20) return;
+  if (teamBusy) { $("home-team-msg").textContent = "앞서 넣은 명단을 확인하고 있어요. 잠시만 기다려 주세요."; return; }
+  teamMode = "rift";
+  syncModeChips();
+  switchTab("team");
+  $("bulk-text").value = names.map(function (n) { return n.name + (n.tag ? "#" + n.tag : ""); }).join("\n");
+  teamNotice(names.length + "명의 전적을 확인하고 있어요…");
+  runBulkAdd().then(function (allAdded) {
+    teamNotice($("bulk-msg").textContent);
+    $("home-team-text").value = "";
+    renderHomeTeam();
+    if (!allAdded) { document.querySelector("details.bulk").open = true; return; }
+    /* 전원 확인됐고 정확히 10명이면 기다리지 않게 바로 뽑아요 */
+    if (currentTab === "team" && teamMode === "rift" && !$("draw-btn").disabled) $("draw-btn").click();
   });
 });
+renderHomeTeam();
 $("refresh-team").addEventListener("click", function () {
   if (!teamBusy && roster().length) verifyTeamRoster(teamMode);
 });
@@ -4638,7 +4683,7 @@ $("vs-btn").addEventListener("click", function () {
 
 /* ---------------- 멀티서치 ---------------- */
 var multiProfiles = [];
-function parseMultiInput(text) {
+function parseMultiInput(text, max) {
   var names = [];
   text.split(/\n/).forEach(function (line) {
     line.split(",").forEach(function (part) {
@@ -4658,7 +4703,7 @@ function parseMultiInput(text) {
     if (!n.name || seen[n.name + "#" + n.tag]) return false;
     seen[n.name + "#" + n.tag] = 1;
     return true;
-  }).slice(0, 10);
+  }).slice(0, max || 10);
 }
 function searchWithTagFallback(name, tag, region) {
   return searchSummoner(name, tag || DEFAULT_TAG[region] || "KR1", region, { light: true }).catch(function (e) {
