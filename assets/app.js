@@ -876,6 +876,10 @@ function loadChampionDetail(championId, position, mode) {
 function mainPositionOf(row) {
   return row.positions.slice().sort(function (a, b) { return b.roleRate - a.roleRate; })[0] || null;
 }
+/* 순위 숫자도 티어 배지와 같은 색을 써요 */
+function tierColorClass(tier) {
+  return tier == null ? "" : " tc" + Math.min(Math.max(tier, 0), 5);
+}
 function tierBadge(tier) {
   if (tier == null) return '<span class="dim">-</span>';
   var t = Math.min(Math.max(tier, 0), 5);
@@ -1003,7 +1007,7 @@ function renderHomeRanking() {
     entries.forEach(function (e) {
       html += '<button type="button" class="ht-row" data-guide="' + e.row.id + ":" + e.pos.name +
         '" aria-label="' + esc(champName(e.row.id)) + ' 공략 보기">' +
-        '<span class="ht-rank">' + e.rank + "</span>" +
+        '<span class="ht-rank' + tierColorClass(e.tier) + '">' + e.rank + "</span>" +
         '<span class="champ-cell">' + champIcon(e.row.id, 34) +
         '<span class="nm">' + esc(champName(e.row.id)) + "</span></span>" +
         '<span class="ht-pos">' + esc(POSITION_LABEL[e.pos.name] || e.pos.name) + "</span>" +
@@ -1526,7 +1530,7 @@ function renderGuideRows() {
     var posNames = row.positions.slice(0, 3).map(function (p) { return POSITION_LABEL[p.name] || p.name; }).join(" · ");
     html += '<button type="button" class="rank-row" data-guide="' + row.id + ":" + (posStat ? posStat.name : "MID") +
       '" aria-label="' + esc(champName(row.id)) + ' 공략 보기">' +
-      '<span class="rank-num">' + (rank == null ? "-" : rank) +
+      '<span class="rank-num' + tierColorClass(tier) + '">' + (rank == null ? "-" : rank) +
       trendHtml(rank, posStat ? posStat.rankPrevPatch : row.rankPrevPatch) + "</span>" +
       '<span class="champ-cell">' + champIcon(row.id, 38) +
       '<span style="min-width:0"><span class="nm">' + esc(champName(row.id)) + '</span><br><span class="ps">' + esc(posNames) + "</span></span></span>" +
@@ -2071,7 +2075,7 @@ function renderAramRows() {
       var role = mainRoleOf(row);
       html += '<button type="button" class="rank-row" data-aram="' + row.id +
         '" aria-label="' + esc(champName(row.id)) + ' 증바람 공략 보기">' +
-        '<span class="rank-num' + (row.rank != null && row.rank <= 3 ? " top" : "") + '">' +
+        '<span class="rank-num' + (row.rank != null && row.rank <= 3 ? " top" : "") + tierColorClass(row.tier) + '">' +
         (row.rank == null ? "-" : row.rank) + trendHtml(row.rank, row.rankPrevPatch) + "</span>" +
         '<span class="champ-cell">' + champIcon(row.id, 38) +
         '<span style="min-width:0"><span class="nm">' + esc(champName(row.id)) + '</span><br><span class="ps">' +
@@ -3848,9 +3852,7 @@ function syncShareBox() {
   input.value = list.length ? shareUrl() : "";
   copyBtn.disabled = !list.length;
   nativeBtn.classList.toggle("hidden", !(list.length && navigator.share));
-  $("share-desc").textContent = list.length
-    ? modeLabel + " 명단 " + list.length + "명이 주소에 자동으로 담겨 있어요. 이 링크를 복사해서 디스코드에 붙여넣으면, 여는 사람 화면에 같은 명단이 그대로 떠요."
-    : "명단을 추가하시면 " + modeLabel + " 명단이 주소에 자동으로 담긴 링크가 만들어져요. 링크를 공유하시면 상대도 같은 명단으로 열려요.";
+  $("share-desc").textContent = modeLabel + " 명단 " + list.length + "명. 링크를 보내면 같은 명단이 열려요.";
   $("share-msg").textContent = "";
 }
 function syncTeamHash() {
@@ -3873,17 +3875,6 @@ function copyText(text, done, fail) {
     navigator.clipboard.writeText(text).then(done, fallback);
   } else fallback();
 }
-$("hero-share-btn").addEventListener("click", function () {
-  switchTab("team");
-  setTimeout(function () { $("share-panel").scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
-});
-$("hero-save-btn").addEventListener("click", function () {
-  switchTab("team");
-  setTimeout(function () {
-    var target = latestDraw ? $("draw-result") : $("draw-btn");
-    target.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, 60);
-});
 $("share-copy").addEventListener("click", function () {
   if (!roster().length) return;
   var btn = $("share-copy");

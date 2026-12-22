@@ -7,7 +7,7 @@
 <meta name="description" content="로비 참가 문구나 닉네임 목록을 붙여넣으면 최대 10명의 티어, 승률, 모스트 챔피언을 한 번에 보여 드려요." />
 <meta name="naver-site-verification" content="07e043810868c1fe6da552c44efa496b629e2de0" />
 <meta name="google-site-verification" content="z8EumfLhw2HnvgRTv5-CHpMdF8Pj0PUb_jWasWUaHtU" />
-<script src="/assets/analytics.js?v=20261227"></script>
+<script src="/assets/analytics.js?v=20261229"></script>
 <meta name="keywords" content="내전지지, 롤 전적검색, 리그오브레전드 전적, 챔피언 공략, 챔피언 티어표, 프로 빌드, 룬 추천, 아이템 빌드, 증바람 증강 추천, 아수라장 증강 티어표, 멀티서치, 내전 팀짜기, 롤 5:5 내전, naejeongg.com" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="내전지지" />
@@ -28,8 +28,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://ddragon.leagueoflegends.com" crossorigin />
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
-<link rel="stylesheet" href="/assets/app.css?v=20261227">
-<link rel="preload" as="script" href="/assets/app.js?v=20261227">
+<link rel="stylesheet" href="/assets/app.css?v=20261229">
+<link rel="preload" as="script" href="/assets/app.js?v=20261229">
 </head>
 <body data-tab="multi">
 <header class="top">
@@ -89,7 +89,7 @@
     </div>
     <form class="home-team" id="home-team" aria-labelledby="home-team-title">
       <div class="home-team-input">
-        <h2 id="home-team-title">10명 모였으면,<br/>팀은 바로 나눠 드려요</h2>
+        <h2 id="home-team-title">10명 모였으면, <br/>팀은 바로 나눠 드려요</h2>
         <p class="sub" id="home-team-help">닉네임을 한 줄에 한 명씩 적거나 로비 문구를 그대로 붙여넣어 주세요.</p>
         <label class="sr-only" for="home-team-text">내전 참가자 닉네임</label>
         <textarea class="field" id="home-team-text" rows="5" aria-describedby="home-team-help home-team-msg" placeholder="Hide on bush#KR1&#10;닉네임만 적어도 돼요" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
@@ -201,7 +201,7 @@
   <div id="tab-team" class="hidden">
     <section>
       <h1 class="page">내전 팀짜기</h1>
-      <p class="sub">회원가입 없이 본인 롤 닉네임만 넣어 주세요. 전적검색으로 실제 계정인지 확인하고 티어·본포지션·부포지션을 자동으로 분석해서 5:5 밸런스를 맞춰 드려요. 전적검색에 안 나오는 이름은 등록이 안 돼요. 명단은 주소(URL)에 자동으로 저장되니까, 링크만 복사해서 공유하시면 상대도 같은 명단으로 열려요.</p>
+      <p class="sub">닉네임만 넣으면 전적을 확인해 5:5 팀을 나눠 드려요.</p>
       <div class="toolbar" role="group" aria-label="모드 선택">
         <button type="button" class="chip" data-mode="rift" data-on="true" aria-pressed="true">소환사의 협곡</button>
         <button type="button" class="chip" data-mode="aram" data-on="false" aria-pressed="false">증바람 나락</button>
@@ -211,7 +211,7 @@
 
     <form class="panel pad block" id="participant-form">
       <h2 class="sec" id="participant-form-title">롤 닉네임으로 참가자 추가</h2>
-      <p class="sub small">롤 닉네임만 입력해 주세요. <b>#태그를 안 쳐도</b> 아이콘·티어·#태그가 붙은 프로필 후보가 뜨니까, 본인 프로필을 눌러 추가하시면 돼요. 티어와 본포지션·부포지션은 전적을 분석해서 자동으로 나눠 드리고, 전적검색에 실제로 나오는 계정만 등록돼요.</p>
+      <p class="sub small">이름만 입력하고 뜨는 후보에서 본인을 골라 주세요. 티어와 포지션은 자동으로 채워져요.</p>
       <div class="nick-row">
         <div class="nick-wrap">
           <label><span class="sr-only">본인 롤 닉네임 (#태그 없이 입력해도 돼요)</span>
@@ -230,7 +230,7 @@
       <div id="p-candidates"></div>
       <details class="bulk">
         <summary>닉네임 명단 한 번에 붙여넣기</summary>
-        <p class="sub small">한 줄에 롤 닉네임 한 명씩만 적어 주세요. #태그는 안 적어도 돼요. 티어·본포·부포는 한 명씩 전적검색으로 확인해서 자동으로 채워 드려요. 같은 이름이 여럿인 사람은 위 입력칸에 이름만 쳐서 뜨는 프로필 후보에서 골라 추가해 주세요. 검색에 안 나오는 이름은 등록되지 않아요.</p>
+        <p class="sub small">한 줄에 한 명씩 적어 주세요. #태그는 없어도 돼요.</p>
         <textarea class="field" id="bulk-text" rows="5" placeholder="Hide on bush#KR1&#10;닉네임#태그&#10;닉네임만 적어도 돼요" style="margin-top:10px;resize:vertical" autocapitalize="off" spellcheck="false"></textarea>
         <button type="button" class="btn-ghost" id="bulk-add" style="margin-top:10px">전적 확인하고 명단 추가</button>
         <p class="small dim" id="bulk-msg" role="status" style="margin:8px 0 0"></p>
@@ -249,7 +249,7 @@
 
     <section class="panel pad block" id="share-panel" aria-label="명단 링크 공유">
       <h2 class="sec">명단 링크로 저장·공유</h2>
-      <p class="sub small" id="share-desc">지금 모드 명단이 주소에 자동으로 담겨요. 이 링크를 복사해서 디스코드에 붙여넣으시면, 여는 사람 화면에 같은 명단이 그대로 떠요.</p>
+      <p class="sub small" id="share-desc">링크를 보내면 같은 명단이 열려요.</p>
       <div class="share-row">
         <label class="sr-only" for="share-link">명단 공유 링크</label>
         <input class="field" id="share-link" readonly placeholder="명단을 추가하시면 링크가 만들어져요" autocomplete="off" spellcheck="false" />
@@ -266,19 +266,6 @@
   </div><!-- /content-col -->
   <aside class="rail" id="rail" aria-label="사이드 영역">
     <div id="profile-extra"></div>
-    <section class="rail-card quick-start">
-      <h2>내전 빠른 시작</h2>
-      <p class="sub small">커스텀 게임 팀 구성 및 전력 분석</p>
-      <div class="quick-start-actions">
-        <button type="button" id="hero-share-btn">명단 링크 공유</button>
-        <button type="button" id="hero-save-btn">결과 이미지 저장</button>
-      </div>
-      <div class="quick-start-links">
-        <a href="/team/" data-goto="team">5:5 팀짜기 열기</a>
-        <a href="/guide/naejeon-balance/">내전 밸런스 가이드</a>
-        <a href="mailto:pjnes8@naver.com">광고 문의 · pjnes8@naver.com</a>
-      </div>
-    </section>
     <button type="button" id="sidebar-promo" class="ad-slot ad-rect ad-creative promo-banner" data-ad-slot="sidebar-rectangle" data-goto="multi" aria-label="내전지지 멀티서치 열기">
       <span class="ad-copy"><span class="ad-brand">내전지지 · 멀티서치</span>
       <span class="ad-headline">로비 문구 붙여넣고<br/>10명 한 번에 검색</span></span>
@@ -342,7 +329,7 @@
 <script type="application/json" id="data-snapshot"></script>
 <script src="/data-service.js"></script>
 <script>
-(function(){var ids=["data-meta","data-mayhem","data-snapshot"];Promise.all(ids.map(function(id){return fetch("/assets/"+id+".json").then(function(r){return r.text()}).then(function(t){document.getElementById(id).textContent=t}).catch(function(){})})).then(function(){var sc=document.createElement("script");sc.src="/assets/app.js?v=20261227";document.body.appendChild(sc)});})();
+(function(){var ids=["data-meta","data-mayhem","data-snapshot"];Promise.all(ids.map(function(id){return fetch("/assets/"+id+".json").then(function(r){return r.text()}).then(function(t){document.getElementById(id).textContent=t}).catch(function(){})})).then(function(){var sc=document.createElement("script");sc.src="/assets/app.js?v=20261229";document.body.appendChild(sc)});})();
 </script>
 </body>
 </html>

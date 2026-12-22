@@ -1363,3 +1363,42 @@
     .match-main { grid-template-columns: 84px minmax(240px, 1.2fr) minmax(170px, .9fr) auto; }
     .match-kda .score .small { display: block; }
   }
+
+  /* ===== 심플 개편: 한 단 레이아웃, 꼭 필요한 것만 ===== */
+  :root { --radius: 12px; }
+  .wrap { max-width: 1080px; }
+  .layout, .layout.layout { display: block; }
+  .content-col, .home-top { max-width: 840px; margin-left: auto; margin-right: auto; }
+  aside.rail { display: none; }
+  /* 전적 화면에서 상세 통계가 있을 때만 오른쪽 칸을 써요 */
+  @media (min-width: 1080px) {
+    body[data-tab="search"] .layout:has(#profile-extra:not(:empty)) { display: grid; grid-template-columns: minmax(0,1fr) 300px; }
+    body[data-tab="search"] .layout:has(#profile-extra:not(:empty)) .content-col { max-width: none; }
+    body[data-tab="search"] .layout:has(#profile-extra:not(:empty)) aside.rail { display: grid; }
+  }
+  /* 내부 홍보 배너는 숨겨요. 광고를 받으면 그 자리의 promo-banner 클래스를 빼면 돼요 */
+  .promo-banner, .foot-ad { display: none !important; }
+  .panel, .multi-card, .summoner-list, .home-team { border-color: transparent; border-radius: var(--radius); }
+  .home-top { padding: 40px 0 20px; }
+  .home-team { grid-template-columns: minmax(0,1fr); gap: 16px; margin-top: 24px; padding: 20px; }
+  .home-team h2 { font-size: 18px; }
+  .home-team h2 br { display: none; }
+  .home-team textarea { margin-top: 12px; min-height: 76px; height: 76px; }
+  .home-team .btn-primary { min-height: 46px; font-size: 15px; }
+  .home-team-board:not(:has(li.on)) { display: none; }
+  .home-team-board > .sub { display: none; }
+  #home-team-slots { grid-auto-rows: 36px; }
+  .auto-note { display: none; }
+  #share-panel:has(#share-copy:disabled) { display: none; }
+
+  /* 티어별 색: OP·1 빨강, 2 주황, 3 초록, 4 파랑, 5 회색 */
+  .tier-badge.t0, .tier-badge.t1, .tier-head-badge.tb-0, .tier-head-badge.tb-1, .aram-tier-badge.tb-0, .aram-tier-badge.tb-1 { background: #D93A40; color: #fff; }
+  .tier-badge.t2, .tier-head-badge.tb-2, .aram-tier-badge.tb-2 { background: #C96400; color: #fff; }
+  .tier-badge.t3, .tier-head-badge.tb-3, .aram-tier-badge.tb-3 { background: #1E8A50; color: #fff; }
+  .tier-badge.t4, .tier-head-badge.tb-4, .aram-tier-badge.tb-4 { background: #3B6FD0; color: #fff; }
+  .tier-badge.t5, .tier-head-badge.tb-5, .aram-tier-badge.tb-5 { background: #4B5263; color: #fff; }
+  .rank-num.tc0, .rank-num.tc1, .ht-rank.tc0, .ht-rank.tc1 { color: #FF6369; font-weight: 900; }
+  .rank-num.tc2, .ht-rank.tc2 { color: #FF9F3D; font-weight: 900; }
+  .rank-num.tc3, .ht-rank.tc3 { color: #3FCB7A; font-weight: 900; }
+  .rank-num.tc4, .ht-rank.tc4 { color: #6EA4FF; font-weight: 900; }
+  .rank-num.tc5, .ht-rank.tc5 { color: #8B93A7; }
