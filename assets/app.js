@@ -2150,7 +2150,7 @@ function searchSummoner(name, tag, region, opts) {
             return { season: num(s.season), tier: tierKeyOf(s.tier), division: num(s.division),
                      lp: (num(s.lp) != null && s.lp >= 0) ? s.lp : null };
           }).filter(function (s) { return s.season != null; }),
-        fetchedAt: fmtNow()
+        fetchedAt: fmtNow(), fetchedAtTs: Date.now()
       };
     });
   });
@@ -2237,11 +2237,16 @@ function fmtTs(tsSec) {
   return new Date(tsSec * 1000).toLocaleString("ko-KR",
     { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 }
+function fmtClock(tsMs) {
+  return new Date(tsMs).toLocaleTimeString("ko-KR",
+    { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+}
 function updatedHtml(p) {
-  if (!p.updatedAt) return "최근 조회 · " + esc(p.fetchedAt);
+  var fetched = p.fetchedAtTs ? fmtClock(p.fetchedAtTs) : p.fetchedAt;
+  if (!p.updatedAt) return "최근 조회 · " + esc(fetched);
   return '<span class="updated-line"><span>전적 갱신 <b style="color:var(--text)">' +
     esc(relTime(p.updatedAt)) + '</b> <span class="dim">(' + esc(fmtTs(p.updatedAt)) + ")</span></span>" +
-    "<span>조회 · " + esc(p.fetchedAt) + "</span></span>";
+    "<span>조회 · " + esc(fetched) + "</span></span>";
 }
 /* 티어+단계+LP를 하나의 점수로 바꿔서 그래프를 그린다 (단계당 100점) */
 var LP_TIER_BASE = { iron: 0, bronze: 400, silver: 800, gold: 1200, platinum: 1600,
@@ -2619,7 +2624,11 @@ function renderMatchSection() {
     '<h3 class="sec">최근 경기</h3>' +
     (matchState.profile.updatedAt
       ? '<span class="small dim">전적 갱신 ' + esc(relTime(matchState.profile.updatedAt)) +
-        " (" + esc(fmtTs(matchState.profile.updatedAt)) + ")</span>" : "") + "</div>" +
+        " (" + esc(fmtTs(matchState.profile.updatedAt)) + ")</span>" : "") +
+    (matchState.profile.fetchedAtTs
+      ? '<span class="small dim">조회 ' + esc(fmtClock(matchState.profile.fetchedAtTs)) + "</span>" : "") +
+    (matchState.loading && matchState.matches.length
+      ? '<span class="small accent" role="status"><span class="pulse">●</span> 갱신 중…</span>' : "") + "</div>" +
     '<div class="queue-chips" role="group" aria-label="큐 타입 필터" style="margin-top:12px">' +
     MATCH_QUEUES.map(function (q) {
       var on = matchState.queue === q.key;
@@ -2635,7 +2644,7 @@ function renderMatchSection() {
         (matchState.loading ? "disabled" : "") + ">" +
         (matchState.loading ? "불러오는 중…" : "경기 더 보기") + "</button>" : "") +
     (matchState.done && matchState.matches.length
-      ? '<p class="sub small" style="text-align:center;margin-top:12px">여기까지가 불러올 수 있는 최근 경기야</p>' : "");
+      ? '<p class="sub small" style="text-align:center;margin-top:12px">여기까지가 불러올 수 있는 최근 경기예요</p>' : "");
 
   box.querySelectorAll("[data-match-queue]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -2682,16 +2691,18 @@ function loadMoreMatches() {
   var state = matchState, token = state.token;
   state.loading = true;
   renderMatchSection();
+  /* 첫 화면은 10판만 먼저 받아 전판이 빨리 보이게 하고, 더 보기는 20판씩 */
+  var count = state.offset === 0 ? 10 : 20;
   var url = DEEPLOL + "/match/matches?" + new URLSearchParams({
     puu_id: state.profile.puuId, platform_id: state.profile.region,
-    offset: String(state.offset), count: "20", queue_type: "ALL",
+    offset: String(state.offset), count: String(count), queue_type: "ALL",
     champion_id: "0", only_list: "1", last_updated_at: "1"
   }).toString();
   return fetchJson(url, 20000).then(function (data) {
     var list = (data && Array.isArray(data.match_id_list)) ? data.match_id_list : [];
     if (!list.length) { state.done = true; return []; }
     state.offset += list.length;
-    if (list.length < 20) state.done = true;
+    if (list.length < count && state.offset >= (state.seededCount || 0)) state.done = true;
     return Promise.all(list.map(function (item) {
       return fetchJson(DEEPLOL + "/match/match-cached?" + new URLSearchParams({
         match_id: item.match_id, platform_id: state.profile.region
@@ -2735,14 +2746,18 @@ function setMatchChampionFilter(champId) {
   var box = $("match-section");
   if (box) box.scrollIntoView({ behavior: "smooth", block: "start" });
 }
-function startMatchSection(p) {
+function startMatchSection(p, prev) {
   matchToken++;
-  matchState = { profile: p, matches: [], offset: 0, queue: "all", champId: 0,
-    loading: false, done: false, error: false, token: matchToken };
+  var seed = (prev && prev.profile.puuId === p.puuId && prev.matches.length) ? prev : null;
+  matchState = { profile: p, matches: seed ? seed.matches.slice() : [], offset: 0,
+    queue: seed ? seed.queue : "all", champId: seed ? seed.champId : 0,
+    loading: false, done: false, error: false,
+    seededCount: seed ? seed.matches.length : 0, token: matchToken };
   renderMatchSection();
   loadMoreMatches();
 }
-function renderProfile(p) {
+function renderProfile(p, opts) {
+  opts = opts || {};
   lastProfile = p;
   setHash("summoner/" + p.region + "/" + encodeURIComponent(p.gameName) + "/" + encodeURIComponent(p.tagLine));
   var posMap = { Top: "탑", Jungle: "정글", Middle: "미드", Bot: "원딜", Supporter: "서폿" };
@@ -2777,6 +2792,7 @@ function renderProfile(p) {
     '<div class="profile-update"><span class="updated">' + updatedHtml(p) + "</span>" +
     '<button type="button" class="btn-refresh" id="profile-refresh">새로고침</button></div>' +
     "</div>" +
+    (opts.note ? '<p class="refresh-note" id="refresh-note" role="status">' + opts.note + "</p>" : "") +
     '<div class="profile-actions">' +
     '<button type="button" class="btn-primary" id="add-to-team">내전 명단에 추가</button>' +
     '<button type="button" class="btn-ghost" id="profile-copy">전적 요약 복사</button>' +
@@ -2809,7 +2825,7 @@ function renderProfile(p) {
   $("home-ranking").classList.add("hidden");
   $("home-dashboard").classList.add("hidden");
   $("add-to-team").addEventListener("click", function () { addProfileToTeam(p); });
-  $("profile-refresh").addEventListener("click", function () { runSearch(p.gameName, p.tagLine, p.region, { tagTried: true }); });
+  $("profile-refresh").addEventListener("click", function () { refreshProfile(p); });
   $("profile-copy").addEventListener("click", function () {
     var lines = [p.gameName + "#" + p.tagLine + " (" + p.region + ")"];
     if (p.solo) lines.push("솔로랭크 " + tierText(p.solo.tier, p.solo.division) +
@@ -2824,8 +2840,89 @@ function renderProfile(p) {
     } else fallbackCopy(text, done);
   });
   bindMostSection(p);
-  startMatchSection(p);
-  $("search-result").scrollIntoView({ behavior: "smooth", block: "start" });
+  startMatchSection(p, opts.prevMatches);
+  if (!opts.keepScroll) $("search-result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+/* 새로고침: 캐시를 우회해 최신 전적을 다시 가져오고, 화면 위치는 그대로 둬요.
+   딥롤 쪽 갱신(renew)은 딥롤 사이트에서만 누를 수 있게 막혀 있어서, 방금 끝난
+   판이 딥롤에 아직 반영 안 됐으면 그 한계를 솔직히 알리고, 반영되는 대로
+   자동으로 보여주려고 잠시 새 판이 올라오는지 지켜봐요. */
+var refreshing = false;
+var watchToken = 0;
+function deeplolProfileUrl(p) {
+  return "https://www.deeplol.gg/summoner/" + p.region.toLowerCase() + "/" +
+    encodeURIComponent(p.gameName) + "-" + encodeURIComponent(p.tagLine);
+}
+function staleNoteHtml(p, watching) {
+  return "방금 끝난 판은 딥롤 반영까지 몇 분 걸릴 수 있어요." +
+    (watching ? " 새 판이 반영되면 자동으로 보여드릴게요." : "") +
+    ' 안 보이면 <a href="' + esc(deeplolProfileUrl(p)) +
+    '" target="_blank" rel="noreferrer">딥롤 전적에서 갱신</a>을 한 번 눌러 주세요.';
+}
+function isStaleProfile(p) {
+  return !p.updatedAt || (Date.now() / 1000 - p.updatedAt) > 600;
+}
+function refreshProfile(p) {
+  if (refreshing || searching) return;
+  refreshing = true;
+  watchToken++;
+  var btn = $("profile-refresh");
+  var updatedEl = document.querySelector(".profile-update .updated");
+  var prevUpdated = updatedEl ? updatedEl.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "갱신 중…"; btn.setAttribute("aria-busy", "true"); }
+  if (updatedEl) updatedEl.innerHTML =
+    '<span role="status"><span class="pulse accent">●</span> 최신 전적 가져오는 중…</span>';
+  var prev = (matchState && matchState.profile.puuId === p.puuId) ? matchState : null;
+  searchSummoner(p.gameName, p.tagLine, p.region).then(function (fresh) {
+    refreshing = false;
+    var stale = isStaleProfile(fresh);
+    renderProfile(fresh, {
+      keepScroll: true, prevMatches: prev,
+      note: stale ? staleNoteHtml(fresh, true) : ""
+    });
+    if (stale) watchNewMatch(fresh);
+  }, function () {
+    refreshing = false;
+    if (btn) { btn.disabled = false; btn.textContent = "새로고침"; btn.removeAttribute("aria-busy"); }
+    if (updatedEl) updatedEl.innerHTML =
+      '<span role="status">갱신에 실패했어요. 잠시 뒤 다시 눌러 주세요</span>';
+    setTimeout(function () {
+      if (updatedEl && document.body.contains(updatedEl)) updatedEl.innerHTML = prevUpdated;
+    }, 4000);
+  });
+}
+/* 갱신 직후 딥롤 반영이 늦으면 25초 간격으로 최대 3분까지 새 판을 확인해요 */
+function watchNewMatch(p) {
+  var token = ++watchToken;
+  var tries = 0;
+  function tick() {
+    if (token !== watchToken || !matchState || matchState.profile.puuId !== p.puuId) return;
+    var knownId = matchState.matches.length
+      ? matchState.matches[0].match_basic_dict.match_id : null;
+    var url = DEEPLOL + "/match/matches?" + new URLSearchParams({
+      puu_id: p.puuId, platform_id: p.region, offset: "0", count: "1",
+      queue_type: "ALL", champion_id: "0", only_list: "1", last_updated_at: "1"
+    }).toString();
+    fetchJson(url, 15000).then(function (data) {
+      if (token !== watchToken || !matchState || matchState.profile.puuId !== p.puuId) return;
+      var list = (data && Array.isArray(data.match_id_list)) ? data.match_id_list : [];
+      var firstId = list.length ? list[0].match_id : null;
+      if (firstId && knownId && firstId !== knownId) {
+        var note = $("refresh-note");
+        if (note) note.innerHTML = "새 경기가 반영됐어요 · " + esc(fmtClock(Date.now()));
+        startMatchSection(matchState.profile, matchState);
+        return;
+      }
+      if (++tries < 7) setTimeout(tick, 25000);
+      else {
+        var note2 = $("refresh-note");
+        if (note2) note2.innerHTML = staleNoteHtml(p, false);
+      }
+    }, function () {
+      if (token === watchToken && ++tries < 7) setTimeout(tick, 25000);
+    });
+  }
+  setTimeout(tick, 25000);
 }
 function renderRecent() {
   var wrap = $("recent-wrap");
@@ -3052,7 +3149,7 @@ function runSearch(name, tag, region, opts) {
   $("search-status").innerHTML =
     '<div class="panel pad" role="status" style="text-align:center;max-width:680px;margin:0 auto">' +
     '<p class="bold" style="margin:0"><span class="pulse accent">●</span> ' + esc(name) + "#" + esc(tag) + " 전적 찾는 중…</p>" +
-    '<p class="sub small">몇 초 걸릴 수 있어</p></div>';
+    '<p class="sub small">몇 초 걸릴 수 있어요</p></div>';
   searchSummoner(name, tag, region).then(function (p) {
     searching = false; btn.disabled = false;
     $("search-status").innerHTML = "";
@@ -3065,6 +3162,7 @@ function runSearch(name, tag, region, opts) {
     });
     recentSearches = recentSearches.slice(0, 8);
     renderRecent();
+    watchToken++;
     renderProfile(p);
   }, function (e) {
     /* 닉네임은 맞는데 태그가 달라서 못 찾은 경우: 태그를 자동으로 찾아서 다시 검색 */

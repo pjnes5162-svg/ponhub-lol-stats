@@ -22,12 +22,20 @@ window.DataService = (function () {
     }
     return url;
   }
+  /* 딥롤 CDN(CloudFront)이 소환사 기본정보·자동완성·티어차트 응답을 캐시해서
+     새로고침해도 옛 전적이 보일 수 있어요. 경기 상세(match-cached)는 내용이
+     안 바뀌니 캐시를 살리고, 나머지 딥롤 조회는 매번 원본에서 새로 받아요. */
+  function bustCache(url) {
+    if (url.indexOf(ORIGINS[0][0]) !== 0) return url;
+    if (url.indexOf("/match/match-cached") >= 0) return url;
+    return url + (url.indexOf("?") >= 0 ? "&" : "?") + "_t=" + Date.now();
+  }
   function request(url, timeoutMs, asJson) {
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, Math.min(timeoutMs || 20000, 20000)) : null;
     var opts = { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" };
     if (ctrl) opts.signal = ctrl.signal;
-    return fetch(resolve(url), opts).then(function (res) {
+    return fetch(resolve(bustCache(url)), opts).then(function (res) {
       if (timer) clearTimeout(timer);
       return res.text().then(function (text) {
         if (!asJson) {

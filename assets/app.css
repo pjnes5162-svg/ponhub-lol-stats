@@ -387,6 +387,9 @@
   .profile-update .updated { font-size: 13px; color: var(--dim); white-space: nowrap; }
   .btn-refresh { background: var(--orange); color: #fff; font-weight: 900; font-size: 14.5px; border-radius: 6px; padding: 11px 20px; min-height: 44px; white-space: nowrap; }
   .btn-refresh:hover { background: var(--orange-strong); }
+  .btn-refresh:disabled { opacity: .65; cursor: wait; }
+  .refresh-note { margin: 0; font-size: 13px; line-height: 1.55; color: var(--dim); }
+  .refresh-note a { color: var(--accent, var(--blue)); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
   .profile-actions { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; }
   .profile-actions .btn-primary, .profile-actions .btn-ghost { white-space: nowrap; padding: 8px 13px; font-size: 13.5px; min-height: 40px; }
   @media (max-width: 639px) {
@@ -396,6 +399,7 @@
     .profile-name { font-size: 21px; } .profile-name .tag { font-size: 14px; }
     .profile-tierline { font-size: 14.5px; }
     .profile-update { margin-left: 0; width: 100%; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; }
+    .profile-update .updated { white-space: normal; }
     .profile-actions .btn-primary { flex: 1 1 100%; }
     .profile-actions .btn-ghost { flex: 1 1 42%; }
   }
