@@ -1,31 +1,65 @@
-<!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>사이트 소개 | 내전지지</title><meta name="description" content="내전지지 소개와 운영 원칙">
-<link rel="canonical" href="https://naejeongg.com/about/"><style>body{margin:0;font-family:-apple-system,'Malgun Gothic',sans-serif;background:#f6f7f9;color:#14213d;line-height:1.7}
-header{background:#0d1b3e;color:#fff;padding:16px 20px}header a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}header span{color:#ff7a1a}
-main{max-width:760px;margin:0 auto;padding:32px 20px 64px;background:#fff}h1{font-size:28px}h2{font-size:19px;margin-top:32px}
-a{color:#e85d04}footer{max-width:760px;margin:0 auto;padding:20px;font-size:13px;color:#667}footer a{margin-right:12px;color:#445}</style><!-- GA4: 측정 ID는 아래 한 곳(GA_MEASUREMENT_ID)만 실제 ID로 교체하면 됩니다.
-     자리표시(G-XXXXXXXXXX)인 동안은 gtag 스크립트를 불러오지 않습니다. -->
-<script>
-window.GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-if (window.GA_MEASUREMENT_ID.indexOf("XXXX") === -1) {
-  var gaScript = document.createElement("script");
-  gaScript.async = true;
-  gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + window.GA_MEASUREMENT_ID;
-  document.head.appendChild(gaScript);
-  gtag("js", new Date());
-  gtag("config", window.GA_MEASUREMENT_ID);
-}
-</script>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0F1117" />
+<title>사이트 소개 | 내전지지</title>
+<meta name="description" content="내전지지는 롤 전적 검색과 5:5 내전 팀짜기를 로그인 없이 쓸 수 있는 팬 사이트예요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="내전지지" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="사이트 소개 | 내전지지" />
+<meta property="og:description" content="내전지지는 롤 전적 검색과 5:5 내전 팀짜기를 로그인 없이 쓸 수 있는 팬 사이트예요." />
+<meta property="og:url" content="https://naejeongg.com/about/" />
+<meta property="og:image" content="https://naejeongg.com/assets/img/og-home.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://naejeongg.com/about/" />
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png" />
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png" />
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/app.css?v=20261224">
+<script src="/assets/analytics.js?v=20261224"></script>
 </head>
-<body><header><a href="/">내전지지<span>.</span></a></header><main>
+<body data-tab="page">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/" aria-label="내전지지 홈"><span class="brand-logo"><img src="/assets/img/logo.png" alt="" width="64" height="27" /></span><span class="brand-name">내전지지</span></a>
+    <nav class="tabs" aria-label="주요 메뉴">
+      <a href="/">전적 검색</a>
+      <a href="/champions/">챔피언 공략</a>
+      <a href="/tier/">티어표</a>
+      <a href="/mayhem/">증바람</a>
+      <a href="/multi/">멀티서치</a>
+      <a href="/team/">내전 팀짜기</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<article class="doc">
 <h1>내전지지 소개</h1>
-<p>내전지지는 리그 오브 레전드 소환사 전적 검색, 챔피언 룬·아이템 공략, 티어표, 증바람 증강 추천, 그리고 5:5 내전 팀짜기를 한곳에서 확인할 수 있는 팬 페이지예요.</p>
-<h2>무로그인 내전 팀짜기</h2>
-<p>회원가입이나 로그인 없이 닉네임만 입력하면 전적을 분석해 티어와 본포지션·부포지션을 자동으로 파악하고, 밸런스가 맞는 블루팀과 레드팀으로 나눠 드려요. 명단은 링크로 저장·공유할 수 있고, 팀 편성 결과는 이미지로 저장할 수 있어요.</p>
+<p class="lead">롤 내전을 하려고 모인 10명이 팀 나누느라 시간을 쓰지 않도록 만든 팬 사이트예요.</p>
+<h2>할 수 있는 것</h2>
+<ul>
+<li><a href="/team/">내전 팀짜기</a>: 닉네임을 넣으면 티어와 포지션을 전적에서 확인해 블루팀과 레드팀으로 나눠요.</li>
+<li><a href="/">전적 검색</a>과 <a href="/multi/">멀티서치</a>: 한 명씩, 또는 10명을 한 번에 검색해요.</li>
+<li><a href="/champions/">챔피언 공략</a>과 <a href="/tier/">티어표</a>: 룬, 아이템, 스킬 순서와 포지션별 순위를 봐요.</li>
+<li><a href="/mayhem/">증바람</a>: 챔피언별 추천 증강과 증강 티어표를 봐요.</li>
+</ul>
+<h2>로그인이 없어요</h2>
+<p>회원가입 없이 모든 기능을 쓸 수 있어요. 내전 명단은 서버에 저장하지 않고 공유 링크 안에만 담아요.</p>
 <h2>운영 원칙</h2>
-<p>전적과 통계는 공개 데이터를 바탕으로 보여 드리며, 실제 기록과 다를 수 있어요. 개인정보를 최소한으로 다루고, 광고는 광고임을 표시해요. 문의는 광고 문의 페이지를 확인해 주세요.</p></main>
-<footer><a href="/about/">소개</a><a href="/advertise/">광고 문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/guide/naejeon-balance/">내전 밸런스 가이드</a>
-<p>롤 5:5 내전을 위한 팬 페이지입니다. 라이엇 게임즈와는 무관합니다.</p></footer></body></html>
+<p>전적과 통계는 공개 데이터를 바탕으로 보여 드리며, 실제 기록과 다를 수 있어요. 광고를 싣게 되면 광고라고 표시해요.</p>
+<h2>문의</h2>
+<p><a href="mailto:pjnes8@naver.com">pjnes8@naver.com</a>으로 보내 주세요.</p>
+</article>
+<footer>
+  <nav class="doc-foot" aria-label="사이트 안내">
+    <a href="/about/">사이트 소개</a><a href="/guide/">내전 가이드</a><a href="/advertise/">광고 문의</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a>
+  </nav>
+  <div class="riot-notice" lang="en">naejeongg.com (내전지지) isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</div>
+</footer>
+</main>
+</body>
+</html>

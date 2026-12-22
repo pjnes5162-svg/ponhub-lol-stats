@@ -57,15 +57,15 @@
   .kbd-hint kbd { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; font-family: inherit; font-weight: 700; color: #DCE6F7; }
   .nav-row { background: var(--navy); border-top: 1px solid rgba(255,255,255,.07); }
   nav.tabs { display: flex; }
-  nav.tabs button {
+  nav.tabs a {
     position: relative; flex: 1; min-width: 0; min-height: 46px; padding: 12px 2px;
     font-size: 13.5px; font-weight: 700; color: #A9B8D4; white-space: nowrap; letter-spacing: -.02em;
   }
-  @media (min-width: 640px) { nav.tabs button { font-size: 15px; flex: 0 0 auto; padding: 13px 22px; } }
-  @media (max-width: 480px) { nav.tabs button { font-size: 12.5px; letter-spacing: -.04em; } }
-  nav.tabs button:hover { color: #fff; background: rgba(255,255,255,.05); }
-  nav.tabs button[aria-pressed="true"] { color: #fff; font-weight: 900; }
-  nav.tabs button[aria-pressed="true"]::after {
+  @media (min-width: 640px) { nav.tabs a { font-size: 15px; flex: 0 0 auto; padding: 13px 22px; } }
+  @media (max-width: 480px) { nav.tabs a { font-size: 12.5px; letter-spacing: -.04em; } }
+  nav.tabs a:hover { color: #fff; background: rgba(255,255,255,.05); }
+  nav.tabs a[aria-current="page"] { color: #fff; font-weight: 900; }
+  nav.tabs a[aria-current="page"]::after {
     content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; background: var(--orange);
   }
 
@@ -804,15 +804,15 @@
     background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px;
   }
   nav.tabs { flex: 1 1 auto; min-width: 0; }
-  nav.tabs button { flex: 0 0 auto; min-height: 54px; padding: 0 14px; font-size: 14.5px; font-weight: 600; color: var(--dim); }
-  nav.tabs button:hover { color: var(--text); background: transparent; }
-  nav.tabs button[aria-pressed="true"] { color: var(--text); font-weight: 800; }
-  nav.tabs button[aria-pressed="true"]::after { left: 14px; right: 14px; height: 2px; background: var(--blue); }
+  nav.tabs a { flex: 0 0 auto; min-height: 54px; padding: 0 14px; font-size: 14.5px; font-weight: 600; color: var(--dim); }
+  nav.tabs a:hover { color: var(--text); background: transparent; }
+  nav.tabs a[aria-current="page"] { color: var(--text); font-weight: 800; }
+  nav.tabs a[aria-current="page"]::after { left: 14px; right: 14px; height: 2px; background: var(--blue); }
   @media (max-width: 900px) {
     .top-inner { gap: 4px 16px; padding-top: 4px; padding-bottom: 4px; }
     nav.tabs { order: 3; flex: 1 1 100%; }
-    nav.tabs button { flex: 1 1 0; min-height: 42px; padding: 0 2px; font-size: 13px; letter-spacing: -.03em; }
-    nav.tabs button[aria-pressed="true"]::after { left: 8px; right: 8px; }
+    nav.tabs a { flex: 1 1 0; min-height: 42px; padding: 0 2px; font-size: 13px; letter-spacing: -.03em; }
+    nav.tabs a[aria-current="page"]::after { left: 8px; right: 8px; }
   }
 
   /* 홈 상단: 전적 검색 + 내전 팀짜기 */
@@ -1311,3 +1311,55 @@
   }
 
   footer { border-top-color: var(--border); }
+
+
+  /* ===== 메뉴 링크 · 전적 화면 오른쪽 칸 ===== */
+  .brand { text-decoration: none; }
+  nav.tabs a { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+  @media (max-width: 380px) { nav.tabs a { font-size: 12px; } }
+  footer nav { display: grid; }
+  footer nav a { color: var(--dim); font-weight: 600; padding: 5px 0; text-decoration: none; }
+  footer nav a:hover { color: var(--text); }
+  #profile-extra { display: grid; gap: 14px; min-width: 0; }
+  #profile-extra:empty, body:not([data-tab="search"]) #profile-extra { display: none; }
+  #profile-extra-slot:not(:empty) { margin-top: 14px; }
+  #profile-extra .pos-bars { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #profile-extra .pos-bar:last-child { border-bottom: none; padding-bottom: 0; }
+  #profile-extra .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #profile-extra .most-detail { margin-left: 0; }
+  #profile-extra .lp-chart { margin-top: 10px; }
+
+  /* ===== 안내 · 가이드 페이지 ===== */
+  .doc { max-width: 720px; margin: 0 auto; padding: 36px 0 16px; font-size: 16px; line-height: 1.75; word-break: keep-all; }
+  .doc h1 { margin: 0; font-size: clamp(26px, 4vw, 34px); font-weight: 800; line-height: 1.3; letter-spacing: -.03em; }
+  .doc h2 { margin: 40px 0 0; font-size: 20px; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; }
+  .doc p, .doc ul, .doc ol { margin: 12px 0 0; color: #C2C8D6; }
+  .doc ul, .doc ol { padding-left: 22px; }
+  .doc li { margin-top: 6px; }
+  .doc b { color: var(--text); }
+  .doc .lead { font-size: 17.5px; color: var(--dim); }
+  .doc a:not([class]) { color: #9DBBF5; text-underline-offset: 3px; }
+  .doc-note { padding: 14px 16px; border: 1px solid #2C3A55; border-radius: 8px; background: var(--blue-soft); }
+  .doc pre {
+    margin: 14px 0 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    font: inherit; font-size: 15px; white-space: pre-wrap; user-select: all;
+  }
+  .doc-table { margin-top: 14px; overflow-x: auto; }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .doc th, .doc td { padding: 11px 12px 11px 0; border-bottom: 1px solid var(--border); text-align: left; }
+  .doc th { color: var(--dim); font-size: 13.5px; font-weight: 600; }
+  .doc td { color: #C2C8D6; } .doc td:first-child { color: var(--text); font-weight: 700; }
+  .doc .doc-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .doc .doc-list { margin-top: 24px; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+  .doc .doc-list li { margin: 0; border-bottom: 1px solid var(--border); }
+  .doc .doc-list a { display: block; padding: 18px 0; text-decoration: none; }
+  .doc .doc-list b { display: block; font-size: 18px; } .doc .doc-list span { color: var(--dim); font-size: 15px; }
+  .doc .doc-list a:hover b { color: #9DBBF5; }
+  footer .doc-foot { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+
+  /* ===== 팀 편성 결과 로고 · 경기 카드 ===== */
+  .result-logo { width: 99px; height: 42px; object-fit: contain; border-radius: 0; }
+  @media (min-width: 900px) {
+    .match-main { grid-template-columns: 84px minmax(240px, 1.2fr) minmax(170px, .9fr) auto; }
+    .match-kda .score .small { display: block; }
+  }
