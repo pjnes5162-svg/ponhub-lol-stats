@@ -2753,7 +2753,7 @@ function matchDetailHtml(match) {
     " · " + esc(fmtTs(Math.floor(basic.creation_timestamp))) + " · " + fmtDuration(basic.game_duration) +
     (basic.avg_tier ? " · 평균 티어 " + esc(basic.avg_tier) : "") +
     (basic.game_version ? " · 패치 " + esc(basic.game_version) : "") +
-    ' · <span class="dim">이름을 누르면 그 소환사 전적으로 가</span></p>' +
+    ' · <span class="dim">이름을 누르면 그 소환사 전적으로 가요</span></p>' +
     teamDetailHtml(match, "BLUE") + teamDetailHtml(match, "RED");
 }
 function renderMatchSection() {
