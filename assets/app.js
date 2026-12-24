@@ -1999,7 +1999,7 @@ function aramDashCard(cap, row, big, sub, stack) {
     '<span class="aram-meta-who">' + champIcon(row.id, 44) +
     '<span style="min-width:0"><b>' + esc(champName(row.id)) + "</b><span>" +
     esc((role ? roleLabel(role.name) : "") + " · 증바람 " + (row.rank == null ? "-" : row.rank) + "위") + "</span></span></span>" +
-    '<span class="aram-meta-stat"><span class="big">' + big + '</span><span class="dash-sub">' + sub + "</span></span></button>";
+    '<span class="aram-meta-stat' + (stack ? " stack" : "") + '"><span class="big">' + big + '</span><span class="dash-sub">' + sub + "</span></span></button>";
 }
 function renderAramList() {
   if (guideSelection && guideSelection.mode === "aram") { renderGuideDetail(); return; }
