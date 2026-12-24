@@ -39,7 +39,7 @@
     var w = fab.offsetWidth, h = fab.offsetHeight;
     var bar = document.querySelector(".search-bar");
     var r = bar && bar.getBoundingClientRect();
-    if (r && r.width && r.right + 8 + w <= vw() - 8) return { x: r.right + 8, y: r.top + scrollY + (r.height - h) / 2 };
+    if (scrollY < 8 && r && r.width && r.right + 8 + w <= vw() - 8) return { x: r.right + 8, y: r.top + scrollY + (r.height - h) / 2 };
     var badge = document.querySelector(".patch-badge");
     var b = badge && badge.getBoundingClientRect();
     if (b && b.width) return { x: b.left - 8 - w, y: b.top + (b.height - h) / 2 };
@@ -100,6 +100,7 @@
   });
   addEventListener("resize", place);
   addEventListener("load", place);
+  addEventListener("scroll", place, { passive: true });
   // 탭이 바뀌면 검색창이 사라지거나 나타나요
   new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["data-tab"] });
   panel.addEventListener("input", function () { say("이름·연락처는 적지 마세요."); });

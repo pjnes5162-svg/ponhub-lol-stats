@@ -22,9 +22,10 @@ var TIER_LABEL = {
   master: "마스터", grandmaster: "그랜드마스터", challenger: "챌린저"
 };
 var TIER_COLOR = {
-  unranked: "#6B6252", iron: "#6E6255", bronze: "#A85F28", silver: "#5B7A94",
-  gold: "#9A6B00", platinum: "#12808C", emerald: "#12805C", diamond: "#3A6FD8",
-  master: "#8B4FC0", grandmaster: "#C0392B", challenger: "#8A5F00"
+  /* 어두운 배경에서 글자로 읽히는 밝기 */
+  unranked: "#A89F8E", iron: "#A99A8C", bronze: "#D08A50", silver: "#8FAFC9",
+  gold: "#D9A320", platinum: "#27AEBB", emerald: "#27B585", diamond: "#6C9AF0",
+  master: "#B787E0", grandmaster: "#F0705F", challenger: "#E0B030"
 };
 var TIER_OPTIONS = ["unranked","iron","bronze","silver","gold","platinum","emerald","diamond","master","grandmaster","challenger"];
 var DIVISION_TIERS = { iron:1, bronze:1, silver:1, gold:1, platinum:1, emerald:1, diamond:1 };
@@ -1788,7 +1789,7 @@ function moreBuildsHtml(detail) {
   return rows ? '<details class="panel pad block alt-builds"><summary>다른 빌드·후반 아이템 보기</summary><div style="display:grid;gap:16px;padding-top:8px">' + rows + "</div></details>" : "";
 }
 function guideTopHtml(detail, position, st, hardest) {
-  function cell(label, value, cls) { return '<div class="gx-cell ' + (cls || "") + '"><h3>' + label + "</h3>" + value + "</div>"; }
+  function cell(label, value, cls) { return '<div class="gx-cell ' + (cls || "") + '"><h2>' + label + "</h2>" + value + "</div>"; }
   var lines = POSITION_ORDER.map(function (pos) {
     return detail.positions.filter(function (p) { return p.name === pos; })[0];
   }).filter(Boolean).sort(function (a, b) { return b.roleRate - a.roleRate; });
@@ -1902,7 +1903,7 @@ function renderGuideDetail() {
         return [x, y];
       });
       var midY = H - 26 - (H - 44) * (0.5 - min) / (max - min || 1);
-      return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;display:block" role="img">' +
+      return '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="승률 추이 그래프">' +
         '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + midY + '" y2="' + midY + '" stroke="rgba(157,176,212,.4)" stroke-dasharray="4 4"/>' +
         '<polyline fill="none" stroke="#5383E8" stroke-width="2.5" points="' +
         coords.map(function (c) { return c[0].toFixed(1) + "," + c[1].toFixed(1); }).join(" ") + '"/>' +
@@ -2175,7 +2176,28 @@ function renderAramRows() {
 "use strict";
 /* ---------------- 전적 검색 (딥롤 공개 데이터) ---------------- */
 var DEEPLOL = window.DataService.endpoints.deeplol;
-var recentSearches = []; /* 이 화면에서만 유지 */
+/* 최근 검색·즐겨찾기는 이 브라우저에만 저장해요 (저장이 막힌 환경에서도 검색은 그대로 동작) */
+function loadSaved(key) {
+  try {
+    var list = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(list) ? list.filter(function (r) {
+      return r && typeof r.gameName === "string" && typeof r.tagLine === "string" && typeof r.region === "string";
+    }) : [];
+  } catch (e) { return []; }
+}
+function storeSaved(key, list) {
+  try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) { /* 저장 실패는 무시 */ }
+}
+var recentSearches = loadSaved("nj-recent");
+var favorites = loadSaved("nj-fav");
+function sameSummoner(a, b) {
+  return a.region === b.region && a.gameName === b.gameName && a.tagLine === b.tagLine;
+}
+function savedEntry(p) {
+  return { gameName: p.gameName, tagLine: p.tagLine, region: p.region,
+    tier: p.solo ? p.solo.tier : null, division: p.solo ? p.solo.division : null };
+}
+function isFavorite(p) { return favorites.some(function (f) { return sameSummoner(f, p); }); }
 var seasonCache = null;
 var lastProfile = null;
 
@@ -2938,7 +2960,6 @@ function renderProfile(p, opts) {
         "패 · 승률 " + winRateOf(p.solo.win, p.solo.win + p.solo.lose) + "</span>" : "") + "</p>";
   var html = '<section style="display:grid;gap:14px">' +
     '<div class="profile-head">' +
-    (seasonChips ? '<div class="profile-seasons" aria-label="전시즌 티어">' + seasonChips + "</div>" : "") +
     '<div class="profile-main">' +
     '<div class="profile-id">' +
     '<span class="avatar-wrap">' + avatarHtml(p, soloColor) +
@@ -2953,9 +2974,12 @@ function renderProfile(p, opts) {
     '<div class="profile-update"><span class="updated">' + updatedHtml(p) + "</span>" +
     '<button type="button" class="btn-refresh" id="profile-refresh">새로고침</button></div>' +
     "</div>" +
+    (seasonChips ? '<div class="profile-seasons" aria-label="전시즌 티어">' + seasonChips + "</div>" : "") +
     (opts.note ? '<p class="refresh-note" id="refresh-note" role="status">' + opts.note + "</p>" : "") +
     '<div class="profile-actions">' +
     '<button type="button" class="btn-primary" id="add-to-team">내전 명단에 추가</button>' +
+    '<button type="button" class="btn-ghost" id="profile-fav" aria-pressed="' + isFavorite(p) + '">' +
+    (isFavorite(p) ? "★ 즐겨찾기됨" : "☆ 즐겨찾기") + "</button>" +
     '<button type="button" class="btn-ghost" id="profile-copy">전적 요약 복사</button>' +
     externalLinks(p).map(function (l) {
       return '<a class="btn-ghost" href="' + esc(l.url) + '" target="_blank" rel="noreferrer">' + esc(l.label) + "</a>";
@@ -2989,6 +3013,15 @@ function renderProfile(p, opts) {
   $("home-ranking").classList.add("hidden");
   $("home-dashboard").classList.add("hidden");
   $("add-to-team").addEventListener("click", function () { addProfileToTeam(p); });
+  $("profile-fav").addEventListener("click", function () {
+    var on = !isFavorite(p);
+    favorites = favorites.filter(function (f) { return !sameSummoner(f, p); });
+    if (on) favorites = [savedEntry(p)].concat(favorites).slice(0, 10);
+    storeSaved("nj-fav", favorites);
+    this.setAttribute("aria-pressed", String(on));
+    this.textContent = on ? "★ 즐겨찾기됨" : "☆ 즐겨찾기";
+    renderRecent();
+  });
   $("profile-refresh").addEventListener("click", function () { refreshProfile(p); });
   $("profile-copy").addEventListener("click", function () {
     var lines = [p.gameName + "#" + p.tagLine + " (" + p.region + ")"];
@@ -3090,22 +3123,29 @@ function watchNewMatch(p) {
 }
 function renderRecent() {
   var wrap = $("recent-wrap");
-  if (!recentSearches.length) { wrap.classList.add("hidden"); return; }
-  wrap.classList.remove("hidden");
-  $("recent-list").innerHTML = recentSearches.map(function (r, i) {
-    return '<button type="button" class="chip" data-recent="' + i + '">' + esc(r.gameName) +
+  var items = favorites.concat(recentSearches.filter(function (r) { return !isFavorite(r); }));
+  wrap.classList.toggle("hidden", !items.length);
+  $("recent-list").innerHTML = items.map(function (r, i) {
+    return '<button type="button" class="chip" data-recent="' + i + '">' +
+      (isFavorite(r) ? '<span class="fav-mark" role="img" aria-label="즐겨찾기">★</span> ' : "") + esc(r.gameName) +
       '<span class="dim">#' + esc(r.tagLine) + "</span>" +
       (r.tier ? '<b style="margin-left:7px;color:' + (TIER_COLOR[r.tier] || "var(--dim)") + '">' + esc(tierText(r.tier, r.division)) + "</b>" : "") +
       "</button>";
-  }).join("");
+  }).join("") + (recentSearches.length ? '<button type="button" class="recent-clear" id="recent-clear">최근 기록 지우기</button>' : "");
   $("recent-list").querySelectorAll("[data-recent]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var r = recentSearches[Number(b.getAttribute("data-recent"))];
+      var r = items[Number(b.getAttribute("data-recent"))];
       $("summoner-name").value = r.gameName;
       $("summoner-tag").value = r.tagLine;
       $("region").value = r.region;
       runSearch(r.gameName, r.tagLine, r.region);
     });
+  });
+  var clear = $("recent-clear");
+  if (clear) clear.addEventListener("click", function () {
+    recentSearches = [];
+    storeSaved("nj-recent", recentSearches);
+    renderRecent();
   });
 }
 var searching = false;
@@ -3325,14 +3365,12 @@ function runSearch(name, tag, region, opts) {
     if (seq !== searchSeq) return;
     searching = false; btn.disabled = false;
     $("search-status").innerHTML = "";
-    recentSearches = recentSearches.filter(function (r) {
-      return !(r.gameName === p.gameName && r.tagLine === p.tagLine && r.region === p.region);
-    });
-    recentSearches.unshift({
-      gameName: p.gameName, tagLine: p.tagLine, region: p.region,
-      tier: p.solo ? p.solo.tier : null, division: p.solo ? p.solo.division : null
-    });
+    recentSearches = recentSearches.filter(function (r) { return !sameSummoner(r, p); });
+    recentSearches.unshift(savedEntry(p));
     recentSearches = recentSearches.slice(0, 8);
+    storeSaved("nj-recent", recentSearches);
+    favorites = favorites.map(function (f) { return sameSummoner(f, p) ? savedEntry(p) : f; });
+    storeSaved("nj-fav", favorites);
     renderRecent();
     watchToken++;
     renderProfile(p);
@@ -3449,6 +3487,7 @@ $("region").addEventListener("change", function () {
 /* 자동완성 (PC 키보드: ↑↓로 고르고 엔터) */
 var acTimer = null, acSeq = 0, acList = [], acIndex = -1;
 function hideAutocomplete() {
+  clearTimeout(acTimer); acSeq++; /* 늦게 도착한 응답이 목록을 다시 열지 않게 */
   acList = []; acIndex = -1;
   $("autocomplete").classList.add("hidden");
 }
@@ -3691,6 +3730,46 @@ var teamBusy = false;      /* 전적 확인 중에는 등록·뽑기를 잠가 *
 var teamVerifySeq = 0;
 
 function roster() { return rosters[teamMode]; }
+/* 내전 명단과 뽑기·승패 기록은 이 브라우저에 저장해요 */
+var TEAM_KEY = "nj-team", HISTORY_MAX = 50, teamStoreReady = false;
+function saveTeamState() {
+  if (!teamStoreReady) return;
+  storeSaved(TEAM_KEY, { mode: teamMode, rosters: rosters, histories: drawHistories });
+}
+function restoreTeamState() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(TEAM_KEY));
+    var member = function (m) { return m && typeof m.name === "string" && typeof m.tier === "string"; };
+    ["rift", "aram"].forEach(function (mode) {
+      var list = saved.rosters[mode].filter(member);
+      list.forEach(function (m) { m.id = nextId++; });
+      rosters[mode] = list;
+      drawHistories[mode] = saved.histories[mode].filter(function (d) {
+        var r = d && d.result;
+        return r && Array.isArray(r.blue) && Array.isArray(r.red) && r.blue.every(member) && r.red.every(member) &&
+          typeof r.blueScore === "number" && typeof r.redScore === "number";
+      }).slice(0, HISTORY_MAX);
+    });
+    teamMode = saved.mode === "aram" ? "aram" : "rift";
+  } catch (e) { /* 저장된 게 없거나 읽을 수 없으면 빈 상태로 시작 */ }
+}
+/* 승패를 표시한 판으로 참가자별 전적을 계산해요 */
+function playerRecords(history) {
+  var map = {};
+  history.forEach(function (d) {
+    if (d.winner !== "blue" && d.winner !== "red") return;
+    ["blue", "red"].forEach(function (side) {
+      d.result[side].forEach(function (m) {
+        var key = participantKey(m.name, m.tag);
+        var row = map[key] || (map[key] = { name: m.name, tag: m.tag || "", win: 0, lose: 0 });
+        if (d.winner === side) row.win++; else row.lose++;
+      });
+    });
+  });
+  return Object.keys(map).map(function (k) { return map[k]; }).sort(function (a, b) {
+    return b.win / (b.win + b.lose) - a.win / (a.win + a.lose) || b.win - a.win || a.name.localeCompare(b.name, "ko");
+  });
+}
 
 /* ---- 닉네임만으로 등록: 전적검색에 실제로 나오는 계정만 허용하고,
         티어·본포지션·부포지션은 전적에서 자동으로 분석해 ---- */
@@ -4018,6 +4097,7 @@ function syncModeChips() {
     b.setAttribute("data-on", on ? "true" : "false");
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  if (teamStoreReady) { renderDraw(); renderDrawHistory(); }
 }
 document.querySelectorAll("[data-mode]").forEach(function (b) {
   b.addEventListener("click", function () {
@@ -4326,6 +4406,7 @@ function renderTeam() {
   var activeCount = list.filter(function (p) { return p.active; }).length;
   $("roster-count").textContent = "출전 " + activeCount + "/10명 · 전체 " + list.length + "명";
   $("refresh-team").classList.toggle("hidden", !list.length);
+  saveTeamState();
   syncTeamBusyUI();
   var clearWrap = $("clear-wrap");
   if (!list.length) {
@@ -4427,7 +4508,7 @@ $("draw-btn").addEventListener("click", function () {
     latestDraw = teamMode === "rift" ? balancedSplit(players) : aramSplit(players);
     window.trackEvent("team_draw", { mode: teamMode });
     drawHistories[teamMode].unshift({ at: fmtNow(), result: latestDraw });
-    drawHistories[teamMode] = drawHistories[teamMode].slice(0, 10);
+    drawHistories[teamMode] = drawHistories[teamMode].slice(0, HISTORY_MAX);
     err.classList.add("hidden");
   } catch (e) {
     err.textContent = "팀 뽑기에 실패했어요. 다시 눌러 주세요";
@@ -4704,22 +4785,50 @@ function saveDrawImage(draw, btn) {
 function renderDrawHistory() {
   var el = $("draw-history");
   var list = drawHistories[teamMode];
+  saveTeamState();
   if (!list.length) { el.innerHTML = ""; return; }
-  el.innerHTML = '<section class="panel pad"><h2 class="sec">뽑기 기록 <span class="small dim" style="font-weight:500">이 화면에서만</span></h2>' +
+  function names(members) { return esc(members.map(function (m) { return m.name; }).join(", ")); }
+  function winButton(d, i, side, label) {
+    return '<button type="button" class="btn-ghost btn-sm win-btn" data-win="' + i + ":" + side + '" aria-pressed="' +
+      (d.winner === side) + '">' + label + "</button>";
+  }
+  var records = playerRecords(list);
+  el.innerHTML = '<section class="panel pad"><h2 class="sec">뽑기 기록 <span class="small dim" style="font-weight:500">이 브라우저에 저장 · 최대 ' +
+    HISTORY_MAX + '판</span></h2><p class="small dim" style="margin:4px 0 0">경기가 끝나면 이긴 팀을 눌러 주세요. 참가자별 내전 전적이 쌓여요.</p>' +
     '<ul class="build-list" style="margin-top:12px">' + list.map(function (d, i) {
       return '<li><span class="small dim">' + esc(d.at) + "</span>" +
-        '<span style="flex:1;min-width:160px" class="small"><b style="color:var(--blue)">' +
-        esc(d.result.blue.map(function (m) { return m.name; }).join(", ")) + '</b> <span class="dim">vs</span> <b style="color:var(--red)">' +
-        esc(d.result.red.map(function (m) { return m.name; }).join(", ")) + "</b></span>" +
+        '<span style="flex:1;min-width:160px" class="small"><b style="color:var(--blue)">' + names(d.result.blue) +
+        '</b> <span class="dim">vs</span> <b class="red">' + names(d.result.red) + "</b></span>" +
         '<span class="small dim">' + d.result.blueScore + " : " + d.result.redScore + "</span>" +
+        winButton(d, i, "blue", "블루 승") + winButton(d, i, "red", "레드 승") +
         '<button type="button" class="btn-ghost btn-sm" data-history="' + i + '">보기</button></li>';
-    }).join("") + "</ul></section>";
+    }).join("") + "</ul>" +
+    (records.length ? '<h3 class="sec" style="margin-top:18px">내전 전적</h3><table class="record-table"><thead><tr>' +
+      '<th scope="col">참가자</th><th scope="col">승</th><th scope="col">패</th><th scope="col">승률</th></tr></thead><tbody>' +
+      records.map(function (r) {
+        return "<tr><td>" + esc(r.name) + (r.tag ? '<span class="dim">#' + esc(r.tag) + "</span>" : "") + "</td><td>" + r.win + "</td><td>" + r.lose + "</td><td>" +
+          Math.round(r.win / (r.win + r.lose) * 100) + "%</td></tr>";
+      }).join("") + "</tbody></table>" : "") +
+    '<button type="button" class="recent-clear" id="history-clear" style="margin-top:10px">기록 전부 지우기</button></section>';
   el.querySelectorAll("[data-history]").forEach(function (b) {
     b.addEventListener("click", function () {
       latestDraw = list[Number(b.getAttribute("data-history"))].result;
       renderDraw();
       $("draw-result").scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  });
+  el.querySelectorAll("[data-win]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-win"), parts = key.split(":"), d = list[Number(parts[0])];
+      d.winner = d.winner === parts[1] ? undefined : parts[1];
+      renderDrawHistory();
+      el.querySelector('[data-win="' + key + '"]').focus();
+    });
+  });
+  $("history-clear").addEventListener("click", function () {
+    if (!window.confirm("뽑기 기록과 내전 전적을 모두 지울까요?")) return;
+    drawHistories[teamMode] = [];
+    renderDrawHistory();
   });
 }
 
@@ -4944,8 +5053,11 @@ $("multi-add-all").addEventListener("click", function () {
   if (PATCH) {
     $("source-line").textContent = "전적·프로 빌드 데이터는 딥롤, 챔피언 통계는 OP.GG KR 솔로랭크 에메랄드+, 증바람 챔피언 통계는 OP.GG KR 칼바람 나락, 증강 추천·티어는 arammayhem.com·아수라픽 공개 메타 기준이며, 챔피언·아이템 이름은 패치 " + PATCH + " 기준입니다.";
   }
+  restoreTeamState();
+  teamStoreReady = true;
   syncModeChips();
   renderTeam();
+  renderDrawHistory();
   if (PATCH) $("patch-badge").textContent = PATCH.replace(/\.1$/, "");
   /* 홈 랭킹과 상대법 챔피언 목록은 첫 화면을 그린 뒤 한가할 때 채워요 */
   var idle = window.requestIdleCallback
@@ -4958,6 +5070,7 @@ $("multi-add-all").addEventListener("click", function () {
       fillChampionSelect($("vs-enemy"), 238);
     }
   });
+  renderRecent();
   teamHashReady = true;   /* 여기서부터 명단 변경이 주소에 반영돼 */
   syncShareBox();
   route();
@@ -5007,3 +5120,8 @@ function route() {
   } finally { routing = false; }
 }
 
+
+/* 오프라인·앱 설치 지원 */
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("/sw.js").catch(function () { /* 등록 실패해도 사이트는 동작 */ });
+}
