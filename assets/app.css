@@ -308,7 +308,8 @@
     display: flex; align-items: center; gap: 8px;
   }
   .pos-meta h3::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--orange); transform: rotate(45deg); flex-shrink: 0; }
-  .pos-meta button { display: flex; align-items: center; gap: 9px; width: calc(100% - 16px); margin: 0 8px; text-align: left; padding: 6px 8px; border-radius: 8px; min-height: 46px; font-size: 14px; }
+  .pos-meta button { display: flex; align-items: center; gap: 6px; width: calc(100% - 16px); margin: 0 8px; text-align: left; padding: 6px; border-radius: 8px; min-height: 46px; font-size: 13px; letter-spacing: -.02em; }
+  .pos-meta .wr-pill { padding: 3px 7px; font-size: 12.5px; }
   .pos-meta button:hover { background: var(--orange-soft); }
   .wr-pill { background: #EAF1FE; color: var(--green); font-weight: 900; font-size: 13px; border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
   .trend-up { color: var(--green); font-weight: 900; } .trend-down { color: var(--red); font-weight: 900; }
